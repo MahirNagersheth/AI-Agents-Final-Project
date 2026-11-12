@@ -1,6 +1,6 @@
 # AI Agents Final Project
 
-The private repository includes `.env` for shared local development, organized into two sections. `.env.example` provides the same structure with empty credentials:
+The private repository includes `.env` for shared local development, organized into two sections. `.env.example` also contains Mahir’s credentials as explicitly requested; Mahika’s credential fields remain empty:
 
 1. **Mahir:** `MAHIR_SAIL_API_KEY`, `MAHIR_FIREWORKS_API_KEY`, `MAHIR_MODAL_TOKEN_ID`, and `MAHIR_MODAL_TOKEN_SECRET`.
 2. **Mahika:** the equivalent variables beginning with `MAHIKA_`.
@@ -13,4 +13,4 @@ Mahir's section in the shared `.env` is populated. Mahika's credentials still ne
 
 ## Sharing credentials
 
-The owner explicitly chose to commit `.env` to this private repository. Collaborators can obtain the shared credentials by cloning or pulling the repository after accepting their invitation. Keep the repository private: `.env` contains live credentials, including Modal authentication. The ignore rules still exclude other environment files; this `.env` is intentionally tracked. GitHub Actions does not load `.env` automatically.
+The owner explicitly chose to commit `.env` to this private repository. Collaborators can obtain the shared credentials by cloning or pulling the repository after accepting their invitation. Keep the repository private: Both `.env` and `.env.example` contain live credentials, including Modal authentication. The ignore rules still exclude other environment files; this `.env` is intentionally tracked. GitHub Actions does not load `.env` automatically.
