@@ -9,7 +9,7 @@ Each section also has `SAIL_BASE_URL` and `SAIL_MODEL` settings with the owner's
 
 These prefixed variables are configuration conventions; application code must explicitly select an owner and map them to its clients. The OpenAI-compatible Sail client uses the selected owner's API key, base URL, and model. Modal expects `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET` or an authenticated local profile. Never combine one owner's Modal token ID with another owner's token secret.
 
-Mahir's section in the shared `.env` is populated. Mahika's credentials still need to be supplied. The local file also retains legacy assignment variables; the assignment 2 endpoints are specific to that assignment and are not project deployments.
+Mahir's section in the shared `.env` is populated. Mahika's credentials still need to be supplied. Legacy assignment variables and assignment-specific endpoints have been removed from `.env`.
 
 ## Sharing credentials
 
