@@ -56,9 +56,22 @@ The **ensemble** condition is the critical control: it isolates coordination fro
 
 | Provider | Role | Credits |
 |---|---|---|
-| **Modal** | Self-hosted vLLM endpoint for latency-critical and tool-using runs + unit-test eval sandbox | ~390 units |
-| **SAIL** | Bulk accuracy-only generation (largest pool, cheap open models). **No native tool calling; not for latency.** | ~1000 units |
-| **Fireworks** | Native tool-calling path and failover for the Modal endpoint | ~400 units |
+| **Modal** | Self-hosted vLLM endpoint for latency-critical and tool-using runs + unit-test eval sandbox | 451.5 credits |
+| **SAIL** | Bulk accuracy-only generation (largest pool, cheap open models). **No native tool calling; not for latency.** | 1,000 credits |
+| **Fireworks** | Native tool-calling path and failover for the Modal endpoint | 400 credits |
+
+Balances reported by Mahir on **November 16, 2026**; not independently checked
+against provider dashboards.
+
+| Teammate | Sail | Modal | Fireworks |
+|---|---:|---:|---:|
+| Mahir | 500 | 181.5 | 200 |
+| Mahika | 500 | 270 | 200 |
+| **Combined** | **1,000** | **451.5** | **400** |
+
+Amounts are provider credits as reported; no USD conversion is assumed. Combined
+figures are planning totals across separate accounts, not evidence of pooled or
+transferable balances. Track spending by provider and teammate.
 
 ---
 

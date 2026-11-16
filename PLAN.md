@@ -90,7 +90,7 @@ These are ranked by how much they save.
 
 3. **Resume by complete experiment identity.** Persist a manifest containing provider, model/revision and serving configuration, dataset/test hashes, budget, prompts/strategy versions, sampling parameters, concurrency, and code revision. Use `(experiment_id, task_id, condition, n, seed)` for completed cells. Separate stub, Sail, Fireworks, and Modal runs. Persist completed calls if recovery within a cell is required; cell-level skipping alone does not recover interrupted calls.
 
-4. **Pilot before the sweep.** Use the three shipped tasks only for pipeline smoke checks. Run the research pilot on five representative benchmark tasks, including both decomposability strata. Measure actual input/output usage, retries, dollar charges and GPU runtime, truncation, pass rate, and elapsed time. Size the full grid from these measurements and confirmed available credits. The existing credit figures are estimates, not verified balances.
+4. **Pilot before the sweep.** Use the three shipped tasks only for pipeline smoke checks. Run the research pilot on five representative benchmark tasks, including both decomposability strata. Measure actual input/output usage, retries, dollar charges and GPU runtime, truncation, pass rate, and elapsed time. Size the full grid from these measurements and confirmed available credits. The November 16 balances below were supplied by Mahir; refresh them before spending and do not assume credits transfer between accounts.
 
 5. **Control the provider and model.** Use one verified model family/version and document provider aliases, tokenizer, quantization, context limits, and sampling settings. Analyze provider cohorts separately. Prefer one provider for the primary accuracy comparison; Modal is required for controlled latency measurements. Do not silently fail over within a measured run. Verify tool support against current provider capabilities instead of treating README claims as permanent facts.
 
@@ -154,3 +154,18 @@ The README timeline is a target, not evidence these gates are complete. Aim to
 finish setup by Nov 18 and the pilot by Nov 25; reduce scope if the readiness
 gates cannot be met before the Nov 26–30 sweep window. Preserve report time on
 Dec 1–3. Confirm the course dates independently before treating them as deadlines.
+
+
+## 8. Available credits — reported November 16, 2026
+
+| Teammate | Sail | Modal | Fireworks |
+|---|---:|---:|---:|
+| Mahir | 500 | 181.5 | 200 |
+| Mahika | 500 | 270 | 200 |
+| **Combined** | **1,000** | **451.5** | **400** |
+
+Source: Mahir's reported balances, not a provider dashboard check. Units are
+provider credits; USD equivalence and expiry were not supplied. Treat each
+account balance separately when scheduling runs. These totals replace the old
+approximate Modal balance of 390. Final pilot/sweep allocations remain unset
+until model choice and measured cost per cell are available.

@@ -16,3 +16,12 @@ not been retroactively attributed to an assistant.
 - Change: Validated and corrected the experiment plan; added shared change logging and assistant instructions.
 - Reason: The original sample-reuse and timing assumptions undermine fixed-budget comparisons. Both teammates need an attributed record of edits, rationale, and validation.
 - Validation: Reviewed all scaffold modules and prior 60-cell stub evidence; verified log helper CLI, Mahika attribution, entry formatting and timezone offset; git diff --check passed. No paid API calls or experiment-code changes.
+
+## 2026-11-16T17:28:02-05:00 — Mahir
+
+- Entry ID: 04fe6c36-171d-4c7f-8c26-5a7e2a93db14
+- Assistant: Codex
+- Files: README.md, PLAN.md, CHANGELOG.md
+- Change: Recorded Mahir and Mahika credit balances and updated combined provider totals in README and plan.
+- Reason: Use the supplied account balances for pilot and sweep planning instead of the outdated Modal estimate; preserve account-level accounting.
+- Validation: Verified sums: Sail 1000, Modal 451.5, Fireworks 400. Balances are user-reported; no provider calls made. git diff --check passed.
