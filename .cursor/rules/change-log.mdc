@@ -1,0 +1,10 @@
+---
+description: Require shared change logging for all project edits by either teammate
+alwaysApply: true
+---
+
+Read and follow the repository-root AGENTS.md before editing any project file.
+After each coherent batch of edits, append to CHANGELOG.md using
+scripts/log_change.py. Record Mahir or Mahika, assistant name, timestamp,
+files, change, rationale, and validation. Never include secret values.
+Include the entry with the changes in the same commit. Preserve existing entries.

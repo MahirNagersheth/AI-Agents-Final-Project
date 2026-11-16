@@ -2,6 +2,8 @@
 
 Goal: build the break-even experiment so **Mahika and Mahir can work in parallel**, merge cleanly, and spend as **few credits** as possible.
 
+Validation status: the scaffold runs in stub mode, but the paid research pilot is blocked on the readiness checks below. See [PLAN_VALIDATION.md](PLAN_VALIDATION.md) for the code audit.
+
 The whole plan rests on one idea: **agree on the interfaces (the "seams") first.** Once the function signatures and the data format are fixed, each person builds behind their own seam and the pieces snap together. Nobody waits on the other.
 
 ---
@@ -23,18 +25,18 @@ def generate(prompt: str, *, provider: str, model: str,
 ```python
 def solve(task: Task, *, budget_tokens: int, n: int, seed: int) -> Result:
     """Result(code, passed, total_output_tokens, latency_s,
-              coordination_tokens, messages, failure_tags)."""
+              coordination_tokens, failure_tags)."""
 ```
 `single`, `ensemble`, `coordinated`, `manager_worker` each implement exactly this. Because they share a signature, the eval harness runs them without knowing which is which.
 
 ### 0.3 Result schema — one JSON line per run (`results/*.jsonl`)
 ```json
 {"task_id":"bcb_017","condition":"ensemble","n":4,"seed":1,
- "passed":true,"output_tokens":5120,"latency_s":8.3,
+ "passed":true,"total_output_tokens":5120,"latency_s":8.3,
  "coordination_tokens":0,"failure_tags":[],"model":"<frozen-id>"}
 ```
 
-Once these three are committed, the two of you never block each other again.
+The current schema is provisional. Before freezing it, add experiment identity, provider, budget, execution settings, token usage, and transcript/artifact references. Version schema changes together with their producers and consumers.
 
 ---
 
@@ -82,19 +84,23 @@ Because `single`/`ensemble` (Mahika) and `coordinated` (Mahir) are independent f
 
 These are ranked by how much they save.
 
-1. **Sample once, subsample for free (biggest win).** The `ensemble` at N=2,4,8,16 does NOT need separate runs. Generate the largest N (say 16) ONCE per task, store all 16 samples, then compute best-of-N / vote for N=2,4,8 by subsampling that pool. One generation pass covers every point on the ensemble curve. This alone cuts ensemble cost by ~4x.
+1. **Equal output-token ceilings for the primary experiment.** Give every condition the same total ceiling B. Single gets B; ensemble at N divides B across N calls; coordinated divides B across drafts and revision rounds. Count every model response, including manager planning and integration. Record actual output usage separately: a ceiling does not force a model to consume B. Remove the single-agent-only 1,536-token restriction or select a common feasible B. Track truncation and handle integer remainders without exceeding B.
 
-2. **Never re-run a finished cell.** Every run writes a JSONL line keyed by `(task_id, condition, n, seed)`. On start, skip any cell already in `results/`. A crash costs you nothing already done.
+2. **Run each N separately for the primary ensemble curve.** Subsampling a pool generated with B/N_max tokens per sample gives smaller N only N*B/N_max tokens. It therefore cannot answer the fixed-budget question. Pool reuse is allowed only for a separately labeled fixed-per-sample-budget secondary analysis, with actual per-sample usage and outputs retained. Do not count reused samples multiple times as new API expenditure.
 
-3. **Pilot before the sweep.** 5 tasks across conditions first. Measure real tokens/cost per cell, then size the full grid so you do not discover the budget is gone at task 25.
+3. **Resume by complete experiment identity.** Persist a manifest containing provider, model/revision and serving configuration, dataset/test hashes, budget, prompts/strategy versions, sampling parameters, concurrency, and code revision. Use `(experiment_id, task_id, condition, n, seed)` for completed cells. Separate stub, Sail, Fireworks, and Modal runs. Persist completed calls if recovery within a cell is required; cell-level skipping alone does not recover interrupted calls.
 
-4. **Right provider for the job.** Bulk accuracy generation → SAIL (cheapest, largest pool). Latency and tool-use runs → Modal (self-hosted, you control it). Fireworks only for native tool calls / failover. Do not burn Fireworks on bulk runs.
+4. **Pilot before the sweep.** Use the three shipped tasks only for pipeline smoke checks. Run the research pilot on five representative benchmark tasks, including both decomposability strata. Measure actual input/output usage, retries, dollar charges and GPU runtime, truncation, pass rate, and elapsed time. Size the full grid from these measurements and confirmed available credits. The existing credit figures are estimates, not verified balances.
 
-5. **Cap `max_tokens` per condition** and set stop sequences. A coordinated run left uncapped can 5x its own cost in chatter. Give each condition a hard output ceiling that still fits the budget.
+5. **Control the provider and model.** Use one verified model family/version and document provider aliases, tokenizer, quantization, context limits, and sampling settings. Analyze provider cohorts separately. Prefer one provider for the primary accuracy comparison; Modal is required for controlled latency measurements. Do not silently fail over within a measured run. Verify tool support against current provider capabilities instead of treating README claims as permanent facts.
 
-6. **Fixed seeds.** Deterministic reruns mean a re-run reproduces instead of costing new tokens, and your significance tests are honest.
+6. **Real concurrency and real timing.** Execute independent calls concurrently with a fixed concurrency cap shared across conditions. Record actual wall-clock solve time, per-call timings, and evaluation time separately. Fix Modal GPU type/count, vLLM configuration, warm-up policy, and background load. Do not substitute max(call latency) for measured wall-clock time. Label waves when N exceeds concurrency capacity.
 
-7. **Freeze the model and the eval set early.** Changing either forces re-runs of everything already done.
+7. **Seeds and reproducibility.** Freeze and record seeds and sampling parameters, but do not promise deterministic hosted-model outputs. Archive prompts, responses, usage, errors, and environment metadata. Use repeated seeds and paired task-level uncertainty estimates; the same task across seeds is not an independent new benchmark task.
+
+8. **Selection and coordination definitions.** Freeze the same selection rule for ensemble and coordinated outputs. Exact-code majority voting often ties on real programs; define deterministic tie handling and report tie rates. Never use hidden test results to choose a candidate. Label oracle best-of-N/pass@N separately if reported. Define coordination output explicitly and record peer-context input tokens separately; not all revised solution tokens are communication overhead.
+
+9. **Benchmark and analysis.** Freeze task IDs and tests before the sweep, label decomposability without looking at outcomes, and use an isolated execution environment for generated code. Define accuracy crossover against the single baseline at N=1 and against ensemble at the same N. Report paired effect sizes and uncertainty, both strata, and 'no observed crossover' where appropriate. Define latency crossover separately and report accuracy alongside speed; do not infer it from an accuracy-only helper.
 
 ---
 
@@ -103,7 +109,7 @@ These are ranked by how much they save.
 - **After step 0:** both confirm the three contracts are committed. Do not start agents before this.
 - **After pilot:** 15-minute check — look at cost per cell, decide final task count and N range.
 - **Before the sweep:** freeze model ID, task set, seeds, and budget. Write them at the top of `PLAN.md` so they do not drift.
-- **Daily (async):** push small, pull before you start, keep PRs under a few hundred lines so review is fast.
+- **Daily (async):** pull before starting, push small reviewed changes, and append a CHANGELOG.md entry for every coherent edit batch following AGENTS.md. Each entry names Mahir or Mahika, the assistant, date/time with timezone, files, change, rationale, and checks. Include the entry in the same commit.
 
 ---
 
@@ -116,7 +122,13 @@ Tasks (count):       <20-30, set after pilot>
 N values:            1, 2, 4, 8, 16
 Seeds:               1, 2, 3
 Budget per task:     <total output tokens, set after pilot>
-Matched resource:    total OUTPUT tokens
+Matched resource:    equal total OUTPUT-token ceiling; report actual usage
+Provider cohorts:    <verify and freeze separately>
+Concurrency cap:     <fixed across conditions>
+Serving configuration: <GPU, model revision, quantization, vLLM version>
+Selection rule:      <freeze tie handling; no hidden-test selection>
+Dataset/test hash:   <freeze before sweep>
+Experiment ID:      <manifest hash>
 ```
 
 ---
@@ -127,3 +139,18 @@ Matched resource:    total OUTPUT tokens
 - **Mahir:** `agents/coordinated.py` scaffold against the frozen `solve()` signature, using a stub router response so you can build without spending any credits yet.
 
 Build against stubbed responses first; spend real credits only once the harness reads a result line end to end.
+
+
+## 7. Readiness gates and implementation order
+
+1. **Shared contracts (both):** finalize the experiment manifest, usage and artifact schema, model mappings, budget allocation, selection rule, and timing definitions. The current scaffold is not a frozen interface.
+2. **Implementation:** Mahika fixes single/ensemble accounting, resume identity, benchmark loading, isolated evaluation, and paired analysis. Mahir implements actual coordinated/worker concurrency, revision state, coordination accounting, and evidence-based failure tags. Both integrate provider concurrency controls and deployment authentication.
+3. **Offline validation:** check global ceilings, actual usage totals, concurrency behavior, provider/config isolation in resume, no reference-solution leakage, executor failures/timeouts, and saved artifacts. Verify the full stub pipeline.
+4. **Bounded provider checks:** verify the chosen model on each intended provider and the Modal endpoint authentication. Record failures explicitly. Provider success must not be inferred from a stub response.
+5. **Five-task paid pilot:** proceed once gates 1–4 pass. Use measured cost to set final task count, N range, and seeds. Manager-worker remains optional; defer it if it delays the three primary conditions.
+6. **Freeze and sweep:** commit the manifest and benchmark split, run isolated provider cohorts, and archive the evidence required for the report. Produce uncertainty-aware accuracy and latency analyses.
+
+The README timeline is a target, not evidence these gates are complete. Aim to
+finish setup by Nov 18 and the pilot by Nov 25; reduce scope if the readiness
+gates cannot be met before the Nov 26–30 sweep window. Preserve report time on
+Dec 1–3. Confirm the course dates independently before treating them as deadlines.

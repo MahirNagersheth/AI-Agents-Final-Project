@@ -1,0 +1,18 @@
+# Shared change log
+
+Both teammates' assistants append an entry for each completed batch of edits.
+Times use America/New_York with an explicit UTC offset. Each entry records the
+human teammate, assistant, changed files, change, rationale, and validation.
+Never include API keys or other secret values. See AGENTS.md for the workflow.
+
+Logging begins with this setup; older work is available in Git history and has
+not been retroactively attributed to an assistant.
+
+## 2026-11-16T17:27:18-05:00 — Mahir
+
+- Entry ID: 53a69419-3e32-4c87-bec5-e9be308e4b0e
+- Assistant: Codex
+- Files: PLAN.md, PLAN_VALIDATION.md, AGENTS.md, CLAUDE.md, .cursor/rules/change-log.mdc, scripts/log_change.py, CHANGELOG.md, README.md
+- Change: Validated and corrected the experiment plan; added shared change logging and assistant instructions.
+- Reason: The original sample-reuse and timing assumptions undermine fixed-budget comparisons. Both teammates need an attributed record of edits, rationale, and validation.
+- Validation: Reviewed all scaffold modules and prior 60-cell stub evidence; verified log helper CLI, Mahika attribution, entry formatting and timezone offset; git diff --check passed. No paid API calls or experiment-code changes.

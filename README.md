@@ -170,3 +170,14 @@ Each teammate keeps a private `.env`. Prefix convention (`MAHIKA_` / `MAHIR_`) l
 2. Y. Du, S. Li, A. Torralba, J. B. Tenenbaum, I. Mordatch. *Improving Factuality and Reasoning in Language Models through Multiagent Debate.* ICML, 2023. arXiv:2305.14325.
 3. J. Li, Q. Zhang, Y. Yu, Q. Fu, D. Ye. *More Agents Is All You Need.* TMLR, 2024. arXiv:2402.05120.
 4. M. Cemri et al. *Why Do Multi-Agent LLM Systems Fail?* NeurIPS, 2025. arXiv:2503.13657.
+
+## Plan validation and shared change log
+
+Read [PLAN_VALIDATION.md](PLAN_VALIDATION.md) for the scaffold audit and
+[PLAN.md](PLAN.md) for corrected experiment rules and readiness gates.
+Every coding assistant used by Mahir or Mahika must follow [AGENTS.md](AGENTS.md)
+and append what changed, why, the actual date/time, and validation to
+[CHANGELOG.md](CHANGELOG.md). Use `python3 scripts/log_change.py --help` for the
+entry helper. Codex, Cursor, and Claude Code entry-point instructions are included;
+configure other assistants to read AGENTS.md explicitly. Both teammates must pull
+these files for the instructions to apply locally.
