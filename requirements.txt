@@ -1,0 +1,12 @@
+# Core (stub mode needs only python-dotenv + matplotlib)
+python-dotenv>=1.0
+matplotlib>=3.7
+
+# Real providers (OpenAI-compatible: SAIL, Fireworks, Modal vLLM)
+openai>=1.40
+
+# Benchmark loading (when you wire up BigCodeBench)
+# datasets>=2.19
+
+# Modal deploy for the self-hosted vLLM endpoint
+# modal>=0.64

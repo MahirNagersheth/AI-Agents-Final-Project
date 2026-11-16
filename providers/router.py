@@ -1,0 +1,97 @@
+"""The ONE place that talks to a model. Every agent calls generate().
+
+Providers:
+  - stub      : no network, no credits. Deterministic. For building the pipeline.
+  - sail      : OpenAI-compatible. Bulk accuracy runs. NO native tool calling.
+  - fireworks : OpenAI-compatible. Native tool calling + failover.
+  - modal     : your self-hosted vLLM endpoint. Latency + tool use.
+
+Swap providers by passing provider=... ; nothing else in the codebase changes.
+"""
+from __future__ import annotations
+
+import hashlib
+import time
+
+from core.types import Completion
+from core import config
+
+
+# ------------------------------------------------------------------ stub
+def _stub_generate(prompt: str, *, seed: int, max_tokens: int) -> Completion:
+    """Deterministic fake model. Returns the reference solution embedded in the
+    prompt when present (so the executor runs real pass/fail), and sometimes a
+    buggy variant, chosen by a hash of (prompt, seed) so some cells pass and
+    some fail. This exercises the PLUMBING only — it is not a research result.
+    """
+    h = int(hashlib.sha256(f"{prompt}|{seed}".encode()).hexdigest(), 16)
+    # The task loader puts a hidden "#REF:\n<code>" block in the stub prompt.
+    ref = ""
+    if "#REF:" in prompt:
+        # take the LAST reference block, bounded by #ENDREF, so peer text in a
+        # revision prompt does not leak into the extracted solution
+        ref = prompt.rsplit("#REF:", 1)[1]
+        if "#ENDREF" in ref:
+            ref = ref.split("#ENDREF", 1)[0]
+    ref = ref.strip("\n")
+    text = ref
+    # ~30% of the time, inject a bug so pass rates are not trivially 100%.
+    if ref and (h % 10) < 3:
+        text = ref.replace("return", "return None  #", 1)
+    tokens = max(16, min(max_tokens, len(text.split())))
+    time.sleep(0.0)  # stub latency is ~0; real latency only matters on modal
+    return Completion(text=f"```python\n{text}\n```",
+                      output_tokens=tokens, latency_s=0.001, raw={"stub": True})
+
+
+# ------------------------------------------------------------- openai-compatible
+def _openai_generate(prompt, *, base_url, api_key, model, max_tokens, seed, tools):
+    from openai import OpenAI  # imported lazily so stub mode needs no install
+    client = OpenAI(base_url=base_url, api_key=api_key)
+    t0 = time.time()
+    kwargs = dict(model=model,
+                  messages=[{"role": "user", "content": prompt}],
+                  max_tokens=max_tokens, seed=seed)
+    if tools:
+        kwargs["tools"] = tools
+    resp = client.chat.completions.create(**kwargs)
+    latency = time.time() - t0
+    text = resp.choices[0].message.content or ""
+    try:
+        out_tokens = resp.usage.completion_tokens
+    except Exception:
+        out_tokens = len(text.split())
+    return Completion(text=text, output_tokens=out_tokens, latency_s=latency, raw=resp)
+
+
+# ------------------------------------------------------------------ public API
+def generate(prompt: str, *, provider: str | None = None, model: str | None = None,
+             max_tokens: int = 1024, seed: int = 0, tools: list | None = None
+             ) -> Completion:
+    provider = provider or config.FROZEN["default_provider"]
+    model = model or config.FROZEN["model_id"]
+
+    if provider == "stub":
+        return _stub_generate(prompt, seed=seed, max_tokens=max_tokens)
+
+    if provider == "sail":
+        if tools:
+            raise ValueError("SAIL does not support native tool calling; "
+                             "use provider='fireworks' or 'modal' for tool use.")
+        return _openai_generate(prompt, base_url=config.SAIL_BASE_URL,
+                                api_key=config.SAIL_API_KEY, model=model,
+                                max_tokens=max_tokens, seed=seed, tools=None)
+
+    if provider == "fireworks":
+        return _openai_generate(prompt, base_url=config.FIREWORKS_BASE_URL,
+                                api_key=config.FIREWORKS_API_KEY, model=model,
+                                max_tokens=max_tokens, seed=seed, tools=tools)
+
+    if provider == "modal":
+        if not config.MODAL_ENDPOINT:
+            raise ValueError("Set MAHIKA_MODAL_ENDPOINT to your deployed vLLM URL.")
+        return _openai_generate(prompt, base_url=config.MODAL_ENDPOINT,
+                                api_key=config.MODAL_TOKEN_SECRET or "x", model=model,
+                                max_tokens=max_tokens, seed=seed, tools=tools)
+
+    raise ValueError(f"Unknown provider: {provider}")

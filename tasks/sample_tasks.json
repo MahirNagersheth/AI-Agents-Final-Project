@@ -1,0 +1,26 @@
+[
+  {
+    "id": "samp_sum_even",
+    "entry_point": "sum_even",
+    "decomposable": false,
+    "prompt": "Write a function `sum_even(nums)` that returns the sum of the even integers in the list `nums`. Return 0 for an empty list.",
+    "reference": "def sum_even(nums):\n    return sum(x for x in nums if x % 2 == 0)",
+    "test_code": "assert sum_even([1,2,3,4]) == 6\nassert sum_even([]) == 0\nassert sum_even([2,4,6]) == 12\nassert sum_even([1,3,5]) == 0"
+  },
+  {
+    "id": "samp_is_palindrome",
+    "entry_point": "is_palindrome",
+    "decomposable": false,
+    "prompt": "Write a function `is_palindrome(s)` that returns True if the string `s` reads the same forwards and backwards, ignoring case and non-alphanumeric characters.",
+    "reference": "def is_palindrome(s):\n    t = ''.join(c.lower() for c in s if c.isalnum())\n    return t == t[::-1]",
+    "test_code": "assert is_palindrome('A man, a plan, a canal: Panama') is True\nassert is_palindrome('hello') is False\nassert is_palindrome('') is True\nassert is_palindrome('Noon') is True"
+  },
+  {
+    "id": "samp_word_count",
+    "entry_point": "top_word",
+    "decomposable": true,
+    "prompt": "Write a function `top_word(text)` that returns the most frequent lowercase word in `text`. Words are maximal runs of letters. On a tie, return the word that is smallest alphabetically. Return '' for empty text.",
+    "reference": "import re\nfrom collections import Counter\ndef top_word(text):\n    words = re.findall(r'[a-zA-Z]+', text.lower())\n    if not words:\n        return ''\n    c = Counter(words)\n    best = max(c.values())\n    return sorted(w for w,n in c.items() if n==best)[0]",
+    "test_code": "assert top_word('the cat the dog') == 'the'\nassert top_word('a a b b') == 'a'\nassert top_word('') == ''\nassert top_word('Hello hello world') == 'hello'"
+  }
+]
