@@ -1,16 +1,172 @@
-# AI Agents Final Project
+# Break-Even Point for Multi-Agent Parallelism
 
-The private repository includes `.env` for shared local development, organized into two sections. `.env.example` also contains Mahir’s credentials as explicitly requested; Mahika’s credential fields remain empty:
+An empirical study of **when coordinated multi-agent parallelism overtakes a single agent and a plain independent-sampling ensemble** on coding tasks, at a fixed total token budget.
 
-1. **Mahir:** `MAHIR_SAIL_API_KEY`, `MAHIR_FIREWORKS_API_KEY`, `MAHIR_MODAL_TOKEN_ID`, and `MAHIR_MODAL_TOKEN_SECRET`.
-2. **Mahika:** the equivalent variables beginning with `MAHIKA_`.
+Course: 11-768 AI Agents (CMU, Fall 2026)
+Team: Mahika Gunjkar, Mahir
 
-Each section also has `SAIL_BASE_URL` and `SAIL_MODEL` settings with the owner's prefix. Choose a model available to that account. Mahir's Sail key and local Modal authentication passed read-only checks on November 12, 2026; the old assignment's Sail model was absent from the available model list. Fireworks has not been tested.
+---
 
-These prefixed variables are configuration conventions; application code must explicitly select an owner and map them to its clients. The OpenAI-compatible Sail client uses the selected owner's API key, base URL, and model. Modal expects `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET` or an authenticated local profile. Never combine one owner's Modal token ID with another owner's token secret.
+## Research question
 
-Mahir's section in the shared `.env` is populated. Mahika's credentials still need to be supplied. Legacy assignment variables and assignment-specific endpoints have been removed from `.env`.
+At a fixed total output-token budget, at what number of parallel agents *N* does **coordinated** multi-agent parallelism overtake (a) a single agent and (b) an **independent-sampling** ensemble, on coding tasks with automated unit-test scoring?
 
-## Sharing credentials
+We measure the crossover on two axes separately:
+- **Accuracy** (unit-test pass rate)
+- **Latency** (wall-clock, under controlled concurrency)
 
-The owner explicitly chose to commit `.env` to this private repository. Collaborators can obtain the shared credentials by cloning or pulling the repository after accepting their invitation. Keep the repository private: Both `.env` and `.env.example` contain live credentials, including Modal authentication. The ignore rules still exclude other environment files; this `.env` is intentionally tracked. GitHub Actions does not load `.env` automatically.
+**Hypotheses**
+- **H1** — Parallelism wins on latency well before it wins on accuracy, if it ever does.
+- **H2** — The break-even *N* shifts with task decomposability: lower for splittable tasks, higher or absent for monolithic ones.
+
+---
+
+## Conditions
+
+| Condition | Coordination | Role |
+|---|---|---|
+| `single` | — | Baseline single agent at budget *B* |
+| `ensemble` | none | *N* independent agents, majority vote / best-of-N (parallelism without coordination) |
+| `coordinated` | shared workspace | *N* agents that exchange messages / share state |
+| `manager_worker` *(optional)* | hierarchical | Sequential coordination contrast |
+
+The **ensemble** condition is the critical control: it isolates coordination from "just more samples."
+
+---
+
+## Fairness rules (read before implementing anything)
+
+1. **One frozen model across every condition and every provider.** Decide it in week 1 and do not change it.
+2. **Match total output tokens** across conditions, not wall-clock and not dollars. State the controlled resource explicitly.
+3. **Measure latency only on the self-hosted Modal endpoint** under a fixed concurrency limit. Do not report latency from SAIL (throughput-optimized, queue-driven) or shared APIs.
+
+---
+
+## Metrics logged per run
+
+- Unit-test pass / resolve rate
+- Total output tokens and estimated cost
+- Latency (Modal only)
+- Coordination overhead = share of tokens spent on inter-agent messages vs. task work
+- Failure category (MAST taxonomy)
+
+---
+
+## Providers and credits
+
+| Provider | Role | Credits |
+|---|---|---|
+| **Modal** | Self-hosted vLLM endpoint for latency-critical and tool-using runs + unit-test eval sandbox | ~390 units |
+| **SAIL** | Bulk accuracy-only generation (largest pool, cheap open models). **No native tool calling; not for latency.** | ~1000 units |
+| **Fireworks** | Native tool-calling path and failover for the Modal endpoint | ~400 units |
+
+---
+
+## Setup
+
+### 1. Clone and create the environment
+
+```bash
+git clone <your-repo-url>
+cd break-even-multi-agent
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### 2. Configure credentials
+
+Copy the template and fill in your own keys (see **Where to find each credential** below):
+
+```bash
+cp .env.example .env
+```
+
+`.env` is gitignored. **Never commit real keys.**
+
+### 3. Smoke test
+
+```bash
+python scripts/check_providers.py   # pings SAIL, Fireworks, and Modal with your keys
+```
+
+---
+
+## `.env.example`
+
+```dotenv
+# --- SAIL (bulk accuracy generation) ---
+MAHIKA_SAIL_API_KEY=
+MAHIKA_SAIL_BASE_URL=https://api.sailresearch.com/v1
+MAHIKA_SAIL_MODEL=
+
+# --- Fireworks (native tool calling + failover) ---
+MAHIKA_FIREWORKS_API_KEY=
+
+# --- Modal (self-hosted vLLM + eval sandbox) ---
+MAHIKA_MODAL_TOKEN_ID=
+MAHIKA_MODAL_TOKEN_SECRET=
+```
+
+Each teammate keeps a private `.env`. Prefix convention (`MAHIKA_` / `MAHIR_`) lets a shared router pick whichever pool has credits left.
+
+---
+
+## Where to find each credential
+
+| Variable | Where it comes from |
+|---|---|
+| `MAHIKA_SAIL_API_KEY` | app.sailresearch.com → sign in → **API Keys** → create key (shown once; copy immediately) |
+| `MAHIKA_SAIL_BASE_URL` | Fixed: `https://api.sailresearch.com/v1` (already filled) |
+| `MAHIKA_SAIL_MODEL` | SAIL model catalog / Models page → copy the exact model ID string (e.g. `zai-org/GLM-5.2-FP8`) |
+| `MAHIKA_FIREWORKS_API_KEY` | fireworks.ai → account menu → **API Keys** → create key |
+| `MAHIKA_MODAL_TOKEN_ID` | Run `modal token new` locally, or Modal dashboard → **Settings → API Tokens**; ID starts with `ak-` |
+| `MAHIKA_MODAL_TOKEN_SECRET` | Paired with the token ID above; starts with `as-`. Shown once at creation |
+
+---
+
+## Repository layout (planned)
+
+```
+.
+├── README.md
+├── .env.example
+├── .gitignore
+├── requirements.txt
+├── providers/            # unified router over SAIL / Fireworks / Modal
+│   └── router.py
+├── agents/
+│   ├── single.py
+│   ├── ensemble.py
+│   ├── coordinated.py
+│   └── manager_worker.py
+├── eval/
+│   ├── harness.py        # runs tasks, executes unit tests
+│   └── metrics.py        # tokens, cost, latency, coordination overhead
+├── scripts/
+│   ├── check_providers.py
+│   └── run_pilot.py      # 5 tasks x conditions, sizes the full sweep
+├── tasks/                # benchmark task definitions (BigCodeBench subset)
+└── results/              # logged runs (gitignored except summaries)
+```
+
+---
+
+## Timeline
+
+| Week | Dates | Goal |
+|---|---|---|
+| W1 | Nov 12–18 | Setup, single-agent baseline, 5-task pilot to measure cost per task |
+| W2 | Nov 19–25 | Implement ensemble + coordinated parallel; token / cost / latency logging |
+| W3 | Nov 26–30 | Freeze eval set; run the N-sweep with seeds; analyze curves and failures |
+| W4 | Dec 1–3 | Report, poster figures, reproducibility check; present at poster session |
+
+**Pilot first.** Run 5 tasks across conditions, measure cost per task, then size the full grid (target ~20–30 tasks, 3 seeds) against remaining credits.
+
+---
+
+## References
+
+1. D. Tran and D. Kiela. *Single-Agent LLMs Outperform Multi-Agent Systems on Multi-Hop Reasoning Under Equal Thinking Token Budgets.* arXiv:2604.02460, 2026.
+2. Y. Du, S. Li, A. Torralba, J. B. Tenenbaum, I. Mordatch. *Improving Factuality and Reasoning in Language Models through Multiagent Debate.* ICML, 2023. arXiv:2305.14325.
+3. J. Li, Q. Zhang, Y. Yu, Q. Fu, D. Ye. *More Agents Is All You Need.* TMLR, 2024. arXiv:2402.05120.
+4. M. Cemri et al. *Why Do Multi-Agent LLM Systems Fail?* NeurIPS, 2025. arXiv:2503.13657.
