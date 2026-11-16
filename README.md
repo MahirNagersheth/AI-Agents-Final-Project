@@ -194,3 +194,16 @@ and append what changed, why, the actual date/time, and validation to
 entry helper. Codex, Cursor, and Claude Code entry-point instructions are included;
 configure other assistants to read AGENTS.md explicitly. Both teammates must pull
 these files for the instructions to apply locally.
+
+## Start a session
+
+After pulling the repository, open it as your project and invoke `/start Mahir`
+or `/start Mahika`. The shared instructions are in
+[the start skill](.agents/skills/start/SKILL.md). Claude Code and Cursor have
+repository command wrappers; Codex can use `$start` where skill discovery is
+available, or the `/start` instruction routed by AGENTS.md. Reload the project
+if a newly pulled command does not appear in your tool's menu.
+
+The skill reads the plan, validation notes, shared change log, Git state, and
+relevant code, then summarizes current context and next steps. It performs
+read-only onboarding; it does not automatically pull or spend credits.

@@ -37,3 +37,8 @@ Never claim checks ran if they did not. Log partial or blocked work accurately.
 
 This is an assistant workflow requirement, not automatic enforcement. Configure
 other tools to read this file before they edit the repository.
+
+## Session onboarding
+
+When the user invokes `/start`, `$start`, or asks to load project context, read
+and follow `.agents/skills/start/SKILL.md`. It applies to both Mahir and Mahika.

@@ -25,3 +25,12 @@ not been retroactively attributed to an assistant.
 - Change: Recorded Mahir and Mahika credit balances and updated combined provider totals in README and plan.
 - Reason: Use the supplied account balances for pilot and sweep planning instead of the outdated Modal estimate; preserve account-level accounting.
 - Validation: Verified sums: Sail 1000, Modal 451.5, Fireworks 400. Balances are user-reported; no provider calls made. git diff --check passed.
+
+## 2026-11-16T17:33:14-05:00 — Mahir
+
+- Entry ID: 052e2e46-a17c-4ab3-ad11-da01f55952a7
+- Assistant: Codex
+- Files: .agents/skills/start/SKILL.md, .claude/commands/start.md, .cursor/commands/start.md, AGENTS.md, README.md, CHANGELOG.md
+- Change: Added shared start skill and Cursor/Claude command wrappers, with Codex instruction routing.
+- Reason: Give both teammates a consistent context-loading workflow using current plans, change history, Git state, and relevant implementation before starting work.
+- Validation: Skill creator quick_validate passed; git diff --check passed. Command wrappers reference the shared skill. Client command-menu discovery has not been tested.
