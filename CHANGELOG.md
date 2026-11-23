@@ -34,3 +34,12 @@ not been retroactively attributed to an assistant.
 - Change: Added shared start skill and Cursor/Claude command wrappers, with Codex instruction routing.
 - Reason: Give both teammates a consistent context-loading workflow using current plans, change history, Git state, and relevant implementation before starting work.
 - Validation: Skill creator quick_validate passed; git diff --check passed. Command wrappers reference the shared skill. Client command-menu discovery has not been tested.
+
+## 2026-11-22T19:59:46-05:00 — Mahir
+
+- Entry ID: 9d712796-4d29-42eb-ad80-1e938134e92a
+- Assistant: Codex
+- Files: agents/coordinated.py, tests/test_coordinated.py, CHANGELOG.md
+- Change: Started coordinated-agent implementation: bounded concurrent rounds, own-draft retention, and measured solve wall time.
+- Reason: GitHub main was unchanged at 0cf8c8d. Sequential calls and synthetic latency prevented measuring parallelism; round barriers and stable agent order preserve consistent revision state.
+- Validation: Three offline unittest cases passed, covering overlapping calls, round barriers, stable ordering, own-state retention, cap=1, timing, invalid inputs and provider error propagation. git diff --check passed. Budget fairness and coordination accounting remain pending; no API calls.
