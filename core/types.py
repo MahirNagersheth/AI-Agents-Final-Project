@@ -45,10 +45,11 @@ class Result:
     passed: bool
     total_output_tokens: int
     latency_s: float
-    coordination_tokens: int = 0          # tokens spent on inter-agent messages
+    coordination_tokens: int = 0          # deprecated: revision output, not communication
     failure_tags: list[str] = field(default_factory=list)
     code: str = ""                        # final submitted code (for inspection)
 
+    communication: dict = field(default_factory=dict)
     evaluation: dict = field(default_factory=dict)
     selection_tied: bool = False
     truncated_calls: int = 0

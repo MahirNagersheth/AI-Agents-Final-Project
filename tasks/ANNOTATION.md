@@ -1,0 +1,26 @@
+# Pilot selection and decomposability rubric
+
+Pilot v1 freezes BigCodeBench v0.1.1 IDs 0, 1, 4, 5 and 6 and the snapshot
+checksum in research_pilot.json before any model outputs. These five
+standard-library tasks cover permutation/numerical aggregation, random strings,
+histogram merging, per-key statistics, and filesystem/regex selection. They
+form a bounded feasibility pilot, not a representative sample of all 1,140
+benchmark tasks. Avoid generalizing pilot accuracy or costs to library-heavy
+or more difficult tasks without a broader pilot.
+
+Label true when the specification admits multiple independent subproblems with
+an explicit merge and useful partial outputs. Mere sequential stages do not
+qualify. Label false for one tightly coupled calculation/selection procedure.
+This is structural task decomposability, not a claim that more LLMs will help
+or that the current debate strategy explicitly assigns subtasks.
+
+Labels: 0=false, 1=false, 4=true, 5=true, 6=false. Per-task reasoning is in the
+manifest. Labels are Codex-assisted annotations made for Mahir, not independent
+agreement by both teammates. Mahika should review the rubric blind to model
+outcomes. Record disagreements as new manifest versions before inference;
+never relabel after inspecting treatment performance. Tiny per-stratum counts
+make pilot H2 estimates exploratory only.
+
+The later 20–30 task set is not frozen yet: stratify by this rubric and task
+family/dependencies, expand the evaluator as needed, and size it using measured
+pilot costs. Do not select tasks based on which condition wins.

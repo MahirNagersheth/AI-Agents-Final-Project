@@ -42,7 +42,7 @@ subset, use `prepare_benchmark.py --version VERSION --ids ID ... --data NEW_PATH
 --manifest NEW_MANIFEST`. See `--help` for offline snapshot input.
 
 Before the research pilot, select representative tasks covering both strata and
-annotate `decomposability` by task ID with `{"label": true, "rationale": "..."}`
+annotate `decomposability` by task ID with `{"value": true, "reason": "..."}`
 or false, based on task structure before seeing outcomes. Missing labels stay
 unknown and are excluded from H2 strata. Keep the candidate manifest unchanged
 as integration evidence and create a separate research manifest. The full
@@ -72,9 +72,12 @@ pinned dependencies when expanding beyond standard-library tasks, and validate
 reference solutions inside that image before paid inference. Reference code
 must never be added to model prompts.
 
-Docker CLI was available during implementation, but its daemon was stopped.
-Container command restrictions were tested with mocks; an actual image build
-and live container validation remain outstanding.
+Local Docker validation is now complete. All five reference solutions passed
+(31 tests); all five negative controls failed. Nonroot/read-only filesystem,
+network denial, environment filtering and timeout checks passed. Run
+`python3 scripts/validate_evaluator.py` to reproduce; evidence is in
+`validation/evaluator-pilot-v1.json`. The Docker base image is digest-pinned.
+These checks do not establish a security boundary against every possible attack.
 
 ## Real pilot and measurement rules
 
@@ -100,17 +103,44 @@ qualify for latency; cached and mixed-account cells are excluded. Comparisons
 pair task and seed, average seeds within task, and bootstrap tasks. Latency is
 analyzed within deployment cohorts. Missing prices stay unknown; optional
 input/output USD-per-million config rates estimate token cost only, not GPU
-bills or unknown failed-request charges. Revision-output tokens retain their
-legacy label and are not a validated communication-overhead metric.
+bills or unknown failed-request charges. The `communication` record separates initial/revision output, total revision
+input and exact UTF-8 peer/own payload bytes. Peer token attribution remains
+null until a frozen tokenizer is available; bytes are never called tokens.
+The legacy `coordination_tokens` field is retained for compatibility only.
+Failure tags report observed evaluator status and truncation context, not MAST
+root causes or conclusions drawn from token ratios.
 
 ## Outstanding research work
 
-- Build/run Docker and validate benchmark reference solutions inside it.
-- Review the candidate tasks, annotate strata, and freeze the research pilot.
+- Mahika reviews the pre-outcome pilot labels in tasks/ANNOTATION.md; pilot v1
+  task IDs/checksum and assisted labels are fixed in tasks/research_pilot.json.
 - Verify matching model revisions/endpoints and Modal warm-up/serving settings.
 - Run paid pilot, size/freeze the sweep, then produce real results/report/poster.
-- Refine communication accounting and validate heuristic failure tags.
+- Add tokenizer-based peer-input attribution after model/tokenizer freeze;
+  manually review real failure transcripts before making MAST claims.
 
 On Mahir's machine, existing user NumPy and Matplotlib wheels have mixed CPU
 architectures. Use a clean virtual environment with architecture-matched
 dependencies on each laptop; the existing user packages were left unchanged.
+
+## Reproducible local setup and deliverable drafts
+
+Use Python 3.11 in a clean environment (offline checks also passed on local
+Python 3.9). The plotting dependency snapshot is version-pinned, not a
+cross-platform hashed lock; real provider packages remain in requirements.txt.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-offline.lock
+.venv/bin/python scripts/check_offline.py
+.venv/bin/python scripts/prepare_benchmark.py --restore tasks/research_pilot.json
+docker build -t ai-agents-eval:local eval/docker
+.venv/bin/python scripts/validate_evaluator.py
+```
+
+The automated local check runs tests plus a temporary 42-cell stub grid and
+verifies byte-identical resume. It does not require credentials or Docker.
+No hosted CI workflow is enabled, so pushing does not spend CI minutes.
+`report/REPORT_OUTLINE.md` and `report/POSTER_OUTLINE.md` provide methods and
+figure placeholders without invented findings. Provider/model validation and
+pilot/sweep expenditure remain separate gates.

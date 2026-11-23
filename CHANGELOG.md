@@ -70,3 +70,12 @@ not been retroactively attributed to an assistant.
 - Change: Implement non-training evaluation pipeline and analysis for teammate review
 - Reason: Complete Mahika-owned harness, benchmark loading, baselines and analysis while enforcing fixed token ceilings, isolated evaluation and reproducible account-aware runs
 - Validation: 27 offline tests passed; 42-cell stub pilot completed and resumed without duplicates; all cells satisfy budget and retain evaluation records; official v0.1.1 snapshot checksum and five-task loading/restoration verified; accuracy and latency figures rendered and visually checked in temporary clean plotting environment. Docker runtime unavailable, live container validation pending. No training or paid inference performed; candidate research strata not frozen.
+
+## 2026-11-22T20:57:40-05:00 — Mahir
+
+- Entry ID: 95eb9974-4d5a-409f-bce3-0d9c947a40e7
+- Assistant: Codex
+- Files: ACCOUNT_HANDOFF.md, EVALUATION.md, PLAN.md, PLAN_VALIDATION.md, README.md, agents/coordinated.py, core/types.py, eval/docker/Dockerfile, eval/failure_tags.py, eval/harness.py, eval/metrics.py, requirements.txt, requirements-offline.lock, tasks/loader.py, tasks/research_pilot.json, tasks/ANNOTATION.md, scripts/check_offline.py, scripts/validate_evaluator.py, tests/test_offline_readiness.py, validation/evaluator-pilot-v1.json, report/REPORT_OUTLINE.md, report/POSTER_OUTLINE.md
+- Change: Validate local Docker evaluator and prepare remaining zero-credit study infrastructure
+- Reason: Close local evaluator readiness gaps, freeze a bounded pre-outcome pilot, replace unsupported misalignment heuristics with observed evidence, and make offline checks and report preparation reproducible
+- Validation: 30 offline tests pass; 42-cell stub run passes budget/provenance checks and byte-identical resume. Local Docker: all five references pass 31 tests; five negative controls fail; nonroot/read-only, network, environment and timeout probes pass. Pilot labels validate as two decomposable and three monolithic; labels are assisted and await teammate review. Docker base digest and plotting dependency versions pinned. No paid APIs, cloud GPUs or hosted CI runs used.

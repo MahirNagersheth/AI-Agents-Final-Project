@@ -9,7 +9,8 @@ including scheduling and selection but excluding test execution.
 
 coordination_tokens currently retains the legacy meaning of revision-output
 usage. It is not a validated communication-overhead metric;
-communication accounting remains a research-readiness blocker.
+The communication record separates revision usage and peer-context bytes;
+peer-context token counts stay unknown without the frozen model tokenizer.
 """
 from __future__ import annotations
 
@@ -54,6 +55,10 @@ def solve(task: Task, *, budget_tokens: int, n: int, seed: int = 0,
 
     task_tokens = 0
     coord_tokens = 0
+    revision_inputs = []
+    peer_bytes = 0
+    own_bytes = 0
+    peer_messages = 0
     started = perf_counter()
 
     # map preserves agent order even when calls finish out of order. Each round
@@ -73,6 +78,10 @@ def solve(task: Task, *, budget_tokens: int, n: int, seed: int = 0,
         task_tokens += sum(comp.output_tokens for comp in initial)
 
         for r in range(ROUNDS):
+            # Payload bytes are exact UTF-8 counts, not estimated tokenizer tokens.
+            peer_bytes += (n - 1) * sum(len(d.encode('utf-8')) for d in drafts)
+            own_bytes += sum(len(d.encode('utf-8')) for d in drafts)
+            peer_messages += n * (n - 1)
             calls = [
                 (_revision_prompt(task, [d for j, d in enumerate(drafts) if j != i],
                                   own=drafts[i]),
@@ -80,6 +89,7 @@ def solve(task: Task, *, budget_tokens: int, n: int, seed: int = 0,
                 for i in range(n)
             ]
             revisions = list(pool.map(generate_call, calls))
+            revision_inputs.extend(comp.input_tokens for comp in revisions)
             drafts = [extract_code(comp.text) for comp in revisions]
             # Legacy field: revision output, NOT a validated communication-token
             # measure. Separate input/communication accounting remains pending.
@@ -93,4 +103,15 @@ def solve(task: Task, *, budget_tokens: int, n: int, seed: int = 0,
     return Result(task_id=task.id, condition="coordinated", n=n, seed=seed, model=model,
                   passed=evaluation.passed, total_output_tokens=task_tokens + coord_tokens,
                   latency_s=latency, coordination_tokens=coord_tokens, code=final, selection_tied=selection["tied"],
-                  evaluation=evaluation.to_dict())
+                  evaluation=evaluation.to_dict(),
+                  communication={
+                      "schema": "revision-context-v1",
+                      "initial_output_tokens": task_tokens,
+                      "revision_output_tokens": coord_tokens,
+                      "revision_input_tokens": sum(revision_inputs) if all(v is not None for v in revision_inputs) else None,
+                      "peer_payload_utf8_bytes": peer_bytes,
+                      "own_payload_utf8_bytes": own_bytes,
+                      "peer_messages": peer_messages,
+                      "peer_context_tokens": None,
+                      "note": "Revision input includes task, own draft, peers and instructions; peer tokens require a frozen tokenizer. Revision output is not communication overhead."
+                  })

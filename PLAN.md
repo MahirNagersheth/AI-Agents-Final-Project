@@ -192,3 +192,18 @@ Sources reviewed: [Sail models](https://docs.sailresearch.com/models),
 Accounts remain separate; use balances cumulatively with Mahir first and Mahika
 next per provider. Balances are not merged or transferred. See ACCOUNT_HANDOFF.md
 for selection commands, readiness requirements, and checkpoint semantics.
+
+## 10. Offline readiness — November 22, 2026
+
+Pilot task manifest: tasks/research_pilot.json, BigCodeBench v0.1.1 IDs
+0/1/4/5/6. Labels are assisted, pre-outcome annotations under the documented
+rubric; Mahika review is pending. This is a standard-library feasibility subset,
+not a representative full-benchmark sample. The full sweep remains unfrozen.
+
+Local Docker reference validation passes all five tasks (31 tests), rejects
+five negative controls and passes isolation/timeout probes. The base image is
+pinned by digest. Local automated checks cover tests, budget/provenance and
+byte-identical 42-cell resume. Communication reports revision output and exact
+payload bytes separately; token attribution awaits a frozen tokenizer. Failure
+tags report observed evaluator outcomes; MAST causal labels require transcript
+review. See EVALUATION.md and validation/evaluator-pilot-v1.json.

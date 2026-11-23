@@ -112,15 +112,16 @@ def run(tasks, conditions, n_values, seeds, *, provider=None,
                                 # Each N has its own budget and checkpoint namespace.
                                 result = solve(task, budget_tokens=budget, n=n, seed=seed,
                                                provider=provider, model=config.FROZEN['model_id'])
-                                if not result.passed:
-                                    result.failure_tags = tag_failure(result)
+                                usage = session.usage()
+                                result.truncated_calls = usage['truncated_calls']
+                                result.failure_tags = tag_failure(result)
                                 record = asdict(result)  # retain code for reproducibility
                                 record.update(session.provenance())
                                 # Primary strategies measure elapsed solve time before evaluation.
                                 record['latency_valid'] &= cond in config.PRIMARY_CONDITIONS
                                 if result.total_output_tokens > budget:
                                     raise ValueError('Strategy exceeded global output budget')
-                                record.update(session.usage())
+                                record.update(usage)
                                 record['decomposable'] = task.decomposable
                                 record['budget_tokens'] = budget
                                 with store.connect() as db:

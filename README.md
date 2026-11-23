@@ -47,8 +47,8 @@ The **ensemble** condition is the critical control: it isolates coordination fro
 - Unit-test pass / resolve rate
 - Total output tokens and estimated cost
 - Latency (Modal only)
-- Coordination overhead = share of tokens spent on inter-agent messages vs. task work
-- Failure category (MAST taxonomy)
+- Revision-output usage, peer-message counts and peer-context UTF-8 bytes (token attribution pending)
+- Observed evaluator failure status; MAST root causes require transcript review
 
 ---
 
@@ -223,5 +223,6 @@ check. Live deployments and model compatibility still need verification.
 
 See [EVALUATION.md](EVALUATION.md) for offline tests, checkpointed pilot/sweep
 commands, benchmark snapshot restoration, Docker setup and paired analysis.
-The implementation has offline validation; the live evaluator and paid research
-pilot remain pending. No model training is part of this experiment plan.
+The local Docker evaluator and five-task reference checks pass. Pilot task IDs
+and assisted labels are fixed; teammate label review, model checks and paid
+inference remain pending. No model training is part of this experiment plan.

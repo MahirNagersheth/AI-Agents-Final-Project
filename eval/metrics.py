@@ -58,7 +58,7 @@ def break_even_n(agg: dict, target="coordinated", baseline="ensemble"):
 
 
 def summary_table(agg: dict) -> str:
-    lines = [f"{'condition':15s} {'n':>3} {'pass':>6} {'tokens':>8} {'latency':>8} {'coord':>7}"]
+    lines = [f"{'condition':15s} {'n':>3} {'pass':>6} {'tokens':>8} {'latency':>8} {'rev_out':>7}"]
     for (cond, n) in sorted(agg):
         a = agg[(cond, n)]
         lines.append(f"{cond:15s} {n:>3} {a['pass_rate']:>6.2f} "
@@ -165,6 +165,14 @@ def report_results(rows, repeats=2000):
                        'known_estimated_token_cost_usd': sum(known_costs) if known_costs else None,
                        'cells_without_cost_estimate': len(rows) - len(known_costs),
                        'note': 'Token estimates only; GPU runtime and uncertain failed-request charges are excluded'}
+    contexts = [r['communication'] for r in rows if r.get('communication')]
+    report['communication'] = {
+        'cells_with_accounting': len(contexts),
+        'revision_output_tokens': sum(c.get('revision_output_tokens', 0) for c in contexts),
+        'peer_payload_utf8_bytes': sum(c.get('peer_payload_utf8_bytes', 0) for c in contexts),
+        'peer_messages': sum(c.get('peer_messages', 0) for c in contexts),
+        'peer_context_tokens': None,
+        'note': 'Bytes are exact payload sizes; revision output is not communication overhead. Peer token attribution requires a frozen tokenizer.'}
     # Strict JSON: missing latency is null, never NaN or a fictitious zero.
     import math
     def finite(value):

@@ -124,7 +124,8 @@ The November 16 credit balances remain historical, not an automatic balance feed
 ## Remaining research gates
 
 The benchmark loader, primary-condition token ceilings/concurrency, Docker
-executor, and paired analysis are implemented; see EVALUATION.md. Live container
-validation, representative task/stratum selection, verified model serving,
-coordination accounting and final experiment freeze remain open. No paid pilot
+executor, and paired analysis are implemented; see EVALUATION.md. Local container
+validation now passes. A five-task standard-library feasibility pilot is fixed;
+teammate annotation review, broader study selection, verified model serving,
+tokenizer-based communication attribution and final sweep freeze remain open. No paid pilot
 or training was run during this implementation.

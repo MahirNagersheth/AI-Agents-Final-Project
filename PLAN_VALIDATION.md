@@ -71,3 +71,15 @@ pilot/sweep and final report remain pending. Communication overhead still uses
 legacy revision-output accounting and failure tags remain heuristic. See
 EVALUATION.md for commands and measurement limitations. No training or paid
 inference was performed.
+
+## November 22 local validation follow-up
+
+The earlier Docker blocker is resolved: all five pilot references pass 31 tests
+in the local container, all negative controls fail, and isolation/timeout probes
+pass. The five-task pilot now has a pre-outcome annotated manifest and explicit
+standard-library selection limits. Thirty offline tests and a 42-cell resume
+check pass. Dependency pins, local automation and report/poster outlines are
+included. Communication fields no longer equate revision output with peer
+communication; unsupported misalignment tags were replaced with observed
+failure statuses. Model/tokenizer/serving verification, independent annotation
+review, paid pilot/sweep and evidence-based research conclusions remain pending.

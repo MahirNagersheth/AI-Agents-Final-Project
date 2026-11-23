@@ -1,4 +1,4 @@
-"""Load tasks. Sample tasks ship with the repo; BigCodeBench is a TODO stub.
+"""Load sample tasks and checksum-pinned BigCodeBench snapshots.
 
 In stub provider mode, the loader appends a hidden '#REF:' block to each task's
 prompt carrying the reference solution, so the stub model can 'solve' it and the
