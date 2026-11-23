@@ -43,3 +43,12 @@ not been retroactively attributed to an assistant.
 - Change: Started coordinated-agent implementation: bounded concurrent rounds, own-draft retention, and measured solve wall time.
 - Reason: GitHub main was unchanged at 0cf8c8d. Sequential calls and synthetic latency prevented measuring parallelism; round barriers and stable agent order preserve consistent revision state.
 - Validation: Three offline unittest cases passed, covering overlapping calls, round barriers, stable ordering, own-state retention, cap=1, timing, invalid inputs and provider error propagation. git diff --check passed. Budget fairness and coordination accounting remain pending; no API calls.
+
+## 2026-11-22T20:09:27-05:00 — Mahir
+
+- Entry ID: d3cb409c-d02c-4367-a555-41b2312a2d7c
+- Assistant: Codex
+- Files: core/config.py, scripts/run_pilot.py, scripts/run_sweep.py, tests/test_account_selection.py, PLAN.md, ACCOUNT_HANDOFF.md, CHANGELOG.md
+- Change: Selected Gemma 4 12B IT for pilot validation, limited default runs to three primary conditions, and added independent provider account selectors and handoff requirements.
+- Reason: Prioritize a feasible study and support cumulative use of separate teammate credits without silently changing models or assuming Modal resources migrate with credentials.
+- Validation: Five offline tests passed and git diff --check passed. Read-only Sail models request confirmed candidate availability. Consulted provider/model documentation. No inference or deployment performed; automatic exhaustion recovery, Modal migration, and Fireworks model compatibility remain unimplemented or unverified.

@@ -116,7 +116,7 @@ These are ranked by how much they save.
 ## 5. Frozen decisions (fill in and do not change after the sweep starts)
 
 ```
-Model ID:            <e.g. zai-org/GLM-5.2-FP8>    [decide W1]
+Pilot model:         google/gemma-4-12B-it [selected; deployment validation pending]
 Primary benchmark:   BigCodeBench subset
 Tasks (count):       <20-30, set after pilot>
 N values:            1, 2, 4, 8, 16
@@ -169,3 +169,26 @@ provider credits; USD equivalence and expiry were not supplied. Treat each
 account balance separately when scheduling runs. These totals replace the old
 approximate Modal balance of 390. Final pilot/sweep allocations remain unset
 until model choice and measured cost per cell are available.
+
+
+## 9. Team decisions — November 22, 2026
+
+Primary scope is single, ensemble, coordinated. Manager-worker is deferred and
+removed from default pilot/sweep conditions; its code remains available.
+
+Select `google/gemma-4-12B-it` for pilot validation. Mahir's Sail `/v1/models`
+returned this exact ID on November 22. This is a candidate selection, not a
+claim of successful inference or a frozen checkpoint revision. Its relatively
+small parameter count makes self-hosting a practical candidate compared with
+the much larger Sail alternatives; actual GPU/context/concurrency fit must be
+measured. Validate Modal and inspect pilot accuracy before freezing the study.
+A matching Fireworks deployment has not been verified: do not substitute a
+different model or silently fail over to Fireworks. The goal is a sound study,
+not spending all provider balances.
+
+Sources reviewed: [Sail models](https://docs.sailresearch.com/models),
+[Google model card](https://huggingface.co/google/gemma-4-12B-it).
+
+Accounts remain separate; use balances cumulatively with Mahir first and Mahika
+next per provider. Balances are not merged or transferred. See ACCOUNT_HANDOFF.md
+for selection commands, readiness requirements, and checkpoint semantics.

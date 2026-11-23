@@ -18,7 +18,7 @@ RESULTS = "results/pilot.jsonl"
 
 def main():
     tasks = load_sample_tasks()                 # 3 sample tasks ship with the repo
-    conditions = ["single", "ensemble", "coordinated", "manager_worker"]
+    conditions = config.PRIMARY_CONDITIONS
     n_values = [1, 2, 4]                         # small for the pilot
     seeds = [1, 2]
 

@@ -22,7 +22,7 @@ RESULTS = "results/runs.jsonl"
 def main():
     # TODO: swap load_sample_tasks() for load_bigcodebench_subset(FROZEN_IDS)
     tasks = load_sample_tasks()
-    conditions = ["single", "ensemble", "coordinated", "manager_worker"]
+    conditions = config.PRIMARY_CONDITIONS
     n_values = config.FROZEN["n_values"]
     seeds = config.FROZEN["seeds"]
 

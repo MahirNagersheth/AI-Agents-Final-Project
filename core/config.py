@@ -17,26 +17,38 @@ except Exception:
 USER_PREFIX = os.environ.get("USER_PREFIX", "MAHIKA")
 
 
-def _env(suffix: str, default: str = "") -> str:
-    return os.environ.get(f"{USER_PREFIX}_{suffix}", default)
+def _owner(provider: str) -> str:
+    owner = os.environ.get(f"{provider.upper()}_ACCOUNT", USER_PREFIX).upper()
+    if owner not in {"MAHIR", "MAHIKA"}:
+        raise ValueError(f"{provider.upper()}_ACCOUNT must be MAHIR or MAHIKA")
+    return owner
 
 
-SAIL_API_KEY = _env("SAIL_API_KEY")
-SAIL_BASE_URL = _env("SAIL_BASE_URL", "https://api.sailresearch.com/v1")
-SAIL_MODEL = _env("SAIL_MODEL")
+SAIL_ACCOUNT = _owner("sail")
+FIREWORKS_ACCOUNT = _owner("fireworks")
+MODAL_ACCOUNT = _owner("modal")
 
-FIREWORKS_API_KEY = _env("FIREWORKS_API_KEY")
-FIREWORKS_BASE_URL = _env("FIREWORKS_BASE_URL", "https://api.fireworks.ai/inference/v1")
 
-MODAL_TOKEN_ID = _env("MODAL_TOKEN_ID")
-MODAL_TOKEN_SECRET = _env("MODAL_TOKEN_SECRET")
-# The vLLM web endpoint you deploy on Modal (OpenAI-compatible). Set after deploy.
-MODAL_ENDPOINT = _env("MODAL_ENDPOINT", "")
+def _env(owner: str, suffix: str, default: str = "") -> str:
+    return os.environ.get(f"{owner}_{suffix}", default)
+
+
+SAIL_API_KEY = _env(SAIL_ACCOUNT, "SAIL_API_KEY")
+SAIL_BASE_URL = _env(SAIL_ACCOUNT, "SAIL_BASE_URL", "https://api.sailresearch.com/v1")
+SAIL_MODEL = _env(SAIL_ACCOUNT, "SAIL_MODEL")
+FIREWORKS_API_KEY = _env(FIREWORKS_ACCOUNT, "FIREWORKS_API_KEY")
+FIREWORKS_BASE_URL = _env(FIREWORKS_ACCOUNT, "FIREWORKS_BASE_URL", "https://api.fireworks.ai/inference/v1")
+MODAL_TOKEN_ID = _env(MODAL_ACCOUNT, "MODAL_TOKEN_ID")
+MODAL_TOKEN_SECRET = _env(MODAL_ACCOUNT, "MODAL_TOKEN_SECRET")
+MODAL_ENDPOINT = _env(MODAL_ACCOUNT, "MODAL_ENDPOINT")
+PRIMARY_CONDITIONS = ["single", "ensemble", "coordinated"]
+# Selected for pilot validation; checkpoint revision/serving settings not frozen.
+PILOT_MODEL_ID = "google/gemma-4-12B-it"
 
 
 # --- Frozen experiment decisions (edit after pilot, then stop) ---
 FROZEN = {
-    "model_id": SAIL_MODEL or "stub-model",   # the ONE model used everywhere
+    "model_id": os.environ.get("MODEL_ID", PILOT_MODEL_ID),   # the ONE model used everywhere
     "default_provider": os.environ.get("PROVIDER", "stub"),  # stub | sail | fireworks | modal
     "benchmark": "bigcodebench-subset",
     "n_values": [1, 2, 4, 8, 16],
