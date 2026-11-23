@@ -11,6 +11,7 @@ Swap providers by passing provider=... ; nothing else in the codebase changes.
 from __future__ import annotations
 
 import hashlib
+import os
 import time
 
 from core.types import Completion
@@ -90,8 +91,14 @@ def generate(prompt: str, *, provider: str | None = None, model: str | None = No
     if provider == "modal":
         if not config.MODAL_ENDPOINT:
             raise ValueError("Set MAHIKA_MODAL_ENDPOINT to your deployed vLLM URL.")
+        # Endpoint auth is SEPARATE from the Modal SDK deploy tokens (see
+        # ACCOUNT_HANDOFF.md). The vLLM server is started with --api-key equal to
+        # <ACCOUNT>_MODAL_ENDPOINT_KEY; send that here. Fall back to the SDK
+        # secret only for older single-key deployments.
+        endpoint_key = (os.environ.get(f"{config.MODAL_ACCOUNT}_MODAL_ENDPOINT_KEY")
+                        or config.MODAL_TOKEN_SECRET or "x")
         return _openai_generate(prompt, base_url=config.MODAL_ENDPOINT,
-                                api_key=config.MODAL_TOKEN_SECRET or "x", model=model,
+                                api_key=endpoint_key, model=model,
                                 max_tokens=max_tokens, seed=seed, tools=tools)
 
     raise ValueError(f"Unknown provider: {provider}")

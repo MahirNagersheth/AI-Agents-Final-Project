@@ -18,12 +18,30 @@ import os
 from core.types import Task
 from core import config
 
+# Prepended to every candidate program so plotting/benchmark code cannot open a
+# GUI window and block the run. Forces a headless matplotlib backend BEFORE the
+# candidate imports matplotlib, and makes plt.show() a no-op. Many BigCodeBench
+# tasks draw charts; without this they freeze on plt.show() waiting for a click.
+_HEADLESS_PREAMBLE = (
+    "import os as _os\n"
+    "_os.environ.setdefault('MPLBACKEND', 'Agg')\n"
+    "try:\n"
+    "    import matplotlib as _mpl\n"
+    "    _mpl.use('Agg', force=True)\n"
+    "    import matplotlib.pyplot as _plt\n"
+    "    _plt.show = lambda *a, **k: None\n"
+    "except Exception:\n"
+    "    pass\n"
+)
+
 
 def run_tests(code: str, task: Task, timeout_s: int | None = None) -> bool:
     timeout_s = timeout_s or config.FROZEN["exec_timeout_s"]
     if not code or task.entry_point not in code:
         return False
-    program = code + "\n\n" + task.test_code + "\nprint('OK_ALL_PASS')\n"
+    program = _HEADLESS_PREAMBLE + "\n" + code + "\n\n" + task.test_code + "\nprint('OK_ALL_PASS')\n"
+    # headless env as a second guard (read by matplotlib even under `python -I`)
+    env = dict(os.environ, MPLBACKEND="Agg")
     with tempfile.TemporaryDirectory() as d:
         path = os.path.join(d, "candidate.py")
         with open(path, "w") as f:
@@ -31,7 +49,7 @@ def run_tests(code: str, task: Task, timeout_s: int | None = None) -> bool:
         try:
             proc = subprocess.run(
                 [sys.executable, "-I", path],
-                cwd=d, capture_output=True, text=True, timeout=timeout_s,
+                cwd=d, capture_output=True, text=True, timeout=timeout_s, env=env,
             )
         except subprocess.TimeoutExpired:
             return False

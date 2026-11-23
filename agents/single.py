@@ -11,9 +11,11 @@ from eval.executor import run_tests
 def solve(task: Task, *, budget_tokens: int, n: int = 1, seed: int = 0,
           provider: str | None = None, model: str | None = None) -> Result:
     model = model or config.FROZEN["model_id"]
+    # single agent gets the FULL matched budget in one call (no per-call cap),
+    # so it is compared against the ensemble/coordinated at the same ceiling B.
+    # A ceiling does not force the model to consume it; actual usage is recorded.
     comp = router.generate(build_prompt(task), provider=provider, model=model,
-                           max_tokens=min(budget_tokens, config.FROZEN["per_call_max_tokens"]),
-                           seed=seed)
+                           max_tokens=budget_tokens, seed=seed)
     code = extract_code(comp.text)
     passed = run_tests(code, task)
     return Result(task_id=task.id, condition="single", n=1, seed=seed, model=model,

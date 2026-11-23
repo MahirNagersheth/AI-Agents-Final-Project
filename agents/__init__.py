@@ -8,7 +8,9 @@ REGISTRY = {
     "manager_worker": manager_worker.solve,
 }
 
-# conditions that support the cheap whole-curve shortcut (sample once, subsample)
-CURVE = {
-    "ensemble": ensemble.solve_curve,
-}
+# No condition uses a sample-once/subsample shortcut for the PRIMARY sweep:
+# that would break the fixed-budget match (see agents/ensemble.py). Each
+# (condition, n, seed) cell is run at the full matched budget by the harness.
+# ensemble.solve_fixed_per_sample() exists for a separately labeled secondary
+# analysis and is invoked explicitly, not through this registry.
+CURVE = {}
