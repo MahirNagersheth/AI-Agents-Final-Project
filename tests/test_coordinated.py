@@ -1,3 +1,4 @@
+from eval.executor import Evaluation
 import threading
 import time
 import unittest
@@ -35,7 +36,7 @@ class CoordinatedTests(unittest.TestCase):
 
         task = Task('test', 'Return an integer', '', 'answer')
         with patch.object(coordinated.router, 'generate', side_effect=generate), \
-                patch.object(coordinated, 'run_tests', return_value=True):
+                patch.object(coordinated, 'evaluate', return_value=Evaluation(True, 'passed', 0)):
             result = coordinated.solve(task, budget_tokens=600, n=2, seed=1,
                                        max_concurrency=2)
         self.assertEqual(peak, 2)
@@ -57,7 +58,7 @@ class CoordinatedTests(unittest.TestCase):
             return Completion('def answer(): return 1', 1, 0)
         task = Task('test', 'Return one', '', 'answer')
         with patch.object(coordinated.router, 'generate', side_effect=generate), \
-                patch.object(coordinated, 'run_tests', return_value=True):
+                patch.object(coordinated, 'evaluate', return_value=Evaluation(True, 'passed', 0)):
             coordinated.solve(task, budget_tokens=600, n=3, max_concurrency=1)
         with patch.object(coordinated.router, 'generate', side_effect=RuntimeError('provider')):
             with self.assertRaisesRegex(RuntimeError, 'provider'):

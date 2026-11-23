@@ -165,7 +165,7 @@ class Session:
                                (account.owner, account.deployment, call_id))
                 response = self.send(account, **request)
                 saved = {'text': response.text, 'output_tokens': response.output_tokens,
-                         'latency_s': response.latency_s, 'input_tokens': response.input_tokens}
+                         'latency_s': response.latency_s, 'input_tokens': response.input_tokens, 'finish_reason': response.finish_reason}
                 with self.store.connect() as db:
                     db.execute("UPDATE calls SET state='done', response=? WHERE id=?",
                                (json.dumps(saved), call_id))
@@ -193,6 +193,22 @@ class Session:
                     self.condition.notify_all()
             if quota:
                 self.store.event('handoff', call_id, account.owner)
+
+    def usage(self):
+        with self.store.connect() as db:
+            responses = [json.loads(r[0]) for r in db.execute(
+                "SELECT response FROM calls WHERE experiment=? AND cell=? AND state='done'",
+                (self.id, self.cell_id))]
+        inputs = [r.get('input_tokens') for r in responses]
+        input_tokens = sum(inputs) if all(v is not None for v in inputs) else None
+        output_tokens = sum(r['output_tokens'] for r in responses)
+        rates = self.manifest['config']
+        inp, out = rates.get('input_usd_per_million'), rates.get('output_usd_per_million')
+        estimate = ((input_tokens * inp + output_tokens * out) / 1e6
+                    if input_tokens is not None and inp is not None and out is not None else None)
+        return {'input_tokens': input_tokens, 'measured_output_tokens': output_tokens,
+                'estimated_token_cost_usd': estimate,
+                'truncated_calls': sum(r.get('finish_reason') == 'length' for r in responses)}
 
     def provenance(self):
         with self.store.connect() as db:

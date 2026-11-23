@@ -53,3 +53,21 @@ signals. Modal uses endpoint proxy authentication. Latency reports exclude
 cached/mixed/unverified timing cohorts. See ACCOUNT_HANDOFF.md for requirements
 and limits. This does not close deployment, sandbox, benchmark, overall budget,
 model-freeze, or statistical-analysis gates; the original table is a dated audit.
+
+## November 22 non-training evaluation update (review branch)
+
+Implemented exact primary-condition budget allocation, measured concurrency,
+checksum-pinned BigCodeBench loading, Docker evaluation with actual unittest
+execution, structured evaluation diagnostics, input/output accounting, tie and
+truncation records, task-cluster bootstrap comparisons against both baselines,
+stratified accuracy plots and separate latency cohorts. The 27 offline tests
+pass; a 42-cell stub grid completes and resumes without duplicate cells. The
+five candidate benchmark tasks load from the verified official v0.1.1 snapshot.
+These are integration tasks, not the frozen representative research split.
+
+Docker was not running: actual container execution remains unvalidated. Model
+serving, research subset/stratum review, reference-solution validation, paid
+pilot/sweep and final report remain pending. Communication overhead still uses
+legacy revision-output accounting and failure tags remain heuristic. See
+EVALUATION.md for commands and measurement limitations. No training or paid
+inference was performed.

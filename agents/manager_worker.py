@@ -22,7 +22,7 @@ def solve(task: Task, *, budget_tokens: int, n: int, seed: int = 0,
     model = model or config.FROZEN["model_id"]
     workers = max(1, n - 1)  # one slot is the manager
     per_call = max(1, min(budget_tokens // max(1, n + 1),
-                          config.FROZEN["per_call_max_tokens"]))
+                          config.FROZEN.get("per_call_max_tokens", budget_tokens)))
 
     task_tokens = 0
     coord_tokens = 0

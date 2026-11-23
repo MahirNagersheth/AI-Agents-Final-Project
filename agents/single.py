@@ -1,21 +1,24 @@
-"""Condition: single agent. One call, at the full budget. The baseline."""
+"""Single sample receives the entire output-token ceiling."""
 from __future__ import annotations
-
-from core.types import Task, Result
+from time import perf_counter
 from core import config
-from providers import router
+from core.types import Result
 from agents.base import build_prompt, extract_code
-from eval.executor import run_tests
+from agents.execution import allocate_budget, generate_batch
+from eval.executor import evaluate
 
 
-def solve(task: Task, *, budget_tokens: int, n: int = 1, seed: int = 0,
-          provider: str | None = None, model: str | None = None) -> Result:
-    model = model or config.FROZEN["model_id"]
-    comp = router.generate(build_prompt(task), provider=provider, model=model,
-                           max_tokens=min(budget_tokens, config.FROZEN["per_call_max_tokens"]),
-                           seed=seed)
-    code = extract_code(comp.text)
-    passed = run_tests(code, task)
-    return Result(task_id=task.id, condition="single", n=1, seed=seed, model=model,
-                  passed=passed, total_output_tokens=comp.output_tokens,
-                  latency_s=comp.latency_s, coordination_tokens=0, code=code)
+def solve(task, *, budget_tokens, n=1, seed=0, provider=None, model=None):
+    if n != 1:
+        raise ValueError('Single condition requires n=1')
+    model = model or config.FROZEN['model_id']
+    started = perf_counter()
+    completion = generate_batch([build_prompt(task)], allocate_budget(budget_tokens, 1), [seed],
+                                provider=provider, model=model)[0]
+    code = extract_code(completion.text)
+    latency = perf_counter() - started
+    evaluation = evaluate(code, task)
+    return Result(task.id, 'single', 1, seed, model, evaluation.passed,
+                  completion.output_tokens, latency, code=code,
+                  evaluation=evaluation.to_dict(),
+                  truncated_calls=int(completion.finish_reason == 'length'))

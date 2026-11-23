@@ -22,15 +22,19 @@ def extract_code(text: str) -> str:
     return (m.group(1) if m else text).strip()
 
 
-def majority_vote(codes: list[str]) -> str:
-    """Pick the most common solution (canonicalized by whitespace).
+def vote_details(codes):
+    """Exact normalized-code vote; ties choose the earliest agent deterministically.
 
-    This is how the ensemble turns N samples into ONE answer with no
-    coordination — the baseline that isolates 'more samples' from 'coordination'.
+    This is selected-answer accuracy, not oracle pass@N. Hidden tests are unused.
     """
     if not codes:
-        return ""
+        return {"code": "", "tied": False}
     norm = ["\n".join(line.rstrip() for line in c.strip().splitlines()) for c in codes]
     counts = Counter(norm)
-    winner, _ = counts.most_common(1)[0]
-    return winner
+    best = max(counts.values())
+    return {"code": next(c for c in norm if counts[c] == best),
+            "tied": sum(count == best for count in counts.values()) > 1}
+
+
+def majority_vote(codes):
+    return vote_details(codes)['code']

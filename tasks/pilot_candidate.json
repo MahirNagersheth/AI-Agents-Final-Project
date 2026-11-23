@@ -1,0 +1,17 @@
+{
+  "dataset": "bigcode/bigcodebench",
+  "version": "v0.1.1",
+  "source": "https://github.com/bigcode-project/bigcodebench-annotation/releases/download/v0.1.1/BigCodeBench.jsonl.gz",
+  "data_file": "../results/datasets/BigCodeBench-v0.1.1.jsonl",
+  "sha256": "c56ccb39ad0b7bce6380d1a0c439b8b03bd7e53cf045d31b149f633f0085c8f6",
+  "prompt_mode": "instruct",
+  "task_ids": [
+    "BigCodeBench/0",
+    "BigCodeBench/1",
+    "BigCodeBench/4",
+    "BigCodeBench/5",
+    "BigCodeBench/6"
+  ],
+  "decomposability": {},
+  "selection_status": "candidate subset; annotate strata before study freeze"
+}

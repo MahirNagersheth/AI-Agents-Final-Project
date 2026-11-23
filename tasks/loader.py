@@ -29,16 +29,56 @@ def load_sample_tasks(for_stub: bool | None = None) -> list[Task]:
             prompt = prompt + f"\n\n#REF:\n{r['reference']}\n#ENDREF"
         tasks.append(Task(id=r["id"], prompt=prompt, test_code=r["test_code"],
                           entry_point=r["entry_point"],
-                          decomposable=r.get("decomposable", False)))
+                          decomposable=r.get("decomposable"),
+                          trusted_fixture=bool(for_stub), dataset_revision="sample-v1"))
     return tasks
 
 
-def load_bigcodebench_subset(task_ids: list[str] | None = None) -> list[Task]:
-    """TODO (Mahika): load from the BigCodeBench HF dataset and map fields to Task.
+def load_bigcodebench_subset(task_ids=None, *, manifest_path=None):
+    """Load a frozen local JSONL snapshot; never download or expose reference answers.
 
-        from datasets import load_dataset
-        ds = load_dataset("bigcode/bigcodebench", split="v0.1.2")
-        # map: complete_prompt -> prompt, test -> test_code, entry_point -> entry_point
-    Keep a fixed, committed list of task_ids so the eval set is frozen.
+    Manifest pins dataset SHA256, task IDs, prompt mode and optional human
+    decomposability labels. It is built separately by scripts/prepare_benchmark.py.
     """
-    raise NotImplementedError("Wire up BigCodeBench here; see docstring.")
+    from pathlib import Path
+    import hashlib
+    manifest_path = Path(manifest_path or Path(_HERE) / "bigcodebench_manifest.json")
+    manifest = json.loads(manifest_path.read_text())
+    if manifest.get('dataset') != 'bigcode/bigcodebench':
+        raise ValueError('Unexpected benchmark dataset')
+    path = (manifest_path.parent / manifest['data_file']).resolve()
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != manifest['sha256']:
+        raise ValueError('Dataset hash mismatch; refusing changed benchmark')
+    selected = manifest['task_ids'] if task_ids is None else task_ids
+    if not selected or len(set(selected)) != len(selected):
+        raise ValueError('Task IDs must be nonempty and unique')
+    if not set(selected) <= set(manifest['task_ids']):
+        raise ValueError('Requested task is outside the frozen subset')
+    rows = [json.loads(line) for line in data.decode().splitlines() if line.strip()]
+    by_id = {r['task_id']: r for r in rows}
+    if len(by_id) != len(rows):
+        raise ValueError('Duplicate benchmark IDs')
+    if not set(selected) <= set(by_id):
+        raise ValueError('Frozen task IDs missing from dataset')
+    mode = manifest.get('prompt_mode', 'instruct')
+    if mode not in ('instruct', 'complete'):
+        raise ValueError('Unknown prompt mode')
+    labels = manifest.get('decomposability', {})
+    tasks = []
+    for task_id in selected:
+        row = by_id[task_id]
+        label = labels.get(task_id, {}).get('value')
+        if label is not None and type(label) is not bool:
+            raise ValueError('Decomposability must be true/false/null')
+        if label is not None and not labels[task_id].get('reason'):
+            raise ValueError('Decomposability labels require a rationale')
+        prompt = row[mode + '_prompt']
+        if mode == 'instruct':
+            prompt += '\nFunction signature/import context:\n' + row['code_prompt']
+        if not prompt.strip() or not row['test'].strip() or not row['entry_point'].isidentifier():
+            raise ValueError('Invalid benchmark task fields')
+        tasks.append(Task(task_id, prompt, row['test'], row['entry_point'], label,
+                          test_kind='unittest', trusted_fixture=False,
+                          dataset_revision=manifest['version'] + ':' + manifest['sha256']))
+    return tasks

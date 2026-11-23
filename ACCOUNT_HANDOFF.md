@@ -25,7 +25,7 @@ still uses the explicit ACCOUNT/USER_PREFIX selectors.
 - Account exhaustion persists in that checkpoint database until explicitly reset.
 - Resumed/mixed-account calls cannot produce valid latency results. Aggregation
   suppresses latency across multiple deployments; filter a single deployment
-  cohort for a latency comparison. Legacy ensemble/manager timing remains invalid.
+  cohort for a latency comparison. Optional manager-worker timing remains outside the primary harness.
 - JSONL is an atomic export of committed SQLite cells, not the source of resume
   truth. The database has one owning process; agent threads may run concurrently.
   File locking supports macOS/Linux. No distributed scheduler is implemented.
@@ -82,7 +82,7 @@ stub. Set RESULTS_PATH to isolate experiments, for example:
 ```sh
 PROVIDER=stub RESULTS_PATH=results/handoff-smoke.jsonl python scripts/run_pilot.py
 # Real requests only after provider readiness AND experiment safety gates pass:
-PROVIDER=sail RESULTS_PATH=results/sail-pilot.jsonl python scripts/run_pilot.py
+python scripts/run_pilot.py --provider sail --benchmark-manifest tasks/research_pilot.json --results results/sail-pilot.jsonl
 ```
 
 Rerun the same command after an interruption. Completed calls are not sent again.
@@ -123,7 +123,8 @@ The November 16 credit balances remain historical, not an automatic balance feed
 
 ## Remaining research gates
 
-This implements account handoff and call recovery, not the whole study. The
-benchmark loader, full token-budget fairness, isolated evaluation of generated
-code, verified model serving and final experiment freeze remain open. Do not run
-untrusted real generated code through the current local subprocess executor.
+The benchmark loader, primary-condition token ceilings/concurrency, Docker
+executor, and paired analysis are implemented; see EVALUATION.md. Live container
+validation, representative task/stratum selection, verified model serving,
+coordination accounting and final experiment freeze remain open. No paid pilot
+or training was run during this implementation.

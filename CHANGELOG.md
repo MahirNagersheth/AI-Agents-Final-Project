@@ -61,3 +61,12 @@ not been retroactively attributed to an assistant.
 - Change: Implemented durable per-call and per-cell checkpoints, account exhaustion handoff, readiness validation, explicit uncertain-call recovery, provenance, and latency filtering.
 - Reason: Use separate account credits cumulatively without regenerating saved responses, silently changing models, or treating replay/handoff timings as valid parallelism measurements. Changes to Mahika-owned harness and metrics are submitted by PR.
 - Validation: 14 offline tests passed, including restart/partial-cell recovery, concurrent draining, error classification, uncertain-call blocking, account compatibility, proxy auth and latency filtering. git diff --check passed. Offline Modal readiness correctly rejects missing verification declarations. No real inference, GPU deployment, volume transfer or exhaustion test performed.
+
+## 2026-11-22T20:49:48-05:00 — Mahir
+
+- Entry ID: e9742829-c0ce-48ba-bdcd-7f35fdfc996c
+- Assistant: Codex
+- Files: ACCOUNT_HANDOFF.md, PLAN_VALIDATION.md, README.md, EVALUATION.md, agents/base.py, agents/coordinated.py, agents/ensemble.py, agents/execution.py, agents/manager_worker.py, agents/single.py, analysis/plots.py, core/config.py, core/types.py, eval/executor.py, eval/harness.py, eval/metrics.py, eval/docker/Dockerfile, providers/checkpoints.py, providers/router.py, scripts/experiment.py, scripts/prepare_benchmark.py, scripts/run_pilot.py, scripts/run_sweep.py, tasks/loader.py, tasks/pilot_candidate.json, tests/test_coordinated.py, tests/test_pipeline.py
+- Change: Implement non-training evaluation pipeline and analysis for teammate review
+- Reason: Complete Mahika-owned harness, benchmark loading, baselines and analysis while enforcing fixed token ceilings, isolated evaluation and reproducible account-aware runs
+- Validation: 27 offline tests passed; 42-cell stub pilot completed and resumed without duplicates; all cells satisfy budget and retain evaluation records; official v0.1.1 snapshot checksum and five-task loading/restoration verified; accuracy and latency figures rendered and visually checked in temporary clean plotting environment. Docker runtime unavailable, live container validation pending. No training or paid inference performed; candidate research strata not frozen.

@@ -40,7 +40,7 @@ def _stub_generate(prompt: str, *, seed: int, max_tokens: int) -> Completion:
     # ~30% of the time, inject a bug so pass rates are not trivially 100%.
     if ref and (h % 10) < 3:
         text = ref.replace("return", "return None  #", 1)
-    tokens = max(16, min(max_tokens, len(text.split())))
+    tokens = min(max_tokens, max(1, len(text.split())))
     time.sleep(0.0)  # stub latency is ~0; real latency only matters on modal
     return Completion(text=f"```python\n{text}\n```",
                       output_tokens=tokens, latency_s=0.001, raw={"stub": True})
@@ -53,7 +53,7 @@ def _openai_generate(prompt, *, base_url, api_key, model, max_tokens, seed, tool
     t0 = time.perf_counter()
     kwargs = dict(model=model,
                   messages=[{"role": "user", "content": prompt}],
-                  max_tokens=max_tokens, seed=seed)
+                  max_tokens=max_tokens, seed=seed, temperature=config.FROZEN["temperature"])
     if tools:
         kwargs["tools"] = tools
     try:
@@ -65,7 +65,8 @@ def _openai_generate(prompt, *, base_url, api_key, model, max_tokens, seed, tool
     if resp.usage is None or resp.usage.completion_tokens is None:
         raise ValueError("Provider omitted actual token usage")
     return Completion(text=text, output_tokens=resp.usage.completion_tokens,
-                      latency_s=latency, raw=resp, input_tokens=resp.usage.prompt_tokens)
+                      latency_s=latency, raw=resp, input_tokens=resp.usage.prompt_tokens,
+                      finish_reason=resp.choices[0].finish_reason)
 
 
 _SESSION = None

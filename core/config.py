@@ -54,6 +54,11 @@ FROZEN = {
     "n_values": [1, 2, 4, 8, 16],
     "seeds": [1, 2, 3],
     "budget_tokens": 6000,      # total OUTPUT tokens per task (matched resource)
-    "per_call_max_tokens": 1536,
+    "max_concurrency": int(os.environ.get("MAX_CONCURRENCY", "4")),
+    "temperature": 0.7,
+    "executor": os.environ.get("EVAL_BACKEND", "docker"),
+    "eval_image": os.environ.get("EVAL_IMAGE", "ai-agents-eval:local"),
+    "input_usd_per_million": None,
+    "output_usd_per_million": None,
     "exec_timeout_s": 10,
 }

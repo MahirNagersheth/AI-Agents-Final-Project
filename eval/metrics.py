@@ -51,7 +51,7 @@ def break_even_n(agg: dict, target="coordinated", baseline="ensemble"):
     ns = sorted({n for (_, n) in agg})
     for n in ns:
         t = agg.get((target, n))
-        b = agg.get((baseline, n))
+        b = agg.get((baseline, 1 if baseline == 'single' else n))
         if t and b and t["pass_rate"] > b["pass_rate"]:
             return n
     return None
@@ -74,3 +74,105 @@ if __name__ == "__main__":
     print(summary_table(agg))
     be = break_even_n(agg)
     print(f"\nBreak-even N (coordinated > ensemble on accuracy): {be}")
+
+
+def _bootstrap(values, repeats=2000, seed=0):
+    """Percentile bootstrap of task-level means, not independent seed rows."""
+    import random
+    if not values:
+        return None
+    rng = random.Random(seed)
+    estimates = sorted(mean(rng.choices(values, k=len(values))) for _ in range(repeats))
+    return [estimates[int(.025 * (repeats - 1))], estimates[int(.975 * (repeats - 1))]]
+
+
+def validate_rows(rows):
+    keys = [(r['task_id'], r['condition'], r['n'], r['seed']) for r in rows]
+    if len(keys) != len(set(keys)):
+        raise ValueError('Duplicate experiment cells; refusing double-counting')
+    if len({r.get('experiment_id') for r in rows}) > 1:
+        raise ValueError('Filter to one experiment')
+
+
+def paired_effects(rows, target='coordinated', baseline='ensemble', metric='accuracy', repeats=2000):
+    """Positive effect favors target. CIs are exploratory/pointwise, not simultaneous."""
+    validate_rows(rows)
+    if metric not in ('accuracy', 'latency'):
+        raise ValueError('Metric must be accuracy or latency')
+    if metric == 'latency':
+        rows = [r for r in rows if r.get('latency_valid')]
+        if len({tuple(r['deployments_used']) for r in rows}) > 1:
+            raise ValueError('Latency comparisons require a single deployment cohort')
+    out = []
+    for n in sorted({r['n'] for r in rows if r['condition'] == target}):
+        target_rows = {(r['task_id'], r['seed']): r for r in rows if r['condition'] == target and r['n'] == n}
+        base_n = 1 if baseline == 'single' else n
+        base_rows = {(r['task_id'], r['seed']): r for r in rows if r['condition'] == baseline and r['n'] == base_n}
+        pairs = target_rows.keys() & base_rows.keys()
+        clusters = defaultdict(list)
+        for key in sorted(pairs):
+            t, b = target_rows[key], base_rows[key]
+            effect = (float(t['passed']) - float(b['passed']) if metric == 'accuracy'
+                      else b['latency_s'] - t['latency_s'])
+            clusters[key[0]].append(effect)
+        task_means = [mean(values) for values in clusters.values()]
+        out.append({'n': n, 'baseline_n': base_n, 'baseline': baseline, 'target': target,
+                    'metric': metric, 'effect': mean(task_means) if task_means else None,
+                    'ci95': _bootstrap(task_means, repeats), 'paired_tasks': len(task_means),
+                    'paired_cells': len(pairs),
+                    'unmatched_cells': len(target_rows.keys() ^ base_rows.keys()),
+                    'uncertainty_note': 'Task-cluster percentile bootstrap; pointwise, exploratory; small task counts are unstable'})
+    return out
+
+
+def report_results(rows, repeats=2000):
+    validate_rows(rows)
+    strata = {'all': rows, 'decomposable': [r for r in rows if r.get('decomposable') is True],
+              'monolithic': [r for r in rows if r.get('decomposable') is False],
+              'unlabeled': [r for r in rows if r.get('decomposable') is None]}
+    report = {'experiment_id': rows[0].get('experiment_id') if rows else None,
+              'cells': len(rows), 'strata': {}, 'latency_cohorts': {}}
+    for label, subset in strata.items():
+        groups = aggregate(subset)
+        summary = []
+        for (cond, n), stats in sorted(groups.items()):
+            cluster = defaultdict(list)
+            for r in subset:
+                if r['condition'] == cond and r['n'] == n:
+                    cluster[r['task_id']].append(float(r['passed']))
+            values = [mean(v) for v in cluster.values()]
+            summary.append(dict(condition=cond, n=n, **stats,
+                                task_weighted_pass_rate=mean(values),
+                                accuracy_ci95=_bootstrap(values, repeats), tasks=len(values)))
+        comparisons = {baseline: paired_effects(subset, baseline=baseline, repeats=repeats)
+                       for baseline in ('single', 'ensemble')}
+        crossovers = {}
+        for baseline, effects in comparisons.items():
+            crossovers[baseline] = next((e['n'] for e in effects if e['effect'] is not None and e['effect'] > 0), None)
+        report['strata'][label] = {'summary': summary, 'paired_accuracy': comparisons,
+                                   'observed_accuracy_crossover': crossovers}
+    cohorts = sorted({tuple(r.get('deployments_used', [])) for r in rows if r.get('latency_valid')})
+    for cohort in cohorts:
+        subset = [r for r in rows if r.get('latency_valid') and tuple(r.get('deployments_used', [])) == cohort]
+        comparisons = {baseline: paired_effects(subset, baseline=baseline, metric='latency', repeats=repeats)
+                       for baseline in ('single', 'ensemble')}
+        report['latency_cohorts'][json.dumps(cohort)] = {
+            'paired_latency': comparisons,
+            'observed_latency_crossover': {b: next((e['n'] for e in effects if e['effect'] is not None and e['effect'] > 0), None)
+                                          for b, effects in comparisons.items()}}
+    known_costs = [r['estimated_token_cost_usd'] for r in rows if r.get('estimated_token_cost_usd') is not None]
+    report['usage'] = {'output_tokens': sum(r['total_output_tokens'] for r in rows),
+                       'known_estimated_token_cost_usd': sum(known_costs) if known_costs else None,
+                       'cells_without_cost_estimate': len(rows) - len(known_costs),
+                       'note': 'Token estimates only; GPU runtime and uncertain failed-request charges are excluded'}
+    # Strict JSON: missing latency is null, never NaN or a fictitious zero.
+    import math
+    def finite(value):
+        if isinstance(value, float) and not math.isfinite(value):
+            return None
+        if isinstance(value, dict):
+            return {k: finite(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [finite(v) for v in value]
+        return value
+    return finite(report)
