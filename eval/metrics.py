@@ -18,19 +18,28 @@ def load_results(path: str) -> list[dict]:
 
 def aggregate(rows: list[dict]):
     """Mean pass rate, tokens, latency per (condition, n), averaged over seeds/tasks."""
+    experiments = {r.get('experiment_id') for r in rows}
+    if len(experiments) > 1:
+        raise ValueError('Filter to one experiment before aggregation')
+    latency_cohorts = {tuple(r.get('deployments_used', [])) for r in rows if r.get('latency_valid')}
+    # Never merge timings from different accounts/deployments. Accuracy may
+    # still aggregate compatible accounts within a single experiment.
+    one_latency_cohort = len(latency_cohorts) == 1
     buckets = defaultdict(lambda: {"pass": [], "tok": [], "lat": [], "coord": []})
     for r in rows:
         b = buckets[(r["condition"], r["n"])]
         b["pass"].append(1.0 if r["passed"] else 0.0)
         b["tok"].append(r["total_output_tokens"])
-        b["lat"].append(r["latency_s"])
+        if r.get("latency_valid") and one_latency_cohort:
+            b["lat"].append(r["latency_s"])
         b["coord"].append(r.get("coordination_tokens", 0))
     out = {}
     for (cond, n), b in buckets.items():
         out[(cond, n)] = {
             "pass_rate": mean(b["pass"]),
             "avg_tokens": mean(b["tok"]),
-            "avg_latency": mean(b["lat"]),
+            "avg_latency": mean(b["lat"]) if b["lat"] else float("nan"),
+            "n_latency_samples": len(b["lat"]),
             "avg_coord_tokens": mean(b["coord"]),
             "n_samples": len(b["pass"]),
         }

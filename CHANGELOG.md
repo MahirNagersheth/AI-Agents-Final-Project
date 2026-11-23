@@ -52,3 +52,12 @@ not been retroactively attributed to an assistant.
 - Change: Selected Gemma 4 12B IT for pilot validation, limited default runs to three primary conditions, and added independent provider account selectors and handoff requirements.
 - Reason: Prioritize a feasible study and support cumulative use of separate teammate credits without silently changing models or assuming Modal resources migrate with credentials.
 - Validation: Five offline tests passed and git diff --check passed. Read-only Sail models request confirmed candidate availability. Consulted provider/model documentation. No inference or deployment performed; automatic exhaustion recovery, Modal migration, and Fireworks model compatibility remain unimplemented or unverified.
+
+## 2026-11-22T20:18:45-05:00 — Mahir
+
+- Entry ID: ca60defb-f720-4563-8461-201077434195
+- Assistant: Codex
+- Files: providers/accounts.py, providers/checkpoints.py, providers/router.py, core/types.py, eval/harness.py, eval/metrics.py, scripts/run_pilot.py, scripts/run_sweep.py, scripts/checkpoint_admin.py, scripts/check_account_readiness.py, tests/test_checkpoints.py, .gitignore, ACCOUNT_HANDOFF.md, PLAN_VALIDATION.md, README.md, CHANGELOG.md
+- Change: Implemented durable per-call and per-cell checkpoints, account exhaustion handoff, readiness validation, explicit uncertain-call recovery, provenance, and latency filtering.
+- Reason: Use separate account credits cumulatively without regenerating saved responses, silently changing models, or treating replay/handoff timings as valid parallelism measurements. Changes to Mahika-owned harness and metrics are submitted by PR.
+- Validation: 14 offline tests passed, including restart/partial-cell recovery, concurrent draining, error classification, uncertain-call blocking, account compatibility, proxy auth and latency filtering. git diff --check passed. Offline Modal readiness correctly rejects missing verification declarations. No real inference, GPU deployment, volume transfer or exhaustion test performed.

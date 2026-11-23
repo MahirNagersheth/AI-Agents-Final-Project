@@ -27,6 +27,7 @@ class Completion:
     output_tokens: int
     latency_s: float
     raw: Any = None
+    input_tokens: int | None = None
 
 
 @dataclass

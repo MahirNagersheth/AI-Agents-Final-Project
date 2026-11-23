@@ -207,3 +207,12 @@ if a newly pulled command does not appear in your tool's menu.
 The skill reads the plan, validation notes, shared change log, Git state, and
 relevant code, then summarizes current context and next steps. It performs
 read-only onboarding; it does not automatically pull or spend credits.
+
+## Account handoff and recovery
+
+Pilot and sweep runners checkpoint responses and completed cells in a local
+SQLite database beside their JSONL output. Prepared accounts are tried in
+MAHIR,MAHIKA order per provider, with explicit exhaustion detection and recovery
+for uncertain calls. See [ACCOUNT_HANDOFF.md](ACCOUNT_HANDOFF.md) before real use.
+`python scripts/check_account_readiness.py modal` performs an offline readiness
+check. Live deployments and model compatibility still need verification.

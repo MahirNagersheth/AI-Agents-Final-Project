@@ -43,3 +43,13 @@ timestamps and entry IDs. Entries belong in the same commit as their edits.
 Other assistants must be configured to read AGENTS.md. This is instruction-based,
 not an installed Git hook or CI enforcement mechanism. Preserve both entries
 when concurrent edits cause a merge conflict.
+
+## November 22 account-handoff update (branch implementation)
+
+The checkpointed harness now isolates manifests, retains responses/code/account
+provenance, resumes partial cells, and uses each ensemble N's own solve path.
+The router drains exhausted accounts and switches only on explicit billing
+signals. Modal uses endpoint proxy authentication. Latency reports exclude
+cached/mixed/unverified timing cohorts. See ACCOUNT_HANDOFF.md for requirements
+and limits. This does not close deployment, sandbox, benchmark, overall budget,
+model-freeze, or statistical-analysis gates; the original table is a dated audit.

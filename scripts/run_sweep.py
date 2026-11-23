@@ -16,7 +16,7 @@ from eval.harness import run  # noqa: E402
 from eval.metrics import load_results, aggregate, summary_table, break_even_n  # noqa: E402
 
 PROVIDER = config.FROZEN["default_provider"]
-RESULTS = "results/runs.jsonl"
+RESULTS = os.environ.get("RESULTS_PATH", "results/runs.jsonl")
 
 
 def main():
