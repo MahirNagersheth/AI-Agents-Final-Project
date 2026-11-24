@@ -79,3 +79,21 @@ not been retroactively attributed to an assistant.
 - Change: Validate local Docker evaluator and prepare remaining zero-credit study infrastructure
 - Reason: Close local evaluator readiness gaps, freeze a bounded pre-outcome pilot, replace unsupported misalignment heuristics with observed evidence, and make offline checks and report preparation reproducible
 - Validation: 30 offline tests pass; 42-cell stub run passes budget/provenance checks and byte-identical resume. Local Docker: all five references pass 31 tests; five negative controls fail; nonroot/read-only, network, environment and timeout probes pass. Pilot labels validate as two decomposable and three monolithic; labels are assisted and await teammate review. Docker base digest and plotting dependency versions pinned. No paid APIs, cloud GPUs or hosted CI runs used.
+
+## 2026-11-23T13:19:48-05:00 — Mahika
+
+- Entry ID: 8581a0a4-8a43-4c73-aa1c-90b81e84beda
+- Assistant: Claude
+- Files: tasks/loader.py, tasks/bigcodebench_frozen.json, agents/ensemble.py, agents/single.py, agents/__init__.py, eval/metrics.py, eval/executor.py, providers/router.py, scripts/freeze_benchmark.py, scripts/deploy_modal_vllm.py
+- Change: BigCodeBench loader from a frozen file, matched total-budget ensemble and single-agent accounting with real concurrent timing, paired bootstrap significance analysis with per-stratum break-even, headless matplotlib executor, and a Modal vLLM deploy script with a per-account endpoint-auth key in the shared router
+- Reason: Loader was an unimplemented stub blocking the pilot; the subsample shortcut under-spent the budget at smaller N; single agent was capped below the ensemble budget; results need uncertainty not point estimates; matplotlib tasks froze the run; and latency needed a self-hosted endpoint with correct auth
+- Validation: Canonical solutions pass their own tests in stub mode at 0.60 over 30 tasks; matched budget verified equal across N; significance verified on a synthetic planted crossover; headless executor runs a plotting task in under a second; stub pipeline intact after router change; all files compile; no API calls
+
+## 2026-11-23T19:40:27-05:00 — Mahir
+
+- Entry ID: c7efcd8f-40f6-4211-b611-dcfab18a699e
+- Assistant: Codex
+- Files: ACCOUNT_HANDOFF.md, CHANGELOG.md, EVALUATION.md, INTEGRATION.md, MODAL_DEPLOYMENT.md, agents/__init__.py, eval/executor.py, eval/metrics.py, providers/accounts.py, providers/router.py, scripts/deploy_modal_vllm.py, scripts/freeze_benchmark.py, scripts/modal_config.py, tasks/bigcodebench_frozen.json, tasks/mahika_candidate.json, tasks/loader.py, tests/test_branch_integration.py, validation/evaluator-integration.json
+- Change: Reconcile Mahika loader/significance/Modal branch with checkpointed evaluation pipeline
+- Reason: Preserve both teammates history and useful contributions while retaining tested isolation, budget fairness, pairing and handoff guarantees; make endpoint authentication explicit and reject unverified deployment pins
+- Validation: 35 tests and 42-cell byte-identical stub resume pass; 30 imported test suites parse without local execution and do not expose reference fields. Docker five references pass 31 tests, five negative controls fail, isolation and timeout probes pass. No paid APIs/cloud deployment. Exact model/image pins, live auth/serving and 30-task dependencies/annotations remain pending. Mahika original log entry preserved.

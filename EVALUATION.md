@@ -144,3 +144,13 @@ No hosted CI workflow is enabled, so pushing does not spend CI minutes.
 `report/REPORT_OUTLINE.md` and `report/POSTER_OUTLINE.md` provide methods and
 figure placeholders without invented findings. Provider/model validation and
 pilot/sweep expenditure remain separate gates.
+
+## Integrated teammate branch
+
+INTEGRATION.md records the branch reconciliation. Mahika's 30-task snapshot is
+available through `--benchmark-manifest tasks/mahika_candidate.json` for future
+sweep preparation. It requires dependency/reference validation and label review;
+it is not accepted by the five-task pilot command. Real generation never sees
+its stored reference field. `python3 -m eval.metrics RESULTS.jsonl` now includes
+her report interface backed by the matched-seed task-bootstrap implementation.
+See MODAL_DEPLOYMENT.md for the shared endpoint/proxy authentication contract.

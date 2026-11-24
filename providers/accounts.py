@@ -18,11 +18,7 @@ class Account:
     def credentials(self):
         prefix = f'{self.owner}_{self.provider.upper()}'
         if self.provider == 'modal':
-            key = os.environ.get(prefix + '_PROXY_TOKEN_ID', '')
-            secret = os.environ.get(prefix + '_PROXY_TOKEN_SECRET', '')
-            if not key or not secret:
-                raise ValueError(f'{prefix} requires endpoint proxy credentials')
-            return key + '.' + secret
+            return modal_credentials(self.owner)
         key = os.environ.get(prefix + '_API_KEY', '')
         if not key:
             raise ValueError(f'{prefix}_API_KEY missing')
@@ -68,3 +64,21 @@ def load_accounts(provider, model):
     if len({(a.revision, a.serving) for a in accounts}) != 1:
         raise ValueError('Handoff accounts must use the same model revision and serving configuration')
     return accounts
+
+
+def modal_credentials(owner):
+    """Explicit endpoint authentication; never falls back to deployment SDK tokens."""
+    prefix = owner + '_MODAL'
+    mode = os.environ.get(prefix + '_AUTH_MODE', 'proxy')
+    if mode == 'endpoint':
+        key = os.environ.get(prefix + '_ENDPOINT_KEY', '')
+        if not key:
+            raise ValueError(prefix + '_ENDPOINT_KEY required for endpoint authentication')
+        return key
+    if mode != 'proxy':
+        raise ValueError(prefix + '_AUTH_MODE must be proxy or endpoint')
+    key = os.environ.get(prefix + '_PROXY_TOKEN_ID', '')
+    secret = os.environ.get(prefix + '_PROXY_TOKEN_SECRET', '')
+    if not key or not secret:
+        raise ValueError(prefix + ' requires endpoint proxy credentials, not SDK tokens')
+    return key + '.' + secret

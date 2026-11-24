@@ -62,8 +62,10 @@ Modal additionally requires, for each owner:
 - `MODAL_ENDPOINT`: HTTPS OpenAI-compatible URL ending in `/v1`.
 - `MODAL_MODEL_ALIAS`: model name served by that endpoint.
 - `MODAL_DEPLOYMENT_ID`: unique identifier for the workspace/deployment cohort.
-- `MODAL_PROXY_TOKEN_ID` and `MODAL_PROXY_TOKEN_SECRET`: endpoint proxy credentials.
-  SDK `MODAL_TOKEN_ID` / `MODAL_TOKEN_SECRET` do not authenticate these endpoints.
+- `MODAL_AUTH_MODE`: `proxy` (default) or `endpoint`, matching the server.
+  Proxy mode requires `MODAL_PROXY_TOKEN_ID` and `MODAL_PROXY_TOKEN_SECRET`;
+  endpoint mode requires `MODAL_ENDPOINT_KEY`. SDK `MODAL_TOKEN_ID` /
+  `MODAL_TOKEN_SECRET` never authenticate inference requests. See MODAL_DEPLOYMENT.md.
 - `MODAL_WARMED=1`: only after the deployment's warm-up/calibration has completed.
 
 Prefix these fields with `MAHIR_` or `MAHIKA_`. Deploy the same pinned model and

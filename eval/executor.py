@@ -76,7 +76,7 @@ def docker_command(image, name):
             '--memory=1g', '--memory-swap=1g', '--cpus=1',
             '--ulimit', 'nofile=256:256', '--user=65534:65534',
             '--tmpfs', '/tmp:rw,noexec,nosuid,size=128m', '--workdir=/tmp',
-            '--env', 'HOME=/tmp', '--log-driver=none', image, 'python', '-I', '-c', DRIVER]
+            '--env', 'HOME=/tmp', '--env', 'MPLBACKEND=Agg', '--log-driver=none', image, 'python', '-I', '-c', DRIVER]
 
 
 def executor_identity(tasks, provider):

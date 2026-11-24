@@ -67,14 +67,6 @@ def summary_table(agg: dict) -> str:
     return "\n".join(lines)
 
 
-if __name__ == "__main__":
-    import sys
-    rows = load_results(sys.argv[1] if len(sys.argv) > 1 else "results/runs.jsonl")
-    agg = aggregate(rows)
-    print(summary_table(agg))
-    be = break_even_n(agg)
-    print(f"\nBreak-even N (coordinated > ensemble on accuracy): {be}")
-
 
 def _bootstrap(values, repeats=2000, seed=0):
     """Percentile bootstrap of task-level means, not independent seed rows."""
@@ -184,3 +176,35 @@ def report_results(rows, repeats=2000):
             return [finite(v) for v in value]
         return value
     return finite(report)
+
+
+def significance_report(rows, iters=2000, stratum_map=None):
+    """Mahika's paired-report interface, using matched seeds and task-cluster CIs.
+
+    Pointwise intervals are exploratory; no uncentered-bootstrap p-values or
+    multiple-N significance claims. Missing strata remain unknown.
+    """
+    if stratum_map is not None:
+        rows = [dict(r, decomposable={'decomposable':True,'monolithic':False}.get(
+            stratum_map.get(r['task_id']))) for r in rows]
+    report = report_results(rows, repeats=iters)
+    lines = ['Paired accuracy effects (task-cluster bootstrap; matched task/seed pairs).']
+    for label, group in report['strata'].items():
+        if not group['summary']:
+            continue
+        lines.append(label.upper())
+        for baseline, effects in group['paired_accuracy'].items():
+            for e in effects:
+                lines.append(f"coordinated@{e['n']} vs {baseline}@{e['baseline_n']}: "
+                             f"effect={e['effect']} ci95={e['ci95']} "
+                             f"tasks={e['paired_tasks']} pairs={e['paired_cells']} "
+                             f"unmatched={e['unmatched_cells']}")
+    lines.append('Pointwise exploratory intervals; no adjusted significance claim across N.')
+    return '\n'.join(lines)
+
+
+if __name__ == '__main__':
+    import sys
+    rows = load_results(sys.argv[1] if len(sys.argv) > 1 else 'results/runs.jsonl')
+    print(summary_table(aggregate(rows)))
+    print(significance_report(rows))

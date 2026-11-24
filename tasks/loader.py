@@ -44,7 +44,7 @@ def load_bigcodebench_subset(task_ids=None, *, manifest_path=None):
     import hashlib
     manifest_path = Path(manifest_path or Path(_HERE) / "bigcodebench_manifest.json")
     manifest = json.loads(manifest_path.read_text())
-    if manifest.get('dataset') != 'bigcode/bigcodebench':
+    if manifest.get('dataset') not in ('bigcode/bigcodebench', 'team-frozen-bigcodebench'):
         raise ValueError('Unexpected benchmark dataset')
     path = (manifest_path.parent / manifest['data_file']).resolve()
     data = path.read_bytes()
@@ -55,7 +55,21 @@ def load_bigcodebench_subset(task_ids=None, *, manifest_path=None):
         raise ValueError('Task IDs must be nonempty and unique')
     if not set(selected) <= set(manifest['task_ids']):
         raise ValueError('Requested task is outside the frozen subset')
-    rows = [json.loads(line) for line in data.decode().splitlines() if line.strip()]
+    if manifest['dataset'] == 'team-frozen-bigcodebench':
+        # Mahika's committed snapshot is a JSON list, with a unittest runner suffix.
+        # Strip only the known wrapper; the executor discovers/runs TestCases once.
+        raw = json.loads(data)
+        marker = '\nimport unittest as _unittest\n_suite = '
+        rows = []
+        for r in raw:
+            if marker not in r['test_code']:
+                raise ValueError('Imported benchmark has an unrecognized unittest wrapper')
+            rows.append({'task_id':r['id'], 'instruct_prompt':r['prompt'],
+                         'complete_prompt':r['prompt'], 'code_prompt':'',
+                         'test':r['test_code'].split(marker,1)[0],
+                         'entry_point':r['entry_point']})
+    else:
+        rows = [json.loads(line) for line in data.decode().splitlines() if line.strip()]
     by_id = {r['task_id']: r for r in rows}
     if len(by_id) != len(rows):
         raise ValueError('Duplicate benchmark IDs')

@@ -136,9 +136,6 @@ def generate(prompt: str, *, provider: str | None = None, model: str | None = No
 
 
 def _modal_proxy_key():
-    import os
-    prefix = config.MODAL_ACCOUNT + '_MODAL_PROXY_TOKEN_'
-    key, secret = os.environ.get(prefix + 'ID'), os.environ.get(prefix + 'SECRET')
-    if not key or not secret:
-        raise ValueError('Modal endpoint requires proxy token ID and secret, not SDK credentials')
-    return key + '.' + secret
+    # Backwards-compatible helper name; direct and managed routes share policy.
+    from providers.accounts import modal_credentials
+    return modal_credentials(config.MODAL_ACCOUNT)
