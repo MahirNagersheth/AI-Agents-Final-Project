@@ -17,7 +17,10 @@ class Task:
     prompt: str          # natural-language spec shown to the agent
     test_code: str       # python asserts; `solution` must define `entry_point`
     entry_point: str     # the function name the solution must define
-    decomposable: bool = False  # H2: splittable vs monolithic
+    decomposable: bool | None = None  # None means not yet annotated
+    test_kind: str = "asserts"
+    trusted_fixture: bool = False
+    dataset_revision: str = ""
 
 
 @dataclass
@@ -27,6 +30,8 @@ class Completion:
     output_tokens: int
     latency_s: float
     raw: Any = None
+    input_tokens: int | None = None
+    finish_reason: str | None = None
 
 
 @dataclass
@@ -40,9 +45,14 @@ class Result:
     passed: bool
     total_output_tokens: int
     latency_s: float
-    coordination_tokens: int = 0          # tokens spent on inter-agent messages
+    coordination_tokens: int = 0          # deprecated: revision output, not communication
     failure_tags: list[str] = field(default_factory=list)
     code: str = ""                        # final submitted code (for inspection)
+
+    communication: dict = field(default_factory=dict)
+    evaluation: dict = field(default_factory=dict)
+    selection_tied: bool = False
+    truncated_calls: int = 0
 
     def key(self) -> tuple:
         return (self.task_id, self.condition, self.n, self.seed)

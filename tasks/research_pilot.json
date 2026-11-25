@@ -1,0 +1,39 @@
+{
+  "dataset": "bigcode/bigcodebench",
+  "version": "v0.1.1",
+  "source": "https://github.com/bigcode-project/bigcodebench-annotation/releases/download/v0.1.1/BigCodeBench.jsonl.gz",
+  "data_file": "../results/datasets/BigCodeBench-v0.1.1.jsonl",
+  "sha256": "c56ccb39ad0b7bce6380d1a0c439b8b03bd7e53cf045d31b149f633f0085c8f6",
+  "prompt_mode": "instruct",
+  "task_ids": [
+    "BigCodeBench/0",
+    "BigCodeBench/1",
+    "BigCodeBench/4",
+    "BigCodeBench/5",
+    "BigCodeBench/6"
+  ],
+  "decomposability": {
+    "BigCodeBench/0": {
+      "value": false,
+      "reason": "Permutation enumeration and random shuffling feed one aggregate; the core task is one tightly coupled numerical procedure."
+    },
+    "BigCodeBench/1": {
+      "value": false,
+      "reason": "Random sequence generation feeds a single histogram; sequential stages alone are not independent subproblems."
+    },
+    "BigCodeBench/4": {
+      "value": true,
+      "reason": "Each dictionary value can be counted independently, followed by an explicit additive merge of per-list histograms."
+    },
+    "BigCodeBench/5": {
+      "value": true,
+      "reason": "Each letter has an independent random-list and population-standard-deviation subproblem; results merge by letter."
+    },
+    "BigCodeBench/6": {
+      "value": false,
+      "reason": "Directory listing, regex filtering and latest-time selection form one small dependent selection pipeline."
+    }
+  },
+  "selection_status": "Pilot v1: fixed before model outcomes; standard-library feasibility subset, not representative of full BigCodeBench",
+  "annotation_method": "Codex-assisted structural labels, before model outcomes; see tasks/ANNOTATION.md"
+}

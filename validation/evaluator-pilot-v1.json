@@ -1,0 +1,125 @@
+{
+  "manifest_sha256": "4b1ba2a31fcaa4ad26f1a69c20faaa3db166467910c4a5d585ef75b3fb54c4ba",
+  "executor": {
+    "backend": "docker",
+    "image_id": "sha256:b7982ba636197ba7e9244906e3e455c79928e0c8f2b1f9ec549aad53ecc563ef"
+  },
+  "references": [
+    {
+      "task_id": "BigCodeBench/0",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 6.7345563330000004,
+        "tests_run": 10,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.3064512500000003,
+        "tests_run": 10,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/1",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 0.249387209,
+        "tests_run": 3,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.25236904199999977,
+        "tests_run": 3,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/4",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 0.25565579200000066,
+        "tests_run": 8,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.20537708300000013,
+        "tests_run": 8,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/5",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 0.31278166699999943,
+        "tests_run": 5,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.3084843330000009,
+        "tests_run": 5,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/6",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 0.32865141699999967,
+        "tests_run": 5,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.31291212499999865,
+        "tests_run": 5,
+        "detail": ""
+      }
+    }
+  ],
+  "isolation_checks": {
+    "nonroot_readonly": {
+      "passed": true,
+      "status": "passed",
+      "elapsed_s": 0.2038568749999996,
+      "tests_run": 1,
+      "detail": ""
+    },
+    "network": {
+      "passed": true,
+      "status": "passed",
+      "elapsed_s": 0.26098329099999873,
+      "tests_run": 1,
+      "detail": ""
+    },
+    "environment": {
+      "passed": true,
+      "status": "passed",
+      "elapsed_s": 0.2503208749999999,
+      "tests_run": 1,
+      "detail": ""
+    }
+  },
+  "timeout": {
+    "passed": false,
+    "status": "timeout",
+    "elapsed_s": 2.056847458,
+    "tests_run": 0,
+    "detail": ""
+  },
+  "passed": true
+}

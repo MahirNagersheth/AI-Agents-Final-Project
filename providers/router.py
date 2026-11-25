@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import hashlib
 import time
+from contextlib import contextmanager
+import threading
 
 from core.types import Completion
 from core import config
@@ -38,7 +40,7 @@ def _stub_generate(prompt: str, *, seed: int, max_tokens: int) -> Completion:
     # ~30% of the time, inject a bug so pass rates are not trivially 100%.
     if ref and (h % 10) < 3:
         text = ref.replace("return", "return None  #", 1)
-    tokens = max(16, min(max_tokens, len(text.split())))
+    tokens = min(max_tokens, max(1, len(text.split())))
     time.sleep(0.0)  # stub latency is ~0; real latency only matters on modal
     return Completion(text=f"```python\n{text}\n```",
                       output_tokens=tokens, latency_s=0.001, raw={"stub": True})
@@ -47,21 +49,52 @@ def _stub_generate(prompt: str, *, seed: int, max_tokens: int) -> Completion:
 # ------------------------------------------------------------- openai-compatible
 def _openai_generate(prompt, *, base_url, api_key, model, max_tokens, seed, tools):
     from openai import OpenAI  # imported lazily so stub mode needs no install
-    client = OpenAI(base_url=base_url, api_key=api_key)
-    t0 = time.time()
+    client = OpenAI(base_url=base_url, api_key=api_key, max_retries=0, timeout=120.0)
+    t0 = time.perf_counter()
     kwargs = dict(model=model,
                   messages=[{"role": "user", "content": prompt}],
-                  max_tokens=max_tokens, seed=seed)
+                  max_tokens=max_tokens, seed=seed, temperature=config.FROZEN["temperature"])
     if tools:
         kwargs["tools"] = tools
-    resp = client.chat.completions.create(**kwargs)
-    latency = time.time() - t0
-    text = resp.choices[0].message.content or ""
     try:
-        out_tokens = resp.usage.completion_tokens
-    except Exception:
-        out_tokens = len(text.split())
-    return Completion(text=text, output_tokens=out_tokens, latency_s=latency, raw=resp)
+        resp = client.chat.completions.create(**kwargs)
+    finally:
+        client.close()
+    latency = time.perf_counter() - t0
+    text = resp.choices[0].message.content or ""
+    if resp.usage is None or resp.usage.completion_tokens is None:
+        raise ValueError("Provider omitted actual token usage")
+    return Completion(text=text, output_tokens=resp.usage.completion_tokens,
+                      latency_s=latency, raw=resp, input_tokens=resp.usage.prompt_tokens,
+                      finish_reason=resp.choices[0].finish_reason)
+
+
+_SESSION = None
+_SESSION_LOCK = threading.Lock()
+
+
+@contextmanager
+def checkpoint_session(session):
+    global _SESSION
+    if not _SESSION_LOCK.acquire(blocking=False):
+        raise RuntimeError("Only one experiment session per process is supported")
+    _SESSION = session
+    try:
+        yield
+    finally:
+        _SESSION = None
+        _SESSION_LOCK.release()
+
+
+def send_account(account, *, prompt, provider, model, max_tokens, seed, tools):
+    if account.provider != provider or account.model != model:
+        raise ValueError("Account/model mismatch")
+    if provider == 'stub':
+        return _stub_generate(prompt, seed=seed, max_tokens=max_tokens)
+    return _openai_generate(prompt, base_url=account.endpoint,
+                            api_key=account.credentials(), model=account.alias,
+                            max_tokens=max_tokens, seed=seed, tools=tools)
+
 
 
 # ------------------------------------------------------------------ public API
@@ -71,6 +104,11 @@ def generate(prompt: str, *, provider: str | None = None, model: str | None = No
     provider = provider or config.FROZEN["default_provider"]
     model = model or config.FROZEN["model_id"]
 
+    if provider != 'stub' and '#REF:' in prompt:
+        raise ValueError('Reference-bearing stub prompt cannot be sent to a real provider')
+    if _SESSION is not None:
+        return _SESSION.generate(prompt=prompt, provider=provider, model=model,
+                                 max_tokens=max_tokens, seed=seed, tools=tools)
     if provider == "stub":
         return _stub_generate(prompt, seed=seed, max_tokens=max_tokens)
 
@@ -91,7 +129,13 @@ def generate(prompt: str, *, provider: str | None = None, model: str | None = No
         if not config.MODAL_ENDPOINT:
             raise ValueError("Set MAHIKA_MODAL_ENDPOINT to your deployed vLLM URL.")
         return _openai_generate(prompt, base_url=config.MODAL_ENDPOINT,
-                                api_key=config.MODAL_TOKEN_SECRET or "x", model=model,
+                                api_key=_modal_proxy_key(), model=model,
                                 max_tokens=max_tokens, seed=seed, tools=tools)
 
     raise ValueError(f"Unknown provider: {provider}")
+
+
+def _modal_proxy_key():
+    # Backwards-compatible helper name; direct and managed routes share policy.
+    from providers.accounts import modal_credentials
+    return modal_credentials(config.MODAL_ACCOUNT)

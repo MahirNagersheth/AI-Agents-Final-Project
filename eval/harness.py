@@ -1,73 +1,136 @@
-"""The experiment runner. Runs (task x condition x n x seed) cells, logs one
-JSONL line each, and SKIPS any cell already logged so a crash costs nothing.
-"""
-from __future__ import annotations
-
+"""Checkpointed experiments; manifests isolate configurations and account provenance."""
+from dataclasses import asdict
 import json
 import os
+from pathlib import Path
+import tempfile
 
-from core.types import Task, Result
 from core import config
-from agents import REGISTRY, CURVE
+from agents import REGISTRY
+from agents.coordinated import ROUNDS
 from eval.failure_tags import tag_failure
+from eval.executor import executor_identity
+from agents.execution import allocate_budget
+from providers import router
+from providers.accounts import Account, load_accounts
+from providers.checkpoints import Store, Session, digest
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
-def _load_done(results_path: str) -> set:
-    done = set()
-    if os.path.exists(results_path):
-        with open(results_path) as f:
+def manifest_for(tasks, provider, budget, accounts, executor=None):
+    # Hash source content, including uncommitted edits, rather than credentials
+    # or a Git commit that may only change documentation.
+    source = {str(p.relative_to(ROOT)): p.read_text() for folder in
+              ('core', 'agents', 'providers', 'eval', 'tasks')
+              for p in sorted((ROOT / folder).glob('*.py'))}
+    return {'schema': 2, 'provider': provider, 'model': config.FROZEN['model_id'],
+            'budget': budget, 'config': dict(config.FROZEN),
+            'tasks': [asdict(t) for t in tasks], 'source_hash': digest(source),
+            # Credentials/order are excluded, but compatibility identity is fixed.
+            'revision': accounts[0].revision, 'serving': accounts[0].serving,
+            'executor': executor, 'seed_policy': 'strategy-explicit-v1'}
+
+
+def export_results(store, experiment, results_path):
+    path = Path(results_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists() and path.stat().st_size:
+        with path.open() as f:
             for line in f:
-                try:
-                    d = json.loads(line)
-                    done.add((d["task_id"], d["condition"], d["n"], d["seed"]))
-                except Exception:
-                    continue
-    return done
+                if json.loads(line).get('experiment_id') != experiment:
+                    raise ValueError('Result file belongs to a different/legacy experiment; use a new path')
+    with store.connect() as db:
+        rows = db.execute('SELECT result FROM cells WHERE experiment=? ORDER BY cell', (experiment,)).fetchall()
+    fd, temp = tempfile.mkstemp(dir=path.parent)
+    try:
+        with os.fdopen(fd, 'w') as f:
+            for row in rows:
+                f.write(row[0] + '\n')
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(temp, path)
+    finally:
+        if os.path.exists(temp):
+            os.unlink(temp)
 
 
-def _append(results_path: str, result: Result):
-    if not result.passed:
-        result.failure_tags = tag_failure(result)
-    with open(results_path, "a") as f:
-        f.write(result.to_json() + "\n")
-
-
-def run(tasks: list[Task], conditions: list[str], n_values: list[int],
-        seeds: list[int], *, provider: str | None = None,
-        results_path: str = "results/runs.jsonl", budget_tokens: int | None = None,
-        verbose: bool = True) -> str:
-    os.makedirs(os.path.dirname(results_path) or ".", exist_ok=True)
-    budget = budget_tokens or config.FROZEN["budget_tokens"]
-    done = _load_done(results_path)
-
-    for task in tasks:
-        for cond in conditions:
-            for seed in seeds:
-                # whole-curve shortcut (ensemble): one pass covers all n_values
-                if cond in CURVE:
-                    missing = [n for n in n_values if (task.id, cond, n, seed) not in done]
-                    if not missing:
-                        continue
-                    for res in CURVE[cond](task, n_values=n_values, budget_tokens=budget,
-                                           seed=seed, provider=provider):
-                        if (task.id, cond, res.n, seed) in done:
-                            continue
-                        _append(results_path, res)
-                        if verbose:
-                            print(f"  {task.id:10s} {cond:14s} n={res.n:<2} seed={seed} "
-                                  f"pass={res.passed} tok={res.total_output_tokens}")
-                    continue
-
-                for n in n_values:
-                    if cond == "single" and n != 1:
-                        continue  # single agent has no n
-                    if (task.id, cond, n, seed) in done:
-                        continue
-                    res = REGISTRY[cond](task, budget_tokens=budget, n=n, seed=seed,
-                                         provider=provider)
-                    _append(results_path, res)
-                    if verbose:
-                        print(f"  {task.id:10s} {cond:14s} n={n:<2} seed={seed} "
-                              f"pass={res.passed} tok={res.total_output_tokens} "
-                              f"coord={res.coordination_tokens}")
-    return results_path
+def run(tasks, conditions, n_values, seeds, *, provider=None,
+        results_path='results/runs.jsonl', budget_tokens=None, verbose=True,
+        checkpoint_path=None):
+    provider = provider or config.FROZEN['default_provider']
+    budget = config.FROZEN['budget_tokens'] if budget_tokens is None else budget_tokens
+    if type(budget) is not int or budget < 1 or any(type(n) is not int or n < 1 for n in n_values):
+        raise ValueError('Budget and N must be positive')
+    if not tasks or not conditions or not n_values or not seeds:
+        raise ValueError('Experiment grid must not be empty')
+    if len({t.id for t in tasks}) != len(tasks):
+        raise ValueError('Task IDs must be unique')
+    if len(set(conditions)) != len(conditions) or len(set(n_values)) != len(n_values) or len(set(seeds)) != len(seeds):
+        raise ValueError('Experiment dimensions must not contain duplicates')
+    if any(type(seed) is not int for seed in seeds):
+        raise ValueError('Seeds must be integers')
+    if any(cond not in config.PRIMARY_CONDITIONS for cond in conditions):
+        raise ValueError('Managed harness supports only the three primary conditions')
+    if 'single' in conditions and 1 not in n_values:
+        raise ValueError('Include N=1 to evaluate the single baseline')
+    for cond in conditions:
+        for n in n_values:
+            calls = n * (ROUNDS + 1) if cond == 'coordinated' else (1 if cond == 'single' else n)
+            allocate_budget(budget, calls)
+    if provider != 'stub' and any(t.trusted_fixture for t in tasks):
+        raise ValueError('Trusted fixtures cannot be used with real generation')
+    executor = executor_identity(tasks, provider)
+    # Resolve tags to immutable local image identity before generation/evaluation.
+    if executor['backend'] == 'docker':
+        config.FROZEN['eval_image'] = executor['image_id']
+    accounts = load_accounts(provider, config.FROZEN['model_id'])
+    if provider == 'stub':
+        accounts = [Account('STUB', provider, config.FROZEN['model_id'], 'stub',
+                            'stub-v1', 'stub', '', 'stub', False)]
+    if provider != 'stub' and any('#REF:' in t.prompt for t in tasks):
+        raise ValueError('Reference-bearing tasks are restricted to stub runs')
+    manifest = manifest_for(tasks, provider, budget, accounts, executor)
+    store = Store(checkpoint_path or str(results_path) + '.sqlite3')
+    try:
+        session = Session(store, manifest, accounts, router.send_account)
+        export_results(store, session.id, results_path)  # reject foreign results before any calls
+        with router.checkpoint_session(session):
+            for task in tasks:
+                for cond in conditions:
+                    solve = REGISTRY[cond]
+                    for seed in seeds:
+                        for n in n_values:
+                            if cond == 'single' and n != 1:
+                                continue
+                            with session.cell([task.id, cond, n, seed]) as cell:
+                                with store.connect() as db:
+                                    done = db.execute('SELECT 1 FROM cells WHERE experiment=? AND cell=?',
+                                                      (session.id, cell)).fetchone()
+                                if done:
+                                    continue
+                                # Each N has its own budget and checkpoint namespace.
+                                result = solve(task, budget_tokens=budget, n=n, seed=seed,
+                                               provider=provider, model=config.FROZEN['model_id'])
+                                usage = session.usage()
+                                result.truncated_calls = usage['truncated_calls']
+                                result.failure_tags = tag_failure(result)
+                                record = asdict(result)  # retain code for reproducibility
+                                record.update(session.provenance())
+                                # Primary strategies measure elapsed solve time before evaluation.
+                                record['latency_valid'] &= cond in config.PRIMARY_CONDITIONS
+                                if result.total_output_tokens > budget:
+                                    raise ValueError('Strategy exceeded global output budget')
+                                record.update(usage)
+                                record['decomposable'] = task.decomposable
+                                record['budget_tokens'] = budget
+                                with store.connect() as db:
+                                    db.execute('INSERT INTO cells VALUES (?,?,?)',
+                                               (session.id, cell, json.dumps(record)))
+                                export_results(store, session.id, results_path)
+                                if verbose:
+                                    print(f'{task.id} {cond} n={n} seed={seed} pass={result.passed} '
+                                          f'accounts={record["accounts_used"]}')
+        return results_path
+    finally:
+        store.close()

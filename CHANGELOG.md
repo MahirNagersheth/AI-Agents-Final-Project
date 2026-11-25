@@ -52,3 +52,48 @@ not been retroactively attributed to an assistant.
 - Change: Selected Gemma 4 12B IT for pilot validation, limited default runs to three primary conditions, and added independent provider account selectors and handoff requirements.
 - Reason: Prioritize a feasible study and support cumulative use of separate teammate credits without silently changing models or assuming Modal resources migrate with credentials.
 - Validation: Five offline tests passed and git diff --check passed. Read-only Sail models request confirmed candidate availability. Consulted provider/model documentation. No inference or deployment performed; automatic exhaustion recovery, Modal migration, and Fireworks model compatibility remain unimplemented or unverified.
+
+## 2026-11-22T20:18:45-05:00 — Mahir
+
+- Entry ID: ca60defb-f720-4563-8461-201077434195
+- Assistant: Codex
+- Files: providers/accounts.py, providers/checkpoints.py, providers/router.py, core/types.py, eval/harness.py, eval/metrics.py, scripts/run_pilot.py, scripts/run_sweep.py, scripts/checkpoint_admin.py, scripts/check_account_readiness.py, tests/test_checkpoints.py, .gitignore, ACCOUNT_HANDOFF.md, PLAN_VALIDATION.md, README.md, CHANGELOG.md
+- Change: Implemented durable per-call and per-cell checkpoints, account exhaustion handoff, readiness validation, explicit uncertain-call recovery, provenance, and latency filtering.
+- Reason: Use separate account credits cumulatively without regenerating saved responses, silently changing models, or treating replay/handoff timings as valid parallelism measurements. Changes to Mahika-owned harness and metrics are submitted by PR.
+- Validation: 14 offline tests passed, including restart/partial-cell recovery, concurrent draining, error classification, uncertain-call blocking, account compatibility, proxy auth and latency filtering. git diff --check passed. Offline Modal readiness correctly rejects missing verification declarations. No real inference, GPU deployment, volume transfer or exhaustion test performed.
+
+## 2026-11-22T20:49:48-05:00 — Mahir
+
+- Entry ID: e9742829-c0ce-48ba-bdcd-7f35fdfc996c
+- Assistant: Codex
+- Files: ACCOUNT_HANDOFF.md, PLAN_VALIDATION.md, README.md, EVALUATION.md, agents/base.py, agents/coordinated.py, agents/ensemble.py, agents/execution.py, agents/manager_worker.py, agents/single.py, analysis/plots.py, core/config.py, core/types.py, eval/executor.py, eval/harness.py, eval/metrics.py, eval/docker/Dockerfile, providers/checkpoints.py, providers/router.py, scripts/experiment.py, scripts/prepare_benchmark.py, scripts/run_pilot.py, scripts/run_sweep.py, tasks/loader.py, tasks/pilot_candidate.json, tests/test_coordinated.py, tests/test_pipeline.py
+- Change: Implement non-training evaluation pipeline and analysis for teammate review
+- Reason: Complete Mahika-owned harness, benchmark loading, baselines and analysis while enforcing fixed token ceilings, isolated evaluation and reproducible account-aware runs
+- Validation: 27 offline tests passed; 42-cell stub pilot completed and resumed without duplicates; all cells satisfy budget and retain evaluation records; official v0.1.1 snapshot checksum and five-task loading/restoration verified; accuracy and latency figures rendered and visually checked in temporary clean plotting environment. Docker runtime unavailable, live container validation pending. No training or paid inference performed; candidate research strata not frozen.
+
+## 2026-11-22T20:57:40-05:00 — Mahir
+
+- Entry ID: 95eb9974-4d5a-409f-bce3-0d9c947a40e7
+- Assistant: Codex
+- Files: ACCOUNT_HANDOFF.md, EVALUATION.md, PLAN.md, PLAN_VALIDATION.md, README.md, agents/coordinated.py, core/types.py, eval/docker/Dockerfile, eval/failure_tags.py, eval/harness.py, eval/metrics.py, requirements.txt, requirements-offline.lock, tasks/loader.py, tasks/research_pilot.json, tasks/ANNOTATION.md, scripts/check_offline.py, scripts/validate_evaluator.py, tests/test_offline_readiness.py, validation/evaluator-pilot-v1.json, report/REPORT_OUTLINE.md, report/POSTER_OUTLINE.md
+- Change: Validate local Docker evaluator and prepare remaining zero-credit study infrastructure
+- Reason: Close local evaluator readiness gaps, freeze a bounded pre-outcome pilot, replace unsupported misalignment heuristics with observed evidence, and make offline checks and report preparation reproducible
+- Validation: 30 offline tests pass; 42-cell stub run passes budget/provenance checks and byte-identical resume. Local Docker: all five references pass 31 tests; five negative controls fail; nonroot/read-only, network, environment and timeout probes pass. Pilot labels validate as two decomposable and three monolithic; labels are assisted and await teammate review. Docker base digest and plotting dependency versions pinned. No paid APIs, cloud GPUs or hosted CI runs used.
+
+## 2026-11-23T13:19:48-05:00 — Mahika
+
+- Entry ID: 8581a0a4-8a43-4c73-aa1c-90b81e84beda
+- Assistant: Claude
+- Files: tasks/loader.py, tasks/bigcodebench_frozen.json, agents/ensemble.py, agents/single.py, agents/__init__.py, eval/metrics.py, eval/executor.py, providers/router.py, scripts/freeze_benchmark.py, scripts/deploy_modal_vllm.py
+- Change: BigCodeBench loader from a frozen file, matched total-budget ensemble and single-agent accounting with real concurrent timing, paired bootstrap significance analysis with per-stratum break-even, headless matplotlib executor, and a Modal vLLM deploy script with a per-account endpoint-auth key in the shared router
+- Reason: Loader was an unimplemented stub blocking the pilot; the subsample shortcut under-spent the budget at smaller N; single agent was capped below the ensemble budget; results need uncertainty not point estimates; matplotlib tasks froze the run; and latency needed a self-hosted endpoint with correct auth
+- Validation: Canonical solutions pass their own tests in stub mode at 0.60 over 30 tasks; matched budget verified equal across N; significance verified on a synthetic planted crossover; headless executor runs a plotting task in under a second; stub pipeline intact after router change; all files compile; no API calls
+
+## 2026-11-23T19:40:27-05:00 — Mahir
+
+- Entry ID: c7efcd8f-40f6-4211-b611-dcfab18a699e
+- Assistant: Codex
+- Files: ACCOUNT_HANDOFF.md, CHANGELOG.md, EVALUATION.md, INTEGRATION.md, MODAL_DEPLOYMENT.md, agents/__init__.py, eval/executor.py, eval/metrics.py, providers/accounts.py, providers/router.py, scripts/deploy_modal_vllm.py, scripts/freeze_benchmark.py, scripts/modal_config.py, tasks/bigcodebench_frozen.json, tasks/mahika_candidate.json, tasks/loader.py, tests/test_branch_integration.py, validation/evaluator-integration.json
+- Change: Reconcile Mahika loader/significance/Modal branch with checkpointed evaluation pipeline
+- Reason: Preserve both teammates history and useful contributions while retaining tested isolation, budget fairness, pairing and handoff guarantees; make endpoint authentication explicit and reject unverified deployment pins
+- Validation: 35 tests and 42-cell byte-identical stub resume pass; 30 imported test suites parse without local execution and do not expose reference fields. Docker five references pass 31 tests, five negative controls fail, isolation and timeout probes pass. No paid APIs/cloud deployment. Exact model/image pins, live auth/serving and 30-task dependencies/annotations remain pending. Mahika original log entry preserved.

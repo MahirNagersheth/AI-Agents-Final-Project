@@ -1,33 +1,20 @@
-"""Lightweight MAST-style failure tagging (Cemri et al., 2025).
+"""Observed evaluator failure tags, not inferred MAST root causes.
 
-A real analysis reads transcripts; this gives you an automatic first pass so
-every failed cell carries a category. Mahir: extend with transcript-based
-detectors for the inter-agent misalignment modes.
+Root-cause/misalignment labels require transcript review. Output volume and
+absence of the literal 'def ' are not evidence of agent misalignment.
 """
-from __future__ import annotations
-
 from core.types import Result
-
-# MAST's three top-level categories, with a few concrete modes under each.
-# (specification | inter-agent misalignment | verification)
 
 
 def tag_failure(result: Result) -> list[str]:
-    tags = []
-    code = result.code or ""
-
-    if not code.strip():
-        tags.append("spec.no_output")
-    elif "def " not in code:
-        tags.append("spec.disobeyed_format")
-
-    if result.condition in ("coordinated", "manager_worker"):
-        # coordination-specific heuristics
-        if result.coordination_tokens > result.total_output_tokens * 0.6:
-            tags.append("misalign.excessive_chatter")
-        if result.coordination_tokens == 0:
-            tags.append("misalign.no_information_sharing")
-
-    if not tags:
-        tags.append("verification.wrong_answer")
+    if result.passed:
+        return []
+    if not (result.code or '').strip():
+        return ['observed.no_output']
+    status = result.evaluation.get('status')
+    observed = {'syntax_error', 'missing_entry_point', 'test_failure', 'timeout',
+                'output_limit', 'process_error', 'runtime_error', 'invalid_result'}
+    tags = ['observed.' + status if status in observed else 'observed.unclassified_failure']
+    if result.truncated_calls:
+        tags.append('context.truncated_generation')
     return tags

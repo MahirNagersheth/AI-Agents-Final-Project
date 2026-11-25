@@ -26,7 +26,7 @@ We measure the crossover on two axes separately:
 | Condition | Coordination | Role |
 |---|---|---|
 | `single` | — | Baseline single agent at budget *B* |
-| `ensemble` | none | *N* independent agents, majority vote / best-of-N (parallelism without coordination) |
+| `ensemble` | none | *N* independent agents, exact-code majority vote; earliest-agent tie break (parallelism without coordination) |
 | `coordinated` | shared workspace | *N* agents that exchange messages / share state |
 | `manager_worker` *(optional)* | hierarchical | Sequential coordination contrast |
 
@@ -47,8 +47,8 @@ The **ensemble** condition is the critical control: it isolates coordination fro
 - Unit-test pass / resolve rate
 - Total output tokens and estimated cost
 - Latency (Modal only)
-- Coordination overhead = share of tokens spent on inter-agent messages vs. task work
-- Failure category (MAST taxonomy)
+- Revision-output usage, peer-message counts and peer-context UTF-8 bytes (token attribution pending)
+- Observed evaluator failure status; MAST root causes require transcript review
 
 ---
 
@@ -94,12 +94,14 @@ Copy the template and fill in your own keys (see **Where to find each credential
 cp .env.example .env
 ```
 
-`.env` is gitignored. **Never commit real keys.**
+This private repository currently tracks `.env` and `.env.example` by the
+owners’ explicit sharing choice. Do not print credential values in logs or
+results; repository access grants access to those tracked credentials.
 
 ### 3. Smoke test
 
 ```bash
-python scripts/check_providers.py   # pings SAIL, Fireworks, and Modal with your keys
+python scripts/run_pilot.py --provider stub --results results/smoke.jsonl
 ```
 
 ---
@@ -120,7 +122,7 @@ MAHIKA_MODAL_TOKEN_ID=
 MAHIKA_MODAL_TOKEN_SECRET=
 ```
 
-Each teammate keeps a private `.env`. Prefix convention (`MAHIKA_` / `MAHIR_`) lets a shared router pick whichever pool has credits left.
+The shared environment has separate teammate sections. Prefix convention (`MAHIKA_` / `MAHIR_`) lets a shared router pick whichever pool has credits left.
 
 ---
 
@@ -207,3 +209,20 @@ if a newly pulled command does not appear in your tool's menu.
 The skill reads the plan, validation notes, shared change log, Git state, and
 relevant code, then summarizes current context and next steps. It performs
 read-only onboarding; it does not automatically pull or spend credits.
+
+## Account handoff and recovery
+
+Pilot and sweep runners checkpoint responses and completed cells in a local
+SQLite database beside their JSONL output. Prepared accounts are tried in
+MAHIR,MAHIKA order per provider, with explicit exhaustion detection and recovery
+for uncertain calls. See [ACCOUNT_HANDOFF.md](ACCOUNT_HANDOFF.md) before real use.
+`python scripts/check_account_readiness.py modal` performs an offline readiness
+check. Live deployments and model compatibility still need verification.
+
+## Non-training evaluation workflow
+
+See [EVALUATION.md](EVALUATION.md) for offline tests, checkpointed pilot/sweep
+commands, benchmark snapshot restoration, Docker setup and paired analysis.
+The local Docker evaluator and five-task reference checks pass. Pilot task IDs
+and assisted labels are fixed; teammate label review, model checks and paid
+inference remain pending. No model training is part of this experiment plan.

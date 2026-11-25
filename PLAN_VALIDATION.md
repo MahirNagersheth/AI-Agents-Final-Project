@@ -43,3 +43,43 @@ timestamps and entry IDs. Entries belong in the same commit as their edits.
 Other assistants must be configured to read AGENTS.md. This is instruction-based,
 not an installed Git hook or CI enforcement mechanism. Preserve both entries
 when concurrent edits cause a merge conflict.
+
+## November 22 account-handoff update (branch implementation)
+
+The checkpointed harness now isolates manifests, retains responses/code/account
+provenance, resumes partial cells, and uses each ensemble N's own solve path.
+The router drains exhausted accounts and switches only on explicit billing
+signals. Modal uses endpoint proxy authentication. Latency reports exclude
+cached/mixed/unverified timing cohorts. See ACCOUNT_HANDOFF.md for requirements
+and limits. This does not close deployment, sandbox, benchmark, overall budget,
+model-freeze, or statistical-analysis gates; the original table is a dated audit.
+
+## November 22 non-training evaluation update (review branch)
+
+Implemented exact primary-condition budget allocation, measured concurrency,
+checksum-pinned BigCodeBench loading, Docker evaluation with actual unittest
+execution, structured evaluation diagnostics, input/output accounting, tie and
+truncation records, task-cluster bootstrap comparisons against both baselines,
+stratified accuracy plots and separate latency cohorts. The 27 offline tests
+pass; a 42-cell stub grid completes and resumes without duplicate cells. The
+five candidate benchmark tasks load from the verified official v0.1.1 snapshot.
+These are integration tasks, not the frozen representative research split.
+
+Docker was not running: actual container execution remains unvalidated. Model
+serving, research subset/stratum review, reference-solution validation, paid
+pilot/sweep and final report remain pending. Communication overhead still uses
+legacy revision-output accounting and failure tags remain heuristic. See
+EVALUATION.md for commands and measurement limitations. No training or paid
+inference was performed.
+
+## November 22 local validation follow-up
+
+The earlier Docker blocker is resolved: all five pilot references pass 31 tests
+in the local container, all negative controls fail, and isolation/timeout probes
+pass. The five-task pilot now has a pre-outcome annotated manifest and explicit
+standard-library selection limits. Thirty offline tests and a 42-cell resume
+check pass. Dependency pins, local automation and report/poster outlines are
+included. Communication fields no longer equate revision output with peer
+communication; unsupported misalignment tags were replaced with observed
+failure statuses. Model/tokenizer/serving verification, independent annotation
+review, paid pilot/sweep and evidence-based research conclusions remain pending.
