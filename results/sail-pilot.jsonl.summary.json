@@ -1,0 +1,698 @@
+{
+  "experiment_id": "1818f78005cad75ad4dcf03a2c21db8a3cdf9cc04a78d535c5fc6782e0ced364",
+  "cells": 70,
+  "strata": {
+    "all": {
+      "summary": [
+        {
+          "condition": "coordinated",
+          "n": 1,
+          "pass_rate": 0.7,
+          "avg_tokens": 868.6,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 628.5,
+          "n_samples": 10,
+          "task_weighted_pass_rate": 0.7,
+          "accuracy_ci95": [
+            0.3,
+            1.0
+          ],
+          "tasks": 5
+        },
+        {
+          "condition": "coordinated",
+          "n": 2,
+          "pass_rate": 0.8,
+          "avg_tokens": 1705.2,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 1237.9,
+          "n_samples": 10,
+          "task_weighted_pass_rate": 0.8,
+          "accuracy_ci95": [
+            0.4,
+            1.0
+          ],
+          "tasks": 5
+        },
+        {
+          "condition": "coordinated",
+          "n": 4,
+          "pass_rate": 0.7,
+          "avg_tokens": 3469.5,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 2502.5,
+          "n_samples": 10,
+          "task_weighted_pass_rate": 0.7,
+          "accuracy_ci95": [
+            0.3,
+            1.0
+          ],
+          "tasks": 5
+        },
+        {
+          "condition": "ensemble",
+          "n": 1,
+          "pass_rate": 0.7,
+          "avg_tokens": 231.8,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 0,
+          "n_samples": 10,
+          "task_weighted_pass_rate": 0.7,
+          "accuracy_ci95": [
+            0.3,
+            1.0
+          ],
+          "tasks": 5
+        },
+        {
+          "condition": "ensemble",
+          "n": 2,
+          "pass_rate": 0.6,
+          "avg_tokens": 499.3,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 0,
+          "n_samples": 10,
+          "task_weighted_pass_rate": 0.6,
+          "accuracy_ci95": [
+            0.2,
+            1.0
+          ],
+          "tasks": 5
+        },
+        {
+          "condition": "ensemble",
+          "n": 4,
+          "pass_rate": 0.8,
+          "avg_tokens": 944.9,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 0,
+          "n_samples": 10,
+          "task_weighted_pass_rate": 0.8,
+          "accuracy_ci95": [
+            0.4,
+            1.0
+          ],
+          "tasks": 5
+        },
+        {
+          "condition": "single",
+          "n": 1,
+          "pass_rate": 0.8,
+          "avg_tokens": 233.7,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 0,
+          "n_samples": 10,
+          "task_weighted_pass_rate": 0.8,
+          "accuracy_ci95": [
+            0.4,
+            1.0
+          ],
+          "tasks": 5
+        }
+      ],
+      "paired_accuracy": {
+        "single": [
+          {
+            "n": 1,
+            "baseline_n": 1,
+            "baseline": "single",
+            "target": "coordinated",
+            "metric": "accuracy",
+            "effect": -0.1,
+            "ci95": [
+              -0.3,
+              0.0
+            ],
+            "paired_tasks": 5,
+            "paired_cells": 10,
+            "unmatched_cells": 0,
+            "uncertainty_note": "Task-cluster percentile bootstrap; pointwise, exploratory; small task counts are unstable"
+          },
+          {
+            "n": 2,
+            "baseline_n": 1,
+            "baseline": "single",
+            "target": "coordinated",
+            "metric": "accuracy",
+            "effect": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_tasks": 5,
+            "paired_cells": 10,
+            "unmatched_cells": 0,
+            "uncertainty_note": "Task-cluster percentile bootstrap; pointwise, exploratory; small task counts are unstable"
+          },
+          {
+            "n": 4,
+            "baseline_n": 1,
+            "baseline": "single",
+            "target": "coordinated",
+            "metric": "accuracy",
+            "effect": -0.1,
+            "ci95": [
+              -0.3,
+              0.0
+            ],
+            "paired_tasks": 5,
+            "paired_cells": 10,
+            "unmatched_cells": 0,
+            "uncertainty_note": "Task-cluster percentile bootstrap; pointwise, exploratory; small task counts are unstable"
+          }
+        ],
+        "ensemble": [
+          {
+            "n": 1,
+            "baseline_n": 1,
+            "baseline": "ensemble",
+            "target": "coordinated",
+            "metric": "accuracy",
+            "effect": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_tasks": 5,
+            "paired_cells": 10,
+            "unmatched_cells": 0,
+            "uncertainty_note": "Task-cluster percentile bootstrap; pointwise, exploratory; small task counts are unstable"
+          },
+          {
+            "n": 2,
+            "baseline_n": 2,
+            "baseline": "ensemble",
+            "target": "coordinated",
+            "metric": "accuracy",
+            "effect": 0.2,
+            "ci95": [
+              0.0,
+              0.6
+            ],
+            "paired_tasks": 5,
+            "paired_cells": 10,
+            "unmatched_cells": 0,
+            "uncertainty_note": "Task-cluster percentile bootstrap; pointwise, exploratory; small task counts are unstable"
+          },
+          {
+            "n": 4,
+            "baseline_n": 4,
+            "baseline": "ensemble",
+            "target": "coordinated",
+            "metric": "accuracy",
+            "effect": -0.1,
+            "ci95": [
+              -0.3,
+              0.0
+            ],
+            "paired_tasks": 5,
+            "paired_cells": 10,
+            "unmatched_cells": 0,
+            "uncertainty_note": "Task-cluster percentile bootstrap; pointwise, exploratory; small task counts are unstable"
+          }
+        ]
+      },
+      "observed_accuracy_crossover": {
+        "single": null,
+        "ensemble": 2
+      }
+    },
+    "decomposable": {
+      "summary": [
+        {
+          "condition": "coordinated",
+          "n": 1,
+          "pass_rate": 1.0,
+          "avg_tokens": 683.75,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 478.5,
+          "n_samples": 4,
+          "task_weighted_pass_rate": 1.0,
+          "accuracy_ci95": [
+            1.0,
+            1.0
+          ],
+          "tasks": 2
+        },
+        {
+          "condition": "coordinated",
+          "n": 2,
+          "pass_rate": 1.0,
+          "avg_tokens": 1361.75,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 946.5,
+          "n_samples": 4,
+          "task_weighted_pass_rate": 1.0,
+          "accuracy_ci95": [
+            1.0,
+            1.0
+          ],
+          "tasks": 2
+        },
+        {
+          "condition": "coordinated",
+          "n": 4,
+          "pass_rate": 1.0,
+          "avg_tokens": 2744.75,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 1926.5,
+          "n_samples": 4,
+          "task_weighted_pass_rate": 1.0,
+          "accuracy_ci95": [
+            1.0,
+            1.0
+          ],
+          "tasks": 2
+        },
+        {
+          "condition": "ensemble",
+          "n": 1,
+          "pass_rate": 1.0,
+          "avg_tokens": 198.25,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 0,
+          "n_samples": 4,
+          "task_weighted_pass_rate": 1.0,
+          "accuracy_ci95": [
+            1.0,
+            1.0
+          ],
+          "tasks": 2
+        },
+        {
+          "condition": "ensemble",
+          "n": 2,
+          "pass_rate": 1.0,
+          "avg_tokens": 404.5,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 0,
+          "n_samples": 4,
+          "task_weighted_pass_rate": 1.0,
+          "accuracy_ci95": [
+            1.0,
+            1.0
+          ],
+          "tasks": 2
+        },
+        {
+          "condition": "ensemble",
+          "n": 4,
+          "pass_rate": 1.0,
+          "avg_tokens": 808.25,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 0,
+          "n_samples": 4,
+          "task_weighted_pass_rate": 1.0,
+          "accuracy_ci95": [
+            1.0,
+            1.0
+          ],
+          "tasks": 2
+        },
+        {
+          "condition": "single",
+          "n": 1,
+          "pass_rate": 1.0,
+          "avg_tokens": 210.75,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 0,
+          "n_samples": 4,
+          "task_weighted_pass_rate": 1.0,
+          "accuracy_ci95": [
+            1.0,
+            1.0
+          ],
+          "tasks": 2
+        }
+      ],
+      "paired_accuracy": {
+        "single": [
+          {
+            "n": 1,
+            "baseline_n": 1,
+            "baseline": "single",
+            "target": "coordinated",
+            "metric": "accuracy",
+            "effect": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_tasks": 2,
+            "paired_cells": 4,
+            "unmatched_cells": 0,
+            "uncertainty_note": "Task-cluster percentile bootstrap; pointwise, exploratory; small task counts are unstable"
+          },
+          {
+            "n": 2,
+            "baseline_n": 1,
+            "baseline": "single",
+            "target": "coordinated",
+            "metric": "accuracy",
+            "effect": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_tasks": 2,
+            "paired_cells": 4,
+            "unmatched_cells": 0,
+            "uncertainty_note": "Task-cluster percentile bootstrap; pointwise, exploratory; small task counts are unstable"
+          },
+          {
+            "n": 4,
+            "baseline_n": 1,
+            "baseline": "single",
+            "target": "coordinated",
+            "metric": "accuracy",
+            "effect": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_tasks": 2,
+            "paired_cells": 4,
+            "unmatched_cells": 0,
+            "uncertainty_note": "Task-cluster percentile bootstrap; pointwise, exploratory; small task counts are unstable"
+          }
+        ],
+        "ensemble": [
+          {
+            "n": 1,
+            "baseline_n": 1,
+            "baseline": "ensemble",
+            "target": "coordinated",
+            "metric": "accuracy",
+            "effect": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_tasks": 2,
+            "paired_cells": 4,
+            "unmatched_cells": 0,
+            "uncertainty_note": "Task-cluster percentile bootstrap; pointwise, exploratory; small task counts are unstable"
+          },
+          {
+            "n": 2,
+            "baseline_n": 2,
+            "baseline": "ensemble",
+            "target": "coordinated",
+            "metric": "accuracy",
+            "effect": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_tasks": 2,
+            "paired_cells": 4,
+            "unmatched_cells": 0,
+            "uncertainty_note": "Task-cluster percentile bootstrap; pointwise, exploratory; small task counts are unstable"
+          },
+          {
+            "n": 4,
+            "baseline_n": 4,
+            "baseline": "ensemble",
+            "target": "coordinated",
+            "metric": "accuracy",
+            "effect": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_tasks": 2,
+            "paired_cells": 4,
+            "unmatched_cells": 0,
+            "uncertainty_note": "Task-cluster percentile bootstrap; pointwise, exploratory; small task counts are unstable"
+          }
+        ]
+      },
+      "observed_accuracy_crossover": {
+        "single": null,
+        "ensemble": null
+      }
+    },
+    "monolithic": {
+      "summary": [
+        {
+          "condition": "coordinated",
+          "n": 1,
+          "pass_rate": 0.5,
+          "avg_tokens": 991.8333333333334,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 728.5,
+          "n_samples": 6,
+          "task_weighted_pass_rate": 0.5,
+          "accuracy_ci95": [
+            0.0,
+            1.0
+          ],
+          "tasks": 3
+        },
+        {
+          "condition": "coordinated",
+          "n": 2,
+          "pass_rate": 0.6666666666666666,
+          "avg_tokens": 1934.1666666666667,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 1432.1666666666667,
+          "n_samples": 6,
+          "task_weighted_pass_rate": 0.6666666666666666,
+          "accuracy_ci95": [
+            0.0,
+            1.0
+          ],
+          "tasks": 3
+        },
+        {
+          "condition": "coordinated",
+          "n": 4,
+          "pass_rate": 0.5,
+          "avg_tokens": 3952.6666666666665,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 2886.5,
+          "n_samples": 6,
+          "task_weighted_pass_rate": 0.5,
+          "accuracy_ci95": [
+            0.0,
+            1.0
+          ],
+          "tasks": 3
+        },
+        {
+          "condition": "ensemble",
+          "n": 1,
+          "pass_rate": 0.5,
+          "avg_tokens": 254.16666666666666,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 0,
+          "n_samples": 6,
+          "task_weighted_pass_rate": 0.5,
+          "accuracy_ci95": [
+            0.0,
+            1.0
+          ],
+          "tasks": 3
+        },
+        {
+          "condition": "ensemble",
+          "n": 2,
+          "pass_rate": 0.3333333333333333,
+          "avg_tokens": 562.5,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 0,
+          "n_samples": 6,
+          "task_weighted_pass_rate": 0.3333333333333333,
+          "accuracy_ci95": [
+            0.0,
+            1.0
+          ],
+          "tasks": 3
+        },
+        {
+          "condition": "ensemble",
+          "n": 4,
+          "pass_rate": 0.6666666666666666,
+          "avg_tokens": 1036,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 0,
+          "n_samples": 6,
+          "task_weighted_pass_rate": 0.6666666666666666,
+          "accuracy_ci95": [
+            0.0,
+            1.0
+          ],
+          "tasks": 3
+        },
+        {
+          "condition": "single",
+          "n": 1,
+          "pass_rate": 0.6666666666666666,
+          "avg_tokens": 249,
+          "avg_latency": null,
+          "n_latency_samples": 0,
+          "avg_coord_tokens": 0,
+          "n_samples": 6,
+          "task_weighted_pass_rate": 0.6666666666666666,
+          "accuracy_ci95": [
+            0.0,
+            1.0
+          ],
+          "tasks": 3
+        }
+      ],
+      "paired_accuracy": {
+        "single": [
+          {
+            "n": 1,
+            "baseline_n": 1,
+            "baseline": "single",
+            "target": "coordinated",
+            "metric": "accuracy",
+            "effect": -0.16666666666666666,
+            "ci95": [
+              -0.5,
+              0.0
+            ],
+            "paired_tasks": 3,
+            "paired_cells": 6,
+            "unmatched_cells": 0,
+            "uncertainty_note": "Task-cluster percentile bootstrap; pointwise, exploratory; small task counts are unstable"
+          },
+          {
+            "n": 2,
+            "baseline_n": 1,
+            "baseline": "single",
+            "target": "coordinated",
+            "metric": "accuracy",
+            "effect": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_tasks": 3,
+            "paired_cells": 6,
+            "unmatched_cells": 0,
+            "uncertainty_note": "Task-cluster percentile bootstrap; pointwise, exploratory; small task counts are unstable"
+          },
+          {
+            "n": 4,
+            "baseline_n": 1,
+            "baseline": "single",
+            "target": "coordinated",
+            "metric": "accuracy",
+            "effect": -0.16666666666666666,
+            "ci95": [
+              -0.5,
+              0.0
+            ],
+            "paired_tasks": 3,
+            "paired_cells": 6,
+            "unmatched_cells": 0,
+            "uncertainty_note": "Task-cluster percentile bootstrap; pointwise, exploratory; small task counts are unstable"
+          }
+        ],
+        "ensemble": [
+          {
+            "n": 1,
+            "baseline_n": 1,
+            "baseline": "ensemble",
+            "target": "coordinated",
+            "metric": "accuracy",
+            "effect": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "paired_tasks": 3,
+            "paired_cells": 6,
+            "unmatched_cells": 0,
+            "uncertainty_note": "Task-cluster percentile bootstrap; pointwise, exploratory; small task counts are unstable"
+          },
+          {
+            "n": 2,
+            "baseline_n": 2,
+            "baseline": "ensemble",
+            "target": "coordinated",
+            "metric": "accuracy",
+            "effect": 0.3333333333333333,
+            "ci95": [
+              0.0,
+              1.0
+            ],
+            "paired_tasks": 3,
+            "paired_cells": 6,
+            "unmatched_cells": 0,
+            "uncertainty_note": "Task-cluster percentile bootstrap; pointwise, exploratory; small task counts are unstable"
+          },
+          {
+            "n": 4,
+            "baseline_n": 4,
+            "baseline": "ensemble",
+            "target": "coordinated",
+            "metric": "accuracy",
+            "effect": -0.16666666666666666,
+            "ci95": [
+              -0.5,
+              0.0
+            ],
+            "paired_tasks": 3,
+            "paired_cells": 6,
+            "unmatched_cells": 0,
+            "uncertainty_note": "Task-cluster percentile bootstrap; pointwise, exploratory; small task counts are unstable"
+          }
+        ]
+      },
+      "observed_accuracy_crossover": {
+        "single": null,
+        "ensemble": 2
+      }
+    },
+    "unlabeled": {
+      "summary": [],
+      "paired_accuracy": {
+        "single": [],
+        "ensemble": []
+      },
+      "observed_accuracy_crossover": {
+        "single": null,
+        "ensemble": null
+      }
+    }
+  },
+  "latency_cohorts": {},
+  "usage": {
+    "output_tokens": 79530,
+    "known_estimated_token_cost_usd": null,
+    "cells_without_cost_estimate": 70,
+    "note": "Token estimates only; GPU runtime and uncertain failed-request charges are excluded"
+  },
+  "communication": {
+    "cells_with_accounting": 30,
+    "revision_output_tokens": 43689,
+    "peer_payload_utf8_bytes": 295454,
+    "peer_messages": 280,
+    "peer_context_tokens": null,
+    "note": "Bytes are exact payload sizes; revision output is not communication overhead. Peer token attribution requires a frozen tokenizer."
+  }
+}
