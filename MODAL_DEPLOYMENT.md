@@ -30,8 +30,8 @@ The old vLLM 0.6.3 pin was removed. Before any paid operation, supply:
 
 - `VLLM_IMAGE`: a tested Gemma-compatible image as `registry/image@sha256:...`.
 - `SERVE_MODEL_REVISION`: verified 40-character checkpoint commit; also pins tokenizer.
-- `SERVE_MODEL_ID`: defaults to the selected candidate `google/gemma-4-12B-it`.
-- `SERVE_GPU`: defaults to A100-40GB as a candidate, not a validated fit.
+- `SERVE_MODEL_ID`: defaults to the selected candidate `google/gemma-4-31B-it`.
+- `SERVE_GPU`: defaults to A100-80GB as a candidate, not a validated fit.
 - `SERVE_MAX_MODEL_LEN`: default 8192; verify fit for prompts and outputs.
 - `SERVE_CONCURRENCY`: default 4; match runner `MAX_CONCURRENCY`/`--concurrency`.
 - `SERVE_AUTH_MODE`: proxy (default) or endpoint, as above.
@@ -60,3 +60,24 @@ Sources checked November 23, 2026:
 The recipe confirms modern Gemma-family support; it does not validate our exact
 candidate model and GPU configuration. Record a verified image digest after
 compatibility review, rather than substituting another arbitrary version pin.
+
+November 26 compatibility fixes: the official vLLM registry image requires a
+`python` alias and an empty Docker ENTRYPOINT for Modal's function launcher.
+The scaffold now applies both. The candidate serving command matches the
+calibration's text-only settings: eager execution, 0.9 GPU memory utilization,
+max-num-seqs equal to concurrency, no image/audio/video inputs. CPU/memory
+requests are 2 cores/8 GiB. These settings must be recorded in serving identity;
+a calibration is not proof that a persistent endpoint is warmed or authenticated.
+
+## November 26 measured feasibility
+
+A bounded ephemeral check loaded the pinned 31B model on one A100-SXM4-80GB
+using the recorded vLLM image (runtime 0.19.1.dev6+g6d4a8e6d2), BF16, eager
+execution, text-only inputs, context 8192 and max-num-seqs 4. Model load took
+370.67 s, warm-up 8.37 s, and a four-short-prompt batch 3.86 s. Each response
+used two output tokens. These are feasibility measurements, not benchmark
+latencies or a long-context guarantee. The app was stopped after completion.
+See validation/modal31-feasibility.json. Total billing was not independently
+verified; recorded runtime is not the whole bill. No persistent endpoint or
+ready flag was created. The remaining live step is endpoint auth/warm-up and
+representative workload calibration under a separately recorded serving ID.

@@ -106,3 +106,12 @@ not been retroactively attributed to an assistant.
 - Change: Drop the seed parameter for SAIL requests in the router; keep it for Fireworks and Modal
 - Reason: SAIL returns 400 'seed is not supported', which blocked every SAIL call; omitting seed for SAIL unblocks real runs while preserving reproducibility seeds on providers that accept them
 - Validation: SAIL readiness check and a five-task pilot ran successfully on gemma-4-31B-it after the fix; stub unittest suite still passes on Linux; no other files changed
+
+## 2026-11-26T23:02:42-05:00 — Mahir
+
+- Entry ID: be8765e3-d542-4942-9a4e-1e048fccded2
+- Assistant: Codex
+- Files: EVALUATION.md, MODAL_DEPLOYMENT.md, PLAN.md, PLAN_VALIDATION.md, SWEEP_RUNBOOK.md, core/config.py, configs/modal31_calibration.json, eval/harness.py, eval/shards.py, eval/docker-science/Dockerfile, scripts/experiment.py, scripts/merge_results.py, scripts/calibrate_modal.py, scripts/modal_config.py, scripts/deploy_modal_vllm.py, scripts/validate_evaluator.py, requirements-modal.txt, tasks/ANNOTATION.md, tasks/research_draft.json, tests/test_sail_seed.py, tests/test_shards.py, validation/candidate-science.json, validation/modal31-feasibility.json, validation/preflight-review.json
+- Change: Prepare shared task shards, validate full candidate suite and calibrate 31B on Modal
+- Reason: Enable compatible parallel sweeps without identity rewriting, verify dependencies before inference, preserve honest annotation/model provenance, and test the 31B alternative with minimal bounded GPU use
+- Validation: Reviewed seed fix 73342cb fast-forwarded to GitHub main. 40 offline tests and 42-cell byte-identical resume pass; two CLI shards merge into complete 9-cell smoke study; prepare-only makes no model calls. All 30 candidate references pass 173 Docker tests, all 30 negative controls fail; unzip added without benchmark changes. Read-only GitHub artifact search found no paid pilot outputs. Mahir Modal auth works; 31B probe passed on A10080 after two image-startup fixes, then app stopped. No paid benchmark sweep or persistent endpoint. Total invoice not verified; short-prompt feasibility is not research latency validation. Assisted labels await human review.

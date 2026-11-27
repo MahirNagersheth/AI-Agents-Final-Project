@@ -1,0 +1,54 @@
+{
+  "configuration": {
+    "model": "google/gemma-4-31B-it",
+    "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+    "gated": false,
+    "architecture": [
+      "Gemma4ForConditionalGeneration"
+    ],
+    "parameters": 31273088876,
+    "image": "vllm/vllm-openai@sha256:952594c2e6ded02be6e3f195eb95d5a50c5f2a44a879427b2f77c32e0a732a79",
+    "source_tag": "gemma4",
+    "platforms": [
+      {
+        "architecture": "arm64",
+        "os": "linux"
+      },
+      {
+        "architecture": "amd64",
+        "os": "linux"
+      }
+    ],
+    "gpu": "A100-80GB",
+    "max_model_len": 8192,
+    "max_num_seqs": 4,
+    "output_tokens_per_probe": 16,
+    "function_timeout_s": 600,
+    "startup_timeout_s": 900,
+    "status": "feasibility candidate; not frozen study serving identity"
+  },
+  "result": {
+    "passed": true,
+    "load_s": 370.667262745,
+    "warmup_s": 8.37130515299998,
+    "batch_s": 3.8614097380000203,
+    "total_s": 382.899977636,
+    "output_tokens": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "vllm_version": "0.19.1.dev6+g6d4a8e6d2",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "gpu_total_bytes": 85123137536,
+    "note": "Short-prompt engine feasibility only; not endpoint authentication, long-context capacity, research latency or cost certification."
+  },
+  "validation_scope": "One warm-up and four short-prompt responses; no benchmark/HTTP endpoint/long-context claim.",
+  "attempt_notes": [
+    "Initial imported image lacked python alias; no function execution.",
+    "Next startup failed on inherited vllm entrypoint and was stopped.",
+    "Corrected image passed; app.run exited and explicit app stop returned success."
+  ],
+  "cost_note": "Measured successful function time times published A100-80GB rate is approximately USD 0.266; excludes startup, failed startup, CPU/RAM and image-build charges. Not a verified invoice total."
+}

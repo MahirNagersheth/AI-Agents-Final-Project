@@ -83,3 +83,26 @@ included. Communication fields no longer equate revision output with peer
 communication; unsupported misalignment tags were replaced with observed
 failure statuses. Model/tokenizer/serving verification, independent annotation
 review, paid pilot/sweep and evidence-based research conclusions remain pending.
+
+## November 26: SAIL readiness and parallel sweep support
+
+The reviewed SAIL seed fix is merged into main. New regression tests verify
+seed omission on direct/managed Sail requests and preservation elsewhere.
+Schema-3 sharding now hashes the full task set and grid, not just each shard;
+prepare-only mode permits no-inference identity checks on both laptops. The
+merge utility rejects incompatible manifests, duplicate/out-of-grid rows,
+metadata mismatches and missing cells (unless explicitly exploratory). Merged
+exports cannot be resumed as checkpoints.
+
+All 30 candidate references pass 173 tests in the expanded Docker image, with
+30 negative controls rejected and isolation checks passing. The one initial
+failure was a missing unzip binary; no benchmark tests or solutions were
+modified. Draft structural labels require both teammates' review. No final
+research sweep has run. Mahika's paid pilot artifacts were not in tracked
+GitHub files, releases or Actions artifacts; request them before analysis.
+
+The 31B feasibility probe passed on a single A100-80GB after resolving the
+upstream image's missing python alias and inherited vllm entrypoint. Evidence
+is in validation/modal31-feasibility.json; ephemeral app teardown succeeded.
+No persistent endpoint or research latency cohort is validated by this check.
+Forty offline tests and a separate two-shard CLI merge smoke check pass.
