@@ -24,12 +24,12 @@ def manifest_for(tasks, provider, budget, accounts, executor=None):
     source = {str(p.relative_to(ROOT)): p.read_text() for folder in
               ('core', 'agents', 'providers', 'eval', 'tasks')
               for p in sorted((ROOT / folder).glob('*.py'))}
-    return {'schema': 2, 'provider': provider, 'model': config.FROZEN['model_id'],
+    return {'schema': 3, 'provider': provider, 'model': config.FROZEN['model_id'],
             'budget': budget, 'config': dict(config.FROZEN),
             'tasks': [asdict(t) for t in tasks], 'source_hash': digest(source),
             # Credentials/order are excluded, but compatibility identity is fixed.
             'revision': accounts[0].revision, 'serving': accounts[0].serving,
-            'executor': executor, 'seed_policy': 'strategy-explicit-v1'}
+            'executor': executor, 'seed_policy': 'sail-replicate-id-only; seeded-request-elsewhere-v2'}
 
 
 def export_results(store, experiment, results_path):
@@ -57,7 +57,13 @@ def export_results(store, experiment, results_path):
 
 def run(tasks, conditions, n_values, seeds, *, provider=None,
         results_path='results/runs.jsonl', budget_tokens=None, verbose=True,
-        checkpoint_path=None):
+        checkpoint_path=None, shard_index=0, shard_count=1, prepare_only=False):
+    if type(shard_count) is not int or type(shard_index) is not int or not 0 <= shard_index < shard_count:
+        raise ValueError('Shard index must be in [0, shard_count)')
+    if shard_count > len(tasks):
+        raise ValueError('Shard count cannot exceed task count')
+    if Path(str(results_path) + '.merge.json').exists():
+        raise ValueError('Merged analysis exports cannot be resumed; use original shard checkpoints')
     provider = provider or config.FROZEN['default_provider']
     budget = config.FROZEN['budget_tokens'] if budget_tokens is None else budget_tokens
     if type(budget) is not int or budget < 1 or any(type(n) is not int or n < 1 for n in n_values):
@@ -91,12 +97,23 @@ def run(tasks, conditions, n_values, seeds, *, provider=None,
     if provider != 'stub' and any('#REF:' in t.prompt for t in tasks):
         raise ValueError('Reference-bearing tasks are restricted to stub runs')
     manifest = manifest_for(tasks, provider, budget, accounts, executor)
+    manifest['grid'] = {'conditions': list(conditions), 'n_values': list(n_values), 'seeds': list(seeds)}
+    selected_tasks = tasks[shard_index::shard_count]
     store = Store(checkpoint_path or str(results_path) + '.sqlite3')
     try:
         session = Session(store, manifest, accounts, router.send_account)
         export_results(store, session.id, results_path)  # reject foreign results before any calls
+        sidecar = Path(str(results_path) + '.manifest.json')
+        if sidecar.exists() and json.loads(sidecar.read_text()) != manifest:
+            raise ValueError('Manifest sidecar differs; choose a new result path')
+        if not sidecar.exists():
+            with sidecar.open('x') as f:
+                json.dump(manifest, f, indent=2)
+                f.write('\n')
+        if prepare_only:
+            return results_path
         with router.checkpoint_session(session):
-            for task in tasks:
+            for task in selected_tasks:
                 for cond in conditions:
                     solve = REGISTRY[cond]
                     for seed in seeds:

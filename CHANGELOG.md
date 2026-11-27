@@ -106,3 +106,30 @@ not been retroactively attributed to an assistant.
 - Change: Drop the seed parameter for SAIL requests in the router; keep it for Fireworks and Modal
 - Reason: SAIL returns 400 'seed is not supported', which blocked every SAIL call; omitting seed for SAIL unblocks real runs while preserving reproducibility seeds on providers that accept them
 - Validation: SAIL readiness check and a five-task pilot ran successfully on gemma-4-31B-it after the fix; stub unittest suite still passes on Linux; no other files changed
+
+## 2026-11-26T23:02:42-05:00 — Mahir
+
+- Entry ID: be8765e3-d542-4942-9a4e-1e048fccded2
+- Assistant: Codex
+- Files: EVALUATION.md, MODAL_DEPLOYMENT.md, PLAN.md, PLAN_VALIDATION.md, SWEEP_RUNBOOK.md, core/config.py, configs/modal31_calibration.json, eval/harness.py, eval/shards.py, eval/docker-science/Dockerfile, scripts/experiment.py, scripts/merge_results.py, scripts/calibrate_modal.py, scripts/modal_config.py, scripts/deploy_modal_vllm.py, scripts/validate_evaluator.py, requirements-modal.txt, tasks/ANNOTATION.md, tasks/research_draft.json, tests/test_sail_seed.py, tests/test_shards.py, validation/candidate-science.json, validation/modal31-feasibility.json, validation/preflight-review.json
+- Change: Prepare shared task shards, validate full candidate suite and calibrate 31B on Modal
+- Reason: Enable compatible parallel sweeps without identity rewriting, verify dependencies before inference, preserve honest annotation/model provenance, and test the 31B alternative with minimal bounded GPU use
+- Validation: Reviewed seed fix 73342cb fast-forwarded to GitHub main. 40 offline tests and 42-cell byte-identical resume pass; two CLI shards merge into complete 9-cell smoke study; prepare-only makes no model calls. All 30 candidate references pass 173 Docker tests, all 30 negative controls fail; unzip added without benchmark changes. Read-only GitHub artifact search found no paid pilot outputs. Mahir Modal auth works; 31B probe passed on A10080 after two image-startup fixes, then app stopped. No paid benchmark sweep or persistent endpoint. Total invoice not verified; short-prompt feasibility is not research latency validation. Assisted labels await human review.
+
+## 2026-11-26T23:33:32-05:00 — Mahir
+
+- Entry ID: 62218dd3-9176-4c2d-a0fd-61cd991125ef
+- Assistant: Codex
+- Files: TASK6_REVIEW.md, MODAL_DEPLOYMENT.md, PLAN_VALIDATION.md, scripts/diagnose_task6.py, scripts/modal_gateway.py, scripts/modal_config.py, scripts/deploy_modal_vllm.py, scripts/validate_modal_endpoint.py, tests/test_modal_gateway.py, tests/test_branch_integration.py, validation/task6-diagnosis.json, validation/modal-endpoint-validation.json
+- Change: Diagnose pilot task 6 fixture mismatch and validate authenticated Modal HTTP serving
+- Reason: Separate benchmark fixture failures from model failures, and verify bounded secure serving before any research latency sweep
+- Validation: 43 local tests pass; all 14 saved task 6 solutions fail original fixture but pass consistent mocks and three real-filesystem cases; live endpoint auth checks and four concurrent 128-token prompts pass (8.97 s batch); app stopped and zero tasks verified. Two setup errors corrected before inference. No full sweep; billing unverified. Original pilot scores unchanged.
+
+## 2026-11-26T23:54:41-05:00 — Mahir
+
+- Entry ID: b9762d42-0701-4df7-a447-06c2f0de7903
+- Assistant: Codex
+- Files: EVALUATOR_HANDOFF.md, configs/sweep_candidate.json, SWEEP_RUNBOOK.md
+- Change: Export validated evaluator and record shared sweep handoff pending label review
+- Reason: Share exact image bytes and honest SAIL identity placeholders; retain task 6 in primary with a disclosed exclusion sensitivity analysis
+- Validation: Docker export contains the validated OCI digest; archive SHA256 recorded. Read-only checkpoint validation confirms manifest hash, all 70 cells and 290 completed calls. ARM64 platform and image-store compatibility require Mahika validation. No sweep or GPU run; cohort remains unfrozen.

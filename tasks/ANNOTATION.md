@@ -24,3 +24,15 @@ make pilot H2 estimates exploratory only.
 The later 20–30 task set is not frozen yet: stratify by this rubric and task
 family/dependencies, expand the evaluator as needed, and size it using measured
 pilot costs. Do not select tasks based on which condition wins.
+
+## November 26 assisted full-set draft
+
+research_draft.json contains explicit structural labels and reasons for all
+30 imported candidates. This supersedes the snapshot's library-count heuristic
+for review purposes only. Mahir and Mahika have not independently signed off.
+Pilot aggregate outcomes are already known; the five prior labels are unchanged.
+The assistant did not review new-task model outputs. Labels must be reviewed
+and a new frozen manifest committed before paid sweep generation. Dependency
+validation is separate from labeling and does not justify outcome-based task
+selection. The set remains a convenience sample with clustering in plotting,
+random data and simple statistics; acknowledge that limitation in the report.

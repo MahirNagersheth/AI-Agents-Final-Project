@@ -20,6 +20,9 @@ def main(mode):
     parser.add_argument('--seeds', type=int, nargs='+', default=[1,2] if mode == 'pilot' else config.FROZEN['seeds'])
     parser.add_argument('--conditions', nargs='+', choices=config.PRIMARY_CONDITIONS, default=config.PRIMARY_CONDITIONS)
     parser.add_argument('--concurrency', type=int, default=config.FROZEN['max_concurrency'])
+    parser.add_argument('--prepare-only', action='store_true', help='Check readiness/image and write full-study manifest without generation')
+    parser.add_argument('--shard-index', type=int, default=0, help='Zero-based task shard')
+    parser.add_argument('--shard-count', type=int, default=1)
     args = parser.parse_args()
     if args.concurrency < 1:
         parser.error('Concurrency must be positive')
@@ -32,7 +35,14 @@ def main(mode):
     if args.provider != 'stub' and mode == 'pilot' and len(tasks) != 5:
         parser.error('The research pilot requires five frozen tasks')
     run(tasks, args.conditions, args.n, args.seeds, provider=args.provider,
-        results_path=args.results, budget_tokens=args.budget)
+        results_path=args.results, budget_tokens=args.budget,
+        shard_index=args.shard_index, shard_count=args.shard_count, prepare_only=args.prepare_only)
+    if args.prepare_only:
+        from providers.checkpoints import digest
+        manifest = json.loads(Path(args.results + '.manifest.json').read_text())
+        print('Prepared experiment ID: ' + digest(manifest))
+        print('No model calls made. Both laptops must report the same ID before generation.')
+        return
     rows = load_results(args.results)
     report = report_results(rows)
     Path(args.results + '.summary.json').write_text(json.dumps(report, indent=2, allow_nan=False) + '\n')

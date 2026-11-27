@@ -1,0 +1,164 @@
+{
+  "dataset": "team-frozen-bigcodebench",
+  "version": "mahika-snapshot-32b5135",
+  "source": "Git commit 32b5135; upstream version claimed v0.1.2, not independently verified",
+  "data_file": "bigcodebench_frozen.json",
+  "sha256": "dc6bbd785cff709d31200f5c7e54bdba1ec1671e730c1e9c120870950868c1ed",
+  "prompt_mode": "instruct",
+  "task_ids": [
+    "BigCodeBench/13",
+    "BigCodeBench/39",
+    "BigCodeBench/42",
+    "BigCodeBench/61",
+    "BigCodeBench/66",
+    "BigCodeBench/72",
+    "BigCodeBench/73",
+    "BigCodeBench/77",
+    "BigCodeBench/85",
+    "BigCodeBench/99",
+    "BigCodeBench/116",
+    "BigCodeBench/117",
+    "BigCodeBench/124",
+    "BigCodeBench/193",
+    "BigCodeBench/267",
+    "BigCodeBench/0",
+    "BigCodeBench/1",
+    "BigCodeBench/2",
+    "BigCodeBench/3",
+    "BigCodeBench/4",
+    "BigCodeBench/5",
+    "BigCodeBench/6",
+    "BigCodeBench/7",
+    "BigCodeBench/8",
+    "BigCodeBench/9",
+    "BigCodeBench/10",
+    "BigCodeBench/11",
+    "BigCodeBench/12",
+    "BigCodeBench/14",
+    "BigCodeBench/15"
+  ],
+  "decomposability": {
+    "BigCodeBench/13": {
+      "value": true,
+      "reason": "After connection/listing, downloads can be handled independently per file and combined as a collection."
+    },
+    "BigCodeBench/39": {
+      "value": true,
+      "reason": "Row means and per-row tests form independently checkable outputs combined in the plot."
+    },
+    "BigCodeBench/42": {
+      "value": false,
+      "reason": "PCA fit, transformed coordinates and explained variance depend on a common global factorization."
+    },
+    "BigCodeBench/61": {
+      "value": false,
+      "reason": "Filtering, square-root transformation and plotting form a short dependent sequence."
+    },
+    "BigCodeBench/66": {
+      "value": false,
+      "reason": "Grouping and plotting depend on one dataframe transformation; stage count alone is insufficient."
+    },
+    "BigCodeBench/72": {
+      "value": true,
+      "reason": "After input selection/parsing, per-email statistics are independent and merge into a dataframe and histogram."
+    },
+    "BigCodeBench/73": {
+      "value": true,
+      "reason": "Per-email statistics can be computed independently after database loading and merged by email."
+    },
+    "BigCodeBench/77": {
+      "value": false,
+      "reason": "Decode, compare credentials and select an HTTP response form one authentication decision."
+    },
+    "BigCodeBench/85": {
+      "value": true,
+      "reason": "Temperature, humidity and wind series are independently generated and combined on a shared date index."
+    },
+    "BigCodeBench/99": {
+      "value": false,
+      "reason": "The main operation is one pair-plot construction with styling requirements."
+    },
+    "BigCodeBench/116": {
+      "value": false,
+      "reason": "Generate one sample then plot its histogram; stages are dependent."
+    },
+    "BigCodeBench/117": {
+      "value": true,
+      "reason": "Student attributes can be generated as separate columns and assembled under a common row count."
+    },
+    "BigCodeBench/124": {
+      "value": false,
+      "reason": "Mutation determines sample length, which determines the plotted data and timing."
+    },
+    "BigCodeBench/193": {
+      "value": true,
+      "reason": "Each typed column can be generated independently and assembled into one dataframe."
+    },
+    "BigCodeBench/267": {
+      "value": false,
+      "reason": "Signal generation, FFT and visualization form a dependent numerical pipeline."
+    },
+    "BigCodeBench/0": {
+      "value": false,
+      "reason": "Retain pre-pilot label: one coupled permutation/shuffling aggregate."
+    },
+    "BigCodeBench/1": {
+      "value": false,
+      "reason": "Retain pre-pilot label: generation followed by one histogram."
+    },
+    "BigCodeBench/2": {
+      "value": true,
+      "reason": "Per-letter random lists and means are independent before the final ranking."
+    },
+    "BigCodeBench/3": {
+      "value": true,
+      "reason": "Per-letter means are independent and merge by dictionary key."
+    },
+    "BigCodeBench/4": {
+      "value": true,
+      "reason": "Per-list histograms are independent and combine by summing counts."
+    },
+    "BigCodeBench/5": {
+      "value": true,
+      "reason": "Per-letter population deviations are independent and merge by dictionary key."
+    },
+    "BigCodeBench/6": {
+      "value": false,
+      "reason": "Retain pre-pilot label: small dependent list/filter/latest selection."
+    },
+    "BigCodeBench/7": {
+      "value": true,
+      "reason": "Per-product totals can be computed independently then reduced to the maximum."
+    },
+    "BigCodeBench/8": {
+      "value": false,
+      "reason": "Input sum determines the random sample and its histogram; no distinct independent work products."
+    },
+    "BigCodeBench/9": {
+      "value": false,
+      "reason": "One dataframe is materialized then directly visualized."
+    },
+    "BigCodeBench/10": {
+      "value": true,
+      "reason": "After shared sample generation, mean, median and mode are independent calculations combined in a tuple."
+    },
+    "BigCodeBench/11": {
+      "value": false,
+      "reason": "Three percentiles are outputs of a single shared order-statistics calculation."
+    },
+    "BigCodeBench/12": {
+      "value": false,
+      "reason": "Start time, script exit and end time belong to one sequential execution/logging lifecycle."
+    },
+    "BigCodeBench/14": {
+      "value": false,
+      "reason": "Configuration resolution, archive creation and destination placement form one dependent operation."
+    },
+    "BigCodeBench/15": {
+      "value": true,
+      "reason": "Each command execution/output artifact is an independent unit combined as a path list; external side effects remain an assumption."
+    }
+  },
+  "selection_status": "DRAFT: assisted structural labels; both teammates must review before freezing; reference validation pending",
+  "annotation_method": "Codex for Mahir, November 26; original pilot labels retained. Pilot aggregate outcomes already known; no new-task model outcomes reviewed. Not independent human sign-off."
+}

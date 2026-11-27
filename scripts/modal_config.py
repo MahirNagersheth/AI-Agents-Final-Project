@@ -19,8 +19,8 @@ def serving_config(env=None):
     if min(cap,context) < 1:
         raise ValueError('Serving concurrency and context must be positive')
     return dict(image=image, revision=revision, mode=mode, concurrency=cap,
-                context=context, model=env.get('SERVE_MODEL_ID','google/gemma-4-12B-it'),
-                gpu=env.get('SERVE_GPU','A100-40GB'))
+                context=context, model=env.get('SERVE_MODEL_ID','google/gemma-4-31B-it'),
+                gpu=env.get('SERVE_GPU','A100-80GB'))
 
 
 def server_command(cfg, env=None):
@@ -28,10 +28,13 @@ def server_command(cfg, env=None):
     cmd = ['vllm','serve',cfg['model'],'--host','0.0.0.0','--port','8000',
            '--served-model-name',cfg['model'],'--revision',cfg['revision'],
            '--tokenizer-revision',cfg['revision'],'--max-model-len',str(cfg['context']),
-           '--dtype','bfloat16']
+           '--dtype','bfloat16','--max-num-seqs',str(cfg['concurrency']),
+           '--gpu-memory-utilization','0.9','--enforce-eager',
+           '--limit-mm-per-prompt','{"image":0,"audio":0,"video":0}']
     if cfg['mode'] == 'endpoint':
         key = env.get('VLLM_API_KEY','')
         if not key:
             raise ValueError('VLLM_API_KEY required in Modal vllm-endpoint secret')
-        cmd += ['--api-key',key]
+        # vLLM reads VLLM_API_KEY from its inherited secret environment.
+        # Keep it out of process arguments and configuration logs.
     return cmd

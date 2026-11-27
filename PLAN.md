@@ -116,7 +116,7 @@ These are ranked by how much they save.
 ## 5. Frozen decisions (fill in and do not change after the sweep starts)
 
 ```
-Pilot model:         google/gemma-4-12B-it [selected; deployment validation pending]
+Pilot model:         google/gemma-4-31B-it [candidate after Sail pilot; final serving freeze pending]
 Primary benchmark:   BigCodeBench subset
 Tasks (count):       <20-30, set after pilot>
 N values:            1, 2, 4, 8, 16
@@ -207,3 +207,20 @@ byte-identical 42-cell resume. Communication reports revision output and exact
 payload bytes separately; token attribution awaits a frozen tokenizer. Failure
 tags report observed evaluator outcomes; MAST causal labels require transcript
 review. See EVALUATION.md and validation/evaluator-pilot-v1.json.
+
+## 11. November 26 sweep preparation
+
+The reviewed SAIL seed fix is on main. SAIL seed values are local replicate
+labels, not server-side RNG controls. Pursue 31B after Mahika reported persistent
+12B unavailability; model/serving freeze still depends on calibration and actual
+provider mapping. Do not reuse 12B readiness declarations or relabel its outputs.
+The public 31B revision and prospective runtime image are recorded in
+configs/modal31_calibration.json; they do not prove Sail serves those exact pins.
+
+Schema-3 task sharding retains a full-study manifest/grid on both laptops, with
+strict merging and coverage audits. See SWEEP_RUNBOOK.md. Thirty candidate
+references pass 173 tests in the expanded local science evaluator, all 30
+negative controls fail, and isolation checks pass. Draft assisted structural
+labels await teammate review; the research sweep is not frozen or launched.
+Mahika's paid pilot artifacts were absent from GitHub files/releases/Actions
+when checked; her reported findings are not independently verified yet.

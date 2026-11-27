@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-26",
+  "github_pilot_artifacts_found": false,
+  "checked": [
+    "main tracked tree",
+    "release assets",
+    "Actions artifacts"
+  ],
+  "sail_model_catalog": "google/gemma-4-31B-it present",
+  "sail_checkpoint_revision": "not exposed by catalog",
+  "modal_account_read_check": "Mahir succeeded",
+  "research_labels": "assisted draft; human signoff pending",
+  "native_windows": "unsupported; WSL2/Linux or macOS required"
+}

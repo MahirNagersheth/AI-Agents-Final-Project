@@ -154,3 +154,18 @@ it is not accepted by the five-task pilot command. Real generation never sees
 its stored reference field. `python3 -m eval.metrics RESULTS.jsonl` now includes
 her report interface backed by the matched-seed task-bootstrap implementation.
 See MODAL_DEPLOYMENT.md for the shared endpoint/proxy authentication contract.
+
+## November 26: task-sharded runs
+
+Read SWEEP_RUNBOOK.md before splitting the study. Both machines pass the full
+manifest and identical grid, then use --shard-index/--shard-count. Schema 3
+manifests include the full grid; artifacts from older source versions are not
+silently migrated. scripts/merge_results.py performs strict compatibility and
+coverage checks. Native Windows remains unsupported; use WSL2 with Docker.
+
+The science evaluator adds pinned Python packages and unzip for the imported
+30-task candidate set. Use `docker build -t ai-agents-eval-science:local
+eval/docker-science`, then `EVAL_IMAGE=ai-agents-eval-science:local python3
+scripts/validate_evaluator.py --manifest tasks/research_draft.json --output
+results/candidate-validation.json`. Distribute one image artifact between
+laptops; independently built or cross-architecture images may differ in identity.
