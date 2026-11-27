@@ -6,11 +6,9 @@ use WSL2/Linux or macOS, with Docker available to that environment.
 
 ## Before spending on the sweep
 
-1. Obtain Mahika's real pilot JSONL and matching manifest/checkpoint. As of
-   November 26 the GitHub repository, releases and Actions artifacts contain no
-   pilot outputs. The existing local JSONL is a stub run. Do not infer paid
-   results from it or from a chat summary. Share selected artifacts privately;
-   never upload environment files as evidence.
+1. The pilot JSONL, summary and checkpoint are now on main. The checkpoint's
+   manifest hash, 70 cells and 290 completed calls match the JSONL. See
+   EVALUATOR_HANDOFF.md for provenance limits and the downloadable image artifact.
 2. Review tasks/research_draft.json and tasks/ANNOTATION.md together. These are
    assisted labels, not either teammate's independent sign-off. Original pilot
    labels are retained; aggregate pilot results are already known. New-task

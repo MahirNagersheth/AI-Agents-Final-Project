@@ -124,3 +124,12 @@ not been retroactively attributed to an assistant.
 - Change: Diagnose pilot task 6 fixture mismatch and validate authenticated Modal HTTP serving
 - Reason: Separate benchmark fixture failures from model failures, and verify bounded secure serving before any research latency sweep
 - Validation: 43 local tests pass; all 14 saved task 6 solutions fail original fixture but pass consistent mocks and three real-filesystem cases; live endpoint auth checks and four concurrent 128-token prompts pass (8.97 s batch); app stopped and zero tasks verified. Two setup errors corrected before inference. No full sweep; billing unverified. Original pilot scores unchanged.
+
+## 2026-11-26T23:54:41-05:00 — Mahir
+
+- Entry ID: b9762d42-0701-4df7-a447-06c2f0de7903
+- Assistant: Codex
+- Files: EVALUATOR_HANDOFF.md, configs/sweep_candidate.json, SWEEP_RUNBOOK.md
+- Change: Export validated evaluator and record shared sweep handoff pending label review
+- Reason: Share exact image bytes and honest SAIL identity placeholders; retain task 6 in primary with a disclosed exclusion sensitivity analysis
+- Validation: Docker export contains the validated OCI digest; archive SHA256 recorded. Read-only checkpoint validation confirms manifest hash, all 70 cells and 290 completed calls. ARM64 platform and image-store compatibility require Mahika validation. No sweep or GPU run; cohort remains unfrozen.
