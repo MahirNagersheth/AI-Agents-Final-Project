@@ -160,3 +160,12 @@ not been retroactively attributed to an assistant.
 - Change: Document private GHCR image publication and pending repository access link
 - Reason: Provide exact pull instructions and distinguish verified publication from incomplete teammate access configuration
 - Validation: Live Actions run 45962493895 copied the original OCI artifact and verified the frozen registry digest. Package visibility is private; association is null, causing final workflow check to fail. Mahika repository read access confirmed. Browser/native controls unavailable, so user was asked to connect package and enable inherited access. No image rebuild or experiment change.
+
+## 2026-11-27T16:50:24-05:00 — Mahir
+
+- Entry ID: 0a93d012-c28e-4200-9c62-e7b5929d3e41
+- Assistant: Codex
+- Files: results/sweep-mahir.jsonl, results/sweep-mahir.jsonl.manifest.json, results/sweep-mahir.jsonl.sqlite3, results/sweep-mahir.launch.json, results/sweep-mahir.runner.log
+- Change: Start authorized SAIL accuracy shard 1 after checking non-overlap
+- Reason: Run Mahirs disjoint half alongside Mahikas reported matching shard 0 without duplicate task cells or cross-account fallback
+- Validation: Full prepared ID matches 29569b23ea53a9a9e0eedd54701179b02b5af13ddfa86f940186f6d02fc97d7f. Frozen shards each contain 495 cells across 15 tasks, with zero intersection. No prior Mahir calls/cells before launch. First four cells completed successfully through the harness, calls attributed only to MAHIR. Mahikas live process cannot be inspected; shard-0 identity is user-reported. Runner continues independently with checkpoint recovery; this is paid SAIL generation. No experiment source/config changes.
