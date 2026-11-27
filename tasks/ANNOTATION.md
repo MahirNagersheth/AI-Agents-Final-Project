@@ -36,3 +36,12 @@ and a new frozen manifest committed before paid sweep generation. Dependency
 validation is separate from labeling and does not justify outcome-based task
 selection. The set remains a convenience sample with clustering in plotting,
 random data and simple statistics; acknowledge that limitation in the report.
+
+## November 27 approval and freeze
+
+Mahika reported approval of the draft labels in the shared conversation, and
+Mahir requested freezing the approved file. `research_frozen.json` preserves
+all 30 IDs, their order and all labels/reasons unchanged. This is review of
+assisted labels, not an independently measured inter-rater agreement study.
+Keep task 6 in primary with published tests; separately analyze exclusion and
+disclose that its fixture defect was diagnosed after the pilot.

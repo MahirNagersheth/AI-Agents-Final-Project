@@ -1,0 +1,37 @@
+{
+  "status": "Frozen settings; generation gated on both evaluator validations and matching prepare-only IDs",
+  "provider": "sail",
+  "model_id": "google/gemma-4-31B-it",
+  "model_revision": "sail-unreported-revision-study-v1",
+  "serving_id": "sail-hosted-unreported-study-v1",
+  "identity_note": "Study placeholders only; provider weights and serving revision are unreported. No cross-provider equivalence claim.",
+  "budget": 6000,
+  "conditions": [
+    "single",
+    "ensemble",
+    "coordinated"
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "n_values": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "temperature": 0.7,
+  "concurrency": 4,
+  "exec_timeout_s": 30,
+  "manifest": "tasks/research_frozen.json",
+  "task6_policy": "Keep published tests in primary; sensitivity analysis excluding task 6; disclose post-pilot diagnosis",
+  "evaluator_image": "sha256:5960fc9a5ef03bf6aacb22a249fc53d567c523aed351d76f509980406e0b3db9",
+  "evaluator_platform": "linux/amd64",
+  "artifact_sha256": "23b770995f3dc6c8fa1d94faddb6112cdcd55d411ab3e794c00b37820fa38081",
+  "manifest_sha256": "98dcea910165f3953566916ea74a1e0a3bdfc67cdd30a82d6cefa8e08780c92b",
+  "timeout_decision": "Mahir approved 30 seconds on both hosts after AMD64 Mac references 0/99 passed at 30 but timed out at 10; no sweep started.",
+  "expected_experiment_id": "29569b23ea53a9a9e0eedd54701179b02b5af13ddfa86f940186f6d02fc97d7f"
+}

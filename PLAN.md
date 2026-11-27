@@ -2,7 +2,7 @@
 
 Goal: build the break-even experiment so **Mahika and Mahir can work in parallel**, merge cleanly, and spend as **few credits** as possible.
 
-Validation status: the scaffold runs in stub mode, but the paid research pilot is blocked on the readiness checks below. See [PLAN_VALIDATION.md](PLAN_VALIDATION.md) for the code audit.
+Current status (November 27): the pilot is audited and the approved 30-task cohort is frozen in tasks/research_frozen.json. See EVALUATOR_HANDOFF.md and configs/sweep_frozen.json for the shared AMD64 artifact, exact settings and prepare-only ID. Generation remains gated on both evaluator validations and matching IDs. Earlier dated sections below record the project history.
 
 The whole plan rests on one idea: **agree on the interfaces (the "seams") first.** Once the function signatures and the data format are fixed, each person builds behind their own seam and the pieces snap together. Nobody waits on the other.
 
@@ -116,19 +116,21 @@ These are ranked by how much they save.
 ## 5. Frozen decisions (fill in and do not change after the sweep starts)
 
 ```
-Pilot model:         google/gemma-4-31B-it [candidate after Sail pilot; final serving freeze pending]
-Primary benchmark:   BigCodeBench subset
-Tasks (count):       <20-30, set after pilot>
-N values:            1, 2, 4, 8, 16
-Seeds:               1, 2, 3
-Budget per task:     <total output tokens, set after pilot>
-Matched resource:    equal total OUTPUT-token ceiling; report actual usage
-Provider cohorts:    <verify and freeze separately>
-Concurrency cap:     <fixed across conditions>
-Serving configuration: <GPU, model revision, quantization, vLLM version>
-Selection rule:      <freeze tie handling; no hidden-test selection>
-Dataset/test hash:   <freeze before sweep>
-Experiment ID:      <manifest hash>
+Model:               google/gemma-4-31B-it
+Primary benchmark:   tasks/research_frozen.json (30 approved tasks)
+N values:            1, 2, 4, 8, 16 (single only N=1)
+Replicate IDs:       1, 2, 3 (SAIL receives no seed parameter)
+Budget per cell:     6000 total output tokens; report actual usage
+Conditions:          single, ensemble, coordinated
+Provider cohorts:    SAIL accuracy; Modal latency kept separate
+Concurrency cap:     4; temperature 0.7
+SAIL revision:       sail-unreported-revision-study-v1 (placeholder)
+SAIL serving:        sail-hosted-unreported-study-v1 (placeholder)
+Evaluator:           shared AMD64 image; 30-second timeout on both hosts
+Selection rule:      existing exact-code majority; ties choose earliest candidate
+Task 6:              published tests in primary; exclusion sensitivity analysis
+Hashes/experiment:   configs/sweep_frozen.json and EVALUATOR_HANDOFF.md
+Launch gate:         both evaluator reports pass and prepare-only IDs match
 ```
 
 ---

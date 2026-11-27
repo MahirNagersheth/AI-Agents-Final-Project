@@ -133,3 +133,12 @@ not been retroactively attributed to an assistant.
 - Change: Export validated evaluator and record shared sweep handoff pending label review
 - Reason: Share exact image bytes and honest SAIL identity placeholders; retain task 6 in primary with a disclosed exclusion sensitivity analysis
 - Validation: Docker export contains the validated OCI digest; archive SHA256 recorded. Read-only checkpoint validation confirms manifest hash, all 70 cells and 290 completed calls. ARM64 platform and image-store compatibility require Mahika validation. No sweep or GPU run; cohort remains unfrozen.
+
+## 2026-11-27T02:53:13-05:00 — Mahir
+
+- Entry ID: 8ee7a13a-d04b-4dcf-8ada-479330f6296e
+- Assistant: Codex
+- Files: tasks/research_frozen.json, tasks/ANNOTATION.md, configs/sweep_frozen.json, core/config.py, EVALUATOR_HANDOFF.md, SWEEP_RUNBOOK.md, PLAN.md, PLAN_VALIDATION.md, validation/evaluator-amd64-mahir.json, validation/evaluator-amd64-timeout10.json, validation/sweep-prepared-mahir.json
+- Change: Freeze approved cohort and share validated AMD64 evaluator with 30-second timeout
+- Reason: Unblock matching cross-machine shards with identical task bytes and image; prevent known AMD64 emulation reference timeouts using the user-approved shared 30-second limit
+- Validation: 30 references pass 173 tests; all 30 negative controls rejected and isolation/timeout checks pass. Explicit 10-second rechecks timed out for tasks 0/99; user approved 30 seconds on both machines. 43 local tests pass. AMD64 archive exported and uploaded. Shard-1 prepare-only succeeds with zero calls/cells. Mahika validation and matching ID remain pending; no paid generation.

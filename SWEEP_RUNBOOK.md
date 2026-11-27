@@ -9,13 +9,12 @@ use WSL2/Linux or macOS, with Docker available to that environment.
 1. The pilot JSONL, summary and checkpoint are now on main. The checkpoint's
    manifest hash, 70 cells and 290 completed calls match the JSONL. See
    EVALUATOR_HANDOFF.md for provenance limits and the downloadable image artifact.
-2. Review tasks/research_draft.json and tasks/ANNOTATION.md together. These are
-   assisted labels, not either teammate's independent sign-off. Original pilot
-   labels are retained; aggregate pilot results are already known. New-task
-   labels were assigned without reviewing new-task model outcomes.
-3. Validate all chosen reference solutions and negative controls with the pinned
-   science image. Freeze the full manifest only after annotation review. Never
-   remove tasks because a favored model condition performs poorly.
+2. The approved labels and all 30 tasks are frozen in tasks/research_frozen.json.
+   See EVALUATOR_HANDOFF.md for exact hashes, AMD64 artifact and prepare commands.
+   Keep task 6 in primary and report the disclosed exclusion sensitivity analysis.
+3. Load the shared AMD64 artifact; both teammates must validate references,
+   negative controls and isolation. Do not rebuild independently. Mahika's local
+   validation and matching prepare-only ID remain gates before generation.
 4. Verify one model checkpoint/tokenizer and serving configuration. The 31B
    calibration config is provisional, not a verified Sail checkpoint mapping.
    Do not fabricate MODEL_REVISION or SERVING_ID merely to make strings agree.
@@ -31,9 +30,9 @@ Example commands after the preceding gates pass (paid):
 
 ```sh
 # Mahika, own Sail account only:
-SAIL_ACCOUNT_ORDER=MAHIKA python3 scripts/run_sweep.py --provider sail --benchmark-manifest tasks/research_frozen.json --shard-count 2 --shard-index 0 --results results/mahika-sweep.jsonl
+SAIL_ACCOUNT_ORDER=MAHIKA python3 scripts/run_sweep.py --provider sail --benchmark-manifest tasks/research_frozen.json --shard-count 2 --shard-index 0 --results results/sweep-mahika.jsonl
 # Mahir, own Sail account only:
-SAIL_ACCOUNT_ORDER=MAHIR python3 scripts/run_sweep.py --provider sail --benchmark-manifest tasks/research_frozen.json --shard-count 2 --shard-index 1 --results results/mahir-sweep.jsonl
+SAIL_ACCOUNT_ORDER=MAHIR python3 scripts/run_sweep.py --provider sail --benchmark-manifest tasks/research_frozen.json --shard-count 2 --shard-index 1 --results results/sweep-mahir.jsonl
 ```
 
 First run each command with `--prepare-only`: it verifies local declarations
@@ -60,7 +59,7 @@ have been billed; crash recovery is not a zero-cost guarantee.
 ## Validate and combine
 
 ```sh
-python3 scripts/merge_results.py results/mahika-sweep.jsonl results/mahir-sweep.jsonl --output results/combined.jsonl
+python3 scripts/merge_results.py results/sweep-mahika.jsonl results/sweep-mahir.jsonl --output results/combined.jsonl
 python3 -m eval.metrics results/combined.jsonl
 python3 analysis/plots.py results/combined.jsonl --out-dir results/combined-plots
 ```

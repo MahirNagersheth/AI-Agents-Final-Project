@@ -1,52 +1,60 @@
-# Shared evaluator and sweep candidate
+# Frozen cohort and shared AMD64 evaluator — November 27, 2026
 
-Download both assets from the private repository's [evaluator prerelease](https://github.com/MahirNagersheth/AI-Agents-Final-Project/releases/tag/evaluator-science-arm64-v1).
-Do not rebuild. The archive contains the existing validated image, tagged
-`finql-evaluator:science-arm64-v1`. No model credentials are part of this image.
+The approved cohort is now `tasks/research_frozen.json`: all 30 draft tasks,
+unchanged order, labels, reasons and published tests. Task 6 stays in the primary
+analysis. Report a separate sensitivity analysis excluding it and disclose the
+post-pilot fixture diagnosis. Historical draft/ARM64 artifacts are retained but
+are superseded for this sweep by the files below.
 
-On WSL/Linux, from the download directory:
+## Download the single build; do not rebuild
 
-```sh
-sha256sum -c evaluator-science-arm64.tar.sha256
-docker load -i evaluator-science-arm64.tar
-docker image inspect finql-evaluator:science-arm64-v1 --format '{{.Id}} {{.Os}}/{{.Architecture}}'
-```
+Download both assets from the private [AMD64 evaluator release](https://github.com/MahirNagersheth/AI-Agents-Final-Project/releases/tag/evaluator-science-amd64-v1).
+The image was built once with `--platform linux/amd64 --provenance=false` from
+`eval/docker-science/Dockerfile`, then exported with `docker save`.
 
-Expected archive SHA256:
-`7b1c703562b40a48cc6a9905ec89e41b483e1a42369508244899a42836f49855`
-
-Expected Docker image ID on Mahir's containerd image store:
-`sha256:e29266a09789b8e274b2e0dc49d98f00d2d7f7dc1c6331e56c6e4ec504136987`
-
-Platform: **linux/arm64**. WSL on x86 needs working ARM64 emulation. A classic
-Docker image store may expose a config digest instead of the OCI index digest,
-even for the same archive. Do not rewrite IDs or bypass the manifest mismatch;
-resolve image-store/platform compatibility before freezing. If this image cannot
-run reliably on both machines, choose one AMD64 artifact and revalidate both.
-Emulation may affect execution timeouts; image equality alone does not prove
-identical evaluator behavior on different hosts.
-
-Run the no-model-call evaluator checks from the repository:
+On WSL, from the download directory:
 
 ```sh
-EVAL_IMAGE=finql-evaluator:science-arm64-v1 python3 scripts/validate_evaluator.py --manifest tasks/research_draft.json --output results/evaluator-mahika.json
+sha256sum -c evaluator-science-amd64.tar.sha256
+docker load -i evaluator-science-amd64.tar
+docker image inspect finql-evaluator:science-amd64-v1 --format '{{.Id}} {{.Os}}/{{.Architecture}}'
 ```
 
-All references, negative controls, isolation checks and timeout checks must pass.
-This validator allows references 30 seconds; the sweep timeout is 10 seconds.
-Review per-reference durations and verify the actual sweep timeout is suitable
-on both hosts before freezing. Report any slow or failing cases instead of
-silently increasing only one machine's timeout.
+Expected image ID: `sha256:5960fc9a5ef03bf6aacb22a249fc53d567c523aed351d76f509980406e0b3db9`
 
-## Agreed direction; final freeze pending
+Expected platform: `linux/amd64` (native on x86 WSL; emulated on Apple Silicon).
 
-Keep all 30 tasks including task 6 in the primary analysis with published tests.
-Report a separate sensitivity analysis excluding task 6, and disclose its fixture
-issue was diagnosed after the pilot. The label draft is `tasks/research_draft.json`;
-Mahika's label approval is still pending. No `research_frozen.json` is created yet.
+Archive SHA256: `23b770995f3dc6c8fa1d94faddb6112cdcd55d411ab3e794c00b37820fa38081`
 
-`configs/sweep_candidate.json` records the proposed study settings. It is a
-handoff specification, not an automatically loaded run configuration:
+Frozen task-file SHA256: `98dcea910165f3953566916ea74a1e0a3bdfc67cdd30a82d6cefa8e08780c92b`
+
+Different Docker storage backends can expose different image IDs for identical
+archives. If the ID differs, stop and resolve that compatibility issue; do not
+rewrite experiment manifests or bypass comparison. Identical image bytes do not
+make native and emulated execution equally fast. Validate on both machines.
+
+## Validate locally without model calls
+
+From the repository root after pulling main:
+
+```sh
+export EVAL_IMAGE=finql-evaluator:science-amd64-v1
+export EVAL_BACKEND=docker
+python3 scripts/validate_evaluator.py --manifest tasks/research_frozen.json --output results/evaluator-mahika-amd64.json
+```
+
+Require all 30 references to pass, all 30 negative controls to fail with
+`test_failure`, and all isolation/timeout checks to pass. Share the named report.
+Both the validator reference allowance and the sweep timeout are 30 seconds.
+Mahir approved this shared change after tasks 0 and 99 timed out at 10 seconds
+on the Mac. All 30 references pass at 30 seconds (slowest: 25.54 s). See
+validation/evaluator-amd64-mahir.json and evaluator-amd64-timeout10.json.
+Do not silently change one teammate's timeout.
+
+## Exact shared settings
+
+`configs/sweep_frozen.json` is the frozen handoff specification. It is not loaded
+automatically by the CLI. Use the explicit exports and arguments below.
 
 ```text
 MODEL_ID=google/gemma-4-31B-it
@@ -58,32 +66,50 @@ seeds=1,2,3
 N=1,2,4,8,16
 temperature=0.7
 concurrency=4
-exec_timeout_s=10
+exec_timeout_s=30
 ```
 
-Single uses N=1 only: 990 cells across 30 tasks. These new SAIL identity strings
-explicitly describe unreported provider revisions; they do not attest to fixed
-weights or identical serving across accounts or time. Preserve the pilot's
-original placeholder strings and schema-2 identity. Never relabel old results.
-Modal has a separate cohort, pinned weights and its own serving identity.
+Single uses only N=1: 990 cells total, 495 per shard. These SAIL identity strings
+are study placeholders, not verified provider weight/serving revisions. The
+pilot retains its original schema and declarations. Modal remains a separate
+latency cohort with its own weights and serving identity.
 
-The account loader needs `MAHIR_SAIL_MODEL_ID`, `MAHIR_SAIL_MODEL_REVISION`,
-`MAHIR_SAIL_SERVING_ID` on Mahir's side and the corresponding `MAHIKA_SAIL_*`
-variables on Mahika's side, plus global `MODEL_ID`. Set them to the above values.
-Do not set READY merely because these fields are present; verify the account's
-actual route/model first. Keep each runner limited to its own account order.
+## Mahika: prepare shard 0
 
-After PR #4 merges, labels are approved, and one full manifest is frozen, use
-SWEEP_RUNBOOK.md's shard commands with `--prepare-only`. Compare the complete
-experiment IDs before generation. Upload named result JSONLs and their
-`.manifest.json` sidecars; keep SQLite locally for resume. Use the strict merge
-script for analysis. This handoff has not started a sweep or deployed a GPU.
+Keep credentials in the existing local environment. Her READY declaration must
+reflect her own account validation; it is not set by this handoff.
 
-## Pilot provenance now available
+```sh
+export MODEL_ID=google/gemma-4-31B-it
+export MAHIKA_SAIL_MODEL_ID="$MODEL_ID"
+export MAHIKA_SAIL_MODEL_REVISION=sail-unreported-revision-study-v1
+export MAHIKA_SAIL_SERVING_ID=sail-hosted-unreported-study-v1
+export SAIL_ACCOUNT_ORDER=MAHIKA
+export EVAL_BACKEND=docker
+export EVAL_IMAGE=finql-evaluator:science-amd64-v1
+export MAX_CONCURRENCY=4
+python3 scripts/run_sweep.py --provider sail --benchmark-manifest tasks/research_frozen.json --budget 6000 --conditions single ensemble coordinated --n 1 2 4 8 16 --seeds 1 2 3 --concurrency 4 --shard-count 2 --shard-index 0 --results results/sweep-mahika.jsonl --prepare-only
+```
 
-Main commit 86f3bbd supplied `results/sail-pilot.jsonl.sqlite3`. Read-only checks
-confirmed its manifest hash, exact equality of all 70 cells to the uploaded
-JSONL, and completed records for all referenced calls (290 total, Mahika).
-Its actual grid used N=1,2,4 and trials 1,2. The embedded config defaults list a
-larger grid, so actual cells remain the authority for what ran in schema 2.
-The record establishes run provenance, not a verified SAIL model revision.
+Mahir uses the same values with `MAHIR_SAIL_*`, `SAIL_ACCOUNT_ORDER=MAHIR`, shard
+index 1 and `results/sweep-mahir.jsonl`. Both retain the full task manifest.
+
+Mahir's prepared experiment ID:
+`29569b23ea53a9a9e0eedd54701179b02b5af13ddfa86f940186f6d02fc97d7f`
+
+Only remove `--prepare-only` after Mahika's evaluator report passes and her
+printed experiment ID matches exactly. Existing readiness checks also apply.
+Mahir's preparation used temporary declarations after authenticated SAIL catalog
+access confirmed the exact model; it did not test inference health or balances,
+did not change `.env`, and made no generation calls.
+
+Upload each named JSONL and its `.manifest.json` sidecar. Keep SQLite locally
+for resume. Merge with `scripts/merge_results.py`; never concatenate incompatible
+runs or replace IDs to force a merge.
+
+## Pilot provenance
+
+The uploaded pilot checkpoint's manifest hash, all 70 cells and 290 completed
+calls match its JSONL. Its actual grid used N=1,2,4 and trials 1,2; the larger
+embedded config defaults were not the actual schema-2 grid. This establishes
+recorded run provenance, not a verified SAIL model revision.

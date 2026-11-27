@@ -1,0 +1,40 @@
+{
+  "experiment_id": "29569b23ea53a9a9e0eedd54701179b02b5af13ddfa86f940186f6d02fc97d7f",
+  "provider": "sail",
+  "schema": 3,
+  "source_hash": "19845ea99698c178f702c935331b18c008ba07a3c792a6bccb446db64a02a0e3",
+  "executor": {
+    "backend": "docker",
+    "image_id": "sha256:5960fc9a5ef03bf6aacb22a249fc53d567c523aed351d76f509980406e0b3db9"
+  },
+  "grid": {
+    "conditions": [
+      "single",
+      "ensemble",
+      "coordinated"
+    ],
+    "n_values": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "seeds": [
+      1,
+      2,
+      3
+    ]
+  },
+  "budget": 6000,
+  "eval_timeout_s": 30,
+  "task_count": 30,
+  "owner": "Mahir",
+  "shard_index": 1,
+  "shard_count": 2,
+  "completed_cells": 0,
+  "model_calls": 0,
+  "status": "Prepared locally; awaiting Mahika evaluator validation and matching experiment ID",
+  "manifest_sha256": "98dcea910165f3953566916ea74a1e0a3bdfc67cdd30a82d6cefa8e08780c92b",
+  "readiness_scope": "Authenticated SAIL catalog lists exact model; no generation-health or balance check; temporary account declarations only."
+}

@@ -60,5 +60,5 @@ FROZEN = {
     "eval_image": os.environ.get("EVAL_IMAGE", "ai-agents-eval:local"),
     "input_usd_per_million": None,
     "output_usd_per_million": None,
-    "exec_timeout_s": 10,
+    "exec_timeout_s": 30,
 }

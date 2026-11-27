@@ -128,3 +128,23 @@ prompts capped at 128 output tokens. Batch wall time was 8.97 s. This does not
 validate full-budget latency or cross-provider checkpoint equivalence. The
 ephemeral app is stopped with zero tasks. Evidence is saved under validation;
 43 local tests pass, including three HTTP gateway contract tests.
+
+## November 27 approved cohort and AMD64 handoff
+
+Mahika reported label approval; Mahir requested a committed frozen copy of the
+30-task draft. IDs/order/labels/reasons and dataset/test contents are unchanged.
+Task 6 remains in primary with a separate exclusion sensitivity analysis and
+post-pilot disclosure. `configs/sweep_frozen.json` records exact shared settings.
+
+One AMD64 image was built, saved and published with its checksum. On Mahir's Mac
+all 30 references (173 tests), 30 negative controls and isolation/timeout checks
+passed. Tasks 0 and 99 took 20–26 seconds and then timed out in explicit 10-second
+rechecks. Mahir approved 30 seconds for both hosts before any sweep generation;
+the default config and prepared experiment identity now reflect this change.
+The earlier empty 10-second preflight was archived locally, not relabeled.
+
+All 43 local tests pass. Mahir's shard-1 prepare-only check records zero calls
+and cells in validation/sweep-prepared-mahir.json. Authenticated SAIL model
+listing succeeded; it is not a paid inference-health or balance check. Mahika
+must load the same image, validate it and return a matching experiment ID before
+generation. No model credits or GPU deployment were used for this handoff.
