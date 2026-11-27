@@ -169,3 +169,12 @@ not been retroactively attributed to an assistant.
 - Change: Start authorized SAIL accuracy shard 1 after checking non-overlap
 - Reason: Run Mahirs disjoint half alongside Mahikas reported matching shard 0 without duplicate task cells or cross-account fallback
 - Validation: Full prepared ID matches 29569b23ea53a9a9e0eedd54701179b02b5af13ddfa86f940186f6d02fc97d7f. Frozen shards each contain 495 cells across 15 tasks, with zero intersection. No prior Mahir calls/cells before launch. First four cells completed successfully through the harness, calls attributed only to MAHIR. Mahikas live process cannot be inspected; shard-0 identity is user-reported. Runner continues independently with checkpoint recovery; this is paid SAIL generation. No experiment source/config changes.
+
+## 2026-11-27T16:59:52-05:00 — Mahir
+
+- Entry ID: 2c44d0e4-90d0-4db0-9583-c9c93b0467b6
+- Assistant: Codex
+- Files: results/sweep-mahir.jsonl.sqlite3, results/sweep-mahir.jsonl, results/sweep-mahir.launch.json, results/sweep-mahir.runner.log
+- Change: Recover one uncertain SAIL connection failure and resume shard 1
+- Reason: User authorized recovery; reuse checkpointed responses instead of repeating completed cells
+- Validation: Inspected APIConnectionError with no HTTP status. Explicitly authorized retry of the single pending 500-output-token-cap call using checkpoint_admin; possible duplicate charge acknowledged. Preserved original launch receipt and resumed MAHIR-only shard with unchanged experiment configuration. Completed cells and calls are reused.
