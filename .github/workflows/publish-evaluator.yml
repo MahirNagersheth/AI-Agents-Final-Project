@@ -1,0 +1,77 @@
+name: Publish validated evaluator to GHCR
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish-validated-evaluator
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      IMAGE: ghcr.io/mahirnagersheth/finql-evaluator
+      IMAGE_DIGEST: sha256:5960fc9a5ef03bf6aacb22a249fc53d567c523aed351d76f509980406e0b3db9
+      ARCHIVE_SHA: 23b770995f3dc6c8fa1d94faddb6112cdcd55d411ab3e794c00b37820fa38081
+    steps:
+      - name: Check repository and existing package privacy
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO" --jq .private)" = true
+          status=$(curl --silent --show-error --output "$RUNNER_TEMP/package-before.json" --write-out '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            https://api.github.com/users/MahirNagersheth/packages/container/finql-evaluator)
+          if [ "$status" = 200 ]; then
+            test "$(jq -r .visibility "$RUNNER_TEMP/package-before.json")" = private
+          elif [ "$status" != 404 ]; then
+            echo "Cannot establish package privacy: HTTP $status"
+            exit 1
+          fi
+      - name: Download and verify the validated archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release download evaluator-science-amd64-v1 --pattern evaluator-science-amd64.tar --dir "$RUNNER_TEMP/evaluator"
+          cd "$RUNNER_TEMP/evaluator"
+          printf '%s  evaluator-science-amd64.tar\n' "$ARCHIVE_SHA" | sha256sum --check
+      - name: Install image transfer tool
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --yes skopeo
+      - name: Copy original OCI image without rebuilding or changing digests
+        shell: bash
+        run: |
+          set -euo pipefail
+          authfile="$RUNNER_TEMP/ghcr-auth.json"
+          trap 'rm -f "$authfile"' EXIT
+          printf '%s' "$GH_TOKEN" | skopeo login --authfile "$authfile" --username "$GITHUB_ACTOR" --password-stdin ghcr.io
+          skopeo copy --all --preserve-digests --dest-authfile "$authfile" \
+            "oci-archive:$RUNNER_TEMP/evaluator/evaluator-science-amd64.tar" \
+            "docker://$IMAGE:science-amd64-v1"
+          skopeo inspect --authfile "$authfile" --raw "docker://$IMAGE:science-amd64-v1" > "$RUNNER_TEMP/registry-manifest.json"
+          actual="sha256:$(sha256sum "$RUNNER_TEMP/registry-manifest.json" | cut -d ' ' -f 1)"
+          test "$actual" = "$IMAGE_DIGEST"
+          echo "Verified registry digest: $actual"
+      - name: Verify private package and repository association
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api users/MahirNagersheth/packages/container/finql-evaluator > "$RUNNER_TEMP/package-after.json"
+          jq '{name,visibility,repository:(.repository.full_name),html_url}' "$RUNNER_TEMP/package-after.json"
+          test "$(jq -r .visibility "$RUNNER_TEMP/package-after.json")" = private
+          test "$(jq -r .repository.full_name "$RUNNER_TEMP/package-after.json")" = "$GH_REPO"
+          {
+            echo '### Validated evaluator published'
+            echo "Private package linked to $GH_REPO."
+            echo "Pull: docker pull $IMAGE@$IMAGE_DIGEST"
+            echo 'No rebuild or study configuration change. Confirm local evaluator and prepare-only checks before generation.'
+          } >> "$GITHUB_STEP_SUMMARY"

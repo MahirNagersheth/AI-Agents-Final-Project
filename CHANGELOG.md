@@ -142,3 +142,12 @@ not been retroactively attributed to an assistant.
 - Change: Freeze approved cohort and share validated AMD64 evaluator with 30-second timeout
 - Reason: Unblock matching cross-machine shards with identical task bytes and image; prevent known AMD64 emulation reference timeouts using the user-approved shared 30-second limit
 - Validation: 30 references pass 173 tests; all 30 negative controls rejected and isolation/timeout checks pass. Explicit 10-second rechecks timed out for tasks 0/99; user approved 30 seconds on both machines. 43 local tests pass. AMD64 archive exported and uploaded. Shard-1 prepare-only succeeds with zero calls/cells. Mahika validation and matching ID remain pending; no paid generation.
+
+## 2026-11-27T03:00:53-05:00 — Mahir
+
+- Entry ID: 5d765be3-306e-47f5-b35e-cb26b634d1cf
+- Assistant: Codex
+- Files: .github/workflows/publish-evaluator.yml
+- Change: Add manual GHCR publication of the validated evaluator artifact
+- Reason: Share the exact AMD64 image through a private registry using repository-scoped Actions credentials while preserving the frozen image digest
+- Validation: Confirmed repository is private and Mahika has read access; source archive and image digest match the validated study. Current local credential lacks package scopes. Workflow performs archive checksum, remote digest and private repository-association checks; first live workflow validation pending.
