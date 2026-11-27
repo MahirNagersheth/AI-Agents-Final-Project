@@ -178,3 +178,12 @@ not been retroactively attributed to an assistant.
 - Change: Recover one uncertain SAIL connection failure and resume shard 1
 - Reason: User authorized recovery; reuse checkpointed responses instead of repeating completed cells
 - Validation: Inspected APIConnectionError with no HTTP status. Explicitly authorized retry of the single pending 500-output-token-cap call using checkpoint_admin; possible duplicate charge acknowledged. Preserved original launch receipt and resumed MAHIR-only shard with unchanged experiment configuration. Completed cells and calls are reused.
+
+## 2026-11-27T18:29:23-05:00 — Mahir
+
+- Entry ID: 483f7ec4-436a-4d4a-8fe6-ea6196cd4959
+- Assistant: Codex
+- Files: results/sweep-mahir.jsonl.sqlite3, results/sweep-mahir.jsonl, results/sweep-mahir.launch.json, results/sweep-mahir.runner.log
+- Change: Recover two uncertain connection failures and resume SAIL shard 1
+- Reason: User authorized explicit recovery; retain completed calls and frozen study settings rather than restart the sweep
+- Validation: Both pending calls were APIConnectionError with no HTTP status, each capped at 1000 output tokens. Explicit retries succeeded; runner active at 190/495 cells and 2077 completed MAHIR calls. Original launch receipt preserved. Possible duplicate charges remain unverified; automatic retry policy and experiment source unchanged.
