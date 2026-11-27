@@ -97,3 +97,12 @@ not been retroactively attributed to an assistant.
 - Change: Reconcile Mahika loader/significance/Modal branch with checkpointed evaluation pipeline
 - Reason: Preserve both teammates history and useful contributions while retaining tested isolation, budget fairness, pairing and handoff guarantees; make endpoint authentication explicit and reject unverified deployment pins
 - Validation: 35 tests and 42-cell byte-identical stub resume pass; 30 imported test suites parse without local execution and do not expose reference fields. Docker five references pass 31 tests, five negative controls fail, isolation and timeout probes pass. No paid APIs/cloud deployment. Exact model/image pins, live auth/serving and 30-task dependencies/annotations remain pending. Mahika original log entry preserved.
+
+## 2026-11-26T21:31:18-05:00 — Mahika
+
+- Entry ID: 6982c6cc-f717-4019-8bc4-d7d43d592449
+- Assistant: Claude
+- Files: providers/router.py
+- Change: Drop the seed parameter for SAIL requests in the router; keep it for Fireworks and Modal
+- Reason: SAIL returns 400 'seed is not supported', which blocked every SAIL call; omitting seed for SAIL unblocks real runs while preserving reproducibility seeds on providers that accept them
+- Validation: SAIL readiness check and a five-task pilot ran successfully on gemma-4-31B-it after the fix; stub unittest suite still passes on Linux; no other files changed

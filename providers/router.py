@@ -53,7 +53,11 @@ def _openai_generate(prompt, *, base_url, api_key, model, max_tokens, seed, tool
     t0 = time.perf_counter()
     kwargs = dict(model=model,
                   messages=[{"role": "user", "content": prompt}],
-                  max_tokens=max_tokens, seed=seed, temperature=config.FROZEN["temperature"])
+                  max_tokens=max_tokens, temperature=config.FROZEN["temperature"])
+    # Some providers (SAIL) reject the `seed` parameter. Send it only when given;
+    # callers pass seed=None for providers that do not support it.
+    if seed is not None:
+        kwargs["seed"] = seed
     if tools:
         kwargs["tools"] = tools
     try:
@@ -93,7 +97,8 @@ def send_account(account, *, prompt, provider, model, max_tokens, seed, tools):
         return _stub_generate(prompt, seed=seed, max_tokens=max_tokens)
     return _openai_generate(prompt, base_url=account.endpoint,
                             api_key=account.credentials(), model=account.alias,
-                            max_tokens=max_tokens, seed=seed, tools=tools)
+                            max_tokens=max_tokens,
+                            seed=None if provider == 'sail' else seed, tools=tools)
 
 
 
@@ -116,9 +121,10 @@ def generate(prompt: str, *, provider: str | None = None, model: str | None = No
         if tools:
             raise ValueError("SAIL does not support native tool calling; "
                              "use provider='fireworks' or 'modal' for tool use.")
+        # SAIL rejects the `seed` parameter, so do not send it.
         return _openai_generate(prompt, base_url=config.SAIL_BASE_URL,
                                 api_key=config.SAIL_API_KEY, model=model,
-                                max_tokens=max_tokens, seed=seed, tools=None)
+                                max_tokens=max_tokens, seed=None, tools=None)
 
     if provider == "fireworks":
         return _openai_generate(prompt, base_url=config.FIREWORKS_BASE_URL,
