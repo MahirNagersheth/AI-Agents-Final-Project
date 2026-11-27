@@ -16,7 +16,7 @@ app = modal.App('break-even-vllm')
 hf_cache = modal.Volume.from_name('hf-cache', create_if_missing=True)
 image = modal.Image.from_registry(cfg['image'], setup_dockerfile_commands=[
     'RUN ln -sf /usr/bin/python3.12 /usr/local/bin/python'
-]).dockerfile_commands('ENTRYPOINT []').env({'HF_HOME':'/root/.cache/huggingface'}).add_local_python_source('scripts')
+]).dockerfile_commands('ENTRYPOINT []').env({'HF_HOME':'/root/.cache/huggingface','VLLM_IMAGE':cfg['image'],'SERVE_MODEL_REVISION':cfg['revision'],'SERVE_MODEL_ID':cfg['model'],'SERVE_GPU':cfg['gpu'],'SERVE_MAX_MODEL_LEN':str(cfg['context']),'SERVE_CONCURRENCY':str(cfg['concurrency']),'SERVE_AUTH_MODE':cfg['mode']}).add_local_python_source('scripts')
 import os
 secrets = []
 if os.environ.get('HF_SECRET_NAME'):
