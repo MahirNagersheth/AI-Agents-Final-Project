@@ -6,7 +6,11 @@ analysis. Report a separate sensitivity analysis excluding it and disclose the
 post-pilot fixture diagnosis. Historical draft/ARM64 artifacts are retained but
 are superseded for this sweep by the files below.
 
-## Download the single build; do not rebuild
+## Pull from GHCR, or download the single build; do not rebuild
+
+The shared private registry instructions are in [CONTAINER_REGISTRY.md](CONTAINER_REGISTRY.md).
+GHCR uses the same frozen digest and image; it is an alternative distribution
+route, not a new evaluator. The release download below remains available.
 
 Download both assets from the private [AMD64 evaluator release](https://github.com/MahirNagersheth/AI-Agents-Final-Project/releases/tag/evaluator-science-amd64-v1).
 The image was built once with `--platform linux/amd64 --provenance=false` from

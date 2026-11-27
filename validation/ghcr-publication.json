@@ -1,0 +1,16 @@
+{
+  "package": "ghcr.io/mahirnagersheth/finql-evaluator",
+  "tag": "science-amd64-v1",
+  "digest": "sha256:5960fc9a5ef03bf6aacb22a249fc53d567c523aed351d76f509980406e0b3db9",
+  "image_copy": "passed",
+  "remote_digest_check": "passed",
+  "visibility": "private",
+  "repository_association": null,
+  "workflow_run": "https://github.com/MahirNagersheth/AI-Agents-Final-Project/actions/runs/45962493895",
+  "workflow_conclusion": "failure at repository association verification only",
+  "remaining": [
+    "Connect package to repository and enable inherited access",
+    "Verify Mahika can pull with her own read:packages credential"
+  ],
+  "note": "Frozen image bytes and study configuration unchanged. No paid model calls."
+}

@@ -151,3 +151,12 @@ not been retroactively attributed to an assistant.
 - Change: Add manual GHCR publication of the validated evaluator artifact
 - Reason: Share the exact AMD64 image through a private registry using repository-scoped Actions credentials while preserving the frozen image digest
 - Validation: Confirmed repository is private and Mahika has read access; source archive and image digest match the validated study. Current local credential lacks package scopes. Workflow performs archive checksum, remote digest and private repository-association checks; first live workflow validation pending.
+
+## 2026-11-27T03:05:33-05:00 — Mahir
+
+- Entry ID: a9c3e055-952d-4473-b985-031b6ceaabf8
+- Assistant: Codex
+- Files: CONTAINER_REGISTRY.md, EVALUATOR_HANDOFF.md, validation/ghcr-publication.json
+- Change: Document private GHCR image publication and pending repository access link
+- Reason: Provide exact pull instructions and distinguish verified publication from incomplete teammate access configuration
+- Validation: Live Actions run 45962493895 copied the original OCI artifact and verified the frozen registry digest. Package visibility is private; association is null, causing final workflow check to fail. Mahika repository read access confirmed. Browser/native controls unavailable, so user was asked to connect package and enable inherited access. No image rebuild or experiment change.
