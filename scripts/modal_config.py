@@ -35,5 +35,6 @@ def server_command(cfg, env=None):
         key = env.get('VLLM_API_KEY','')
         if not key:
             raise ValueError('VLLM_API_KEY required in Modal vllm-endpoint secret')
-        cmd += ['--api-key',key]
+        # vLLM reads VLLM_API_KEY from its inherited secret environment.
+        # Keep it out of process arguments and configuration logs.
     return cmd

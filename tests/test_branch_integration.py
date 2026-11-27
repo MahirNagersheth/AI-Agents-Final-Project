@@ -41,7 +41,8 @@ class IntegrationTests(unittest.TestCase):
         cfg=serving_config(dict(base,SERVE_AUTH_MODE='endpoint'))
         key='fake key; with shell characters'
         cmd=server_command(cfg,{'VLLM_API_KEY':key})
-        self.assertEqual(cmd[-1],key)
+        self.assertNotIn(key,cmd)
+        self.assertNotIn('--api-key',cmd)
         self.assertEqual(cmd[cmd.index('--revision')+1],'b'*40)
         with self.assertRaises(ValueError): server_command(cfg,{})
         for bad in ({},dict(base,VLLM_IMAGE='vllm:latest'),dict(base,SERVE_MODEL_REVISION='main'),dict(base,SERVE_AUTH_MODE='bad')):

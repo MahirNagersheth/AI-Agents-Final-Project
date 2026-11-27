@@ -1,0 +1,101 @@
+{
+  "configuration": {
+    "image": "vllm/vllm-openai@sha256:952594c2e6ded02be6e3f195eb95d5a50c5f2a44a879427b2f77c32e0a732a79",
+    "model": "google/gemma-4-31B-it",
+    "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+    "gpu": "A100-80GB",
+    "context": 8192,
+    "concurrency": 4,
+    "mode": "endpoint"
+  },
+  "passed": true,
+  "scope": "Authenticated short and representative HTTP requests, not a full research latency study",
+  "prefetch": {
+    "prefetch_s": 311.328423675
+  },
+  "auth_checks": {
+    "missing": 401,
+    "wrong": 401,
+    "admin_missing": 401,
+    "admin_valid": 404
+  },
+  "model_ids": [
+    "google/gemma-4-31B-it"
+  ],
+  "warmup": {
+    "status": 200,
+    "elapsed_s": 4.337259249999988,
+    "usage": {
+      "prompt_tokens": 17,
+      "total_tokens": 19,
+      "completion_tokens": 2,
+      "prompt_tokens_details": null
+    },
+    "has_output": true
+  },
+  "representative_batch": [
+    {
+      "status": 200,
+      "elapsed_s": 8.965032916999917,
+      "usage": {
+        "prompt_tokens": 382,
+        "total_tokens": 510,
+        "completion_tokens": 128,
+        "prompt_tokens_details": null
+      },
+      "has_output": true
+    },
+    {
+      "status": 200,
+      "elapsed_s": 8.899433541999997,
+      "usage": {
+        "prompt_tokens": 341,
+        "total_tokens": 469,
+        "completion_tokens": 128,
+        "prompt_tokens_details": null
+      },
+      "has_output": true
+    },
+    {
+      "status": 200,
+      "elapsed_s": 8.958772083999975,
+      "usage": {
+        "prompt_tokens": 349,
+        "total_tokens": 477,
+        "completion_tokens": 128,
+        "prompt_tokens_details": null
+      },
+      "has_output": true
+    },
+    {
+      "status": 200,
+      "elapsed_s": 8.952164667000034,
+      "usage": {
+        "prompt_tokens": 366,
+        "total_tokens": 494,
+        "completion_tokens": 128,
+        "prompt_tokens_details": null
+      },
+      "has_output": true
+    }
+  ],
+  "batch_wall_s": 8.970332041999995,
+  "representative_task_ids": [
+    "BigCodeBench/77",
+    "BigCodeBench/117",
+    "BigCodeBench/124",
+    "BigCodeBench/13"
+  ],
+  "cleanup_verification": {
+    "app_id": "ap-a7rr8ex1EEXk52kirdfjIE",
+    "state": "stopped",
+    "tasks": 0,
+    "stopped_at": "2026-11-26T23:32:55-05:00",
+    "source": "Modal CLI app list after explicit app stop"
+  },
+  "limitations": [
+    "128 output tokens per dataset prompt; no full-budget latency study",
+    "No generated code was scored or inspected for these four prompts",
+    "Total billing not independently verified; CPU cache retained for reuse"
+  ]
+}

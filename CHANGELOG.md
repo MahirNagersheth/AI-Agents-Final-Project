@@ -115,3 +115,12 @@ not been retroactively attributed to an assistant.
 - Change: Prepare shared task shards, validate full candidate suite and calibrate 31B on Modal
 - Reason: Enable compatible parallel sweeps without identity rewriting, verify dependencies before inference, preserve honest annotation/model provenance, and test the 31B alternative with minimal bounded GPU use
 - Validation: Reviewed seed fix 73342cb fast-forwarded to GitHub main. 40 offline tests and 42-cell byte-identical resume pass; two CLI shards merge into complete 9-cell smoke study; prepare-only makes no model calls. All 30 candidate references pass 173 Docker tests, all 30 negative controls fail; unzip added without benchmark changes. Read-only GitHub artifact search found no paid pilot outputs. Mahir Modal auth works; 31B probe passed on A10080 after two image-startup fixes, then app stopped. No paid benchmark sweep or persistent endpoint. Total invoice not verified; short-prompt feasibility is not research latency validation. Assisted labels await human review.
+
+## 2026-11-26T23:33:32-05:00 — Mahir
+
+- Entry ID: 62218dd3-9176-4c2d-a0fd-61cd991125ef
+- Assistant: Codex
+- Files: TASK6_REVIEW.md, MODAL_DEPLOYMENT.md, PLAN_VALIDATION.md, scripts/diagnose_task6.py, scripts/modal_gateway.py, scripts/modal_config.py, scripts/deploy_modal_vllm.py, scripts/validate_modal_endpoint.py, tests/test_modal_gateway.py, tests/test_branch_integration.py, validation/task6-diagnosis.json, validation/modal-endpoint-validation.json
+- Change: Diagnose pilot task 6 fixture mismatch and validate authenticated Modal HTTP serving
+- Reason: Separate benchmark fixture failures from model failures, and verify bounded secure serving before any research latency sweep
+- Validation: 43 local tests pass; all 14 saved task 6 solutions fail original fixture but pass consistent mocks and three real-filesystem cases; live endpoint auth checks and four concurrent 128-token prompts pass (8.97 s batch); app stopped and zero tasks verified. Two setup errors corrected before inference. No full sweep; billing unverified. Original pilot scores unchanged.
