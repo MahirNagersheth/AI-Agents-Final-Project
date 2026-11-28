@@ -214,3 +214,12 @@ not been retroactively attributed to an assistant.
 - Change: Analyze full SAIL accuracy study with paired uncertainty and task-6 sensitivity
 - Reason: Assess accuracy crossover, token usage and truncation on both completed shards without conflating SAIL results with controlled Modal latency
 - Validation: Verified 990-cell grid/IDs and exact reproduction of committed primary summary; 957-cell exclusion sensitivity computed. No observed coordinated accuracy crossover; pointwise task-cluster intervals and limitations documented. Figure generated and visually inspected. No model calls, no source changes to frozen experiment. Process errors noted but not adjudicated; no causal or multiplicity-adjusted claims.
+
+## 2026-11-27T20:22:18-05:00 — Mahir
+
+- Entry ID: 312dfd9d-255e-4825-8956-c22a85b61d66
+- Assistant: Codex
+- Files: PLAN.md, PLAN_VALIDATION.md
+- Change: Update remaining project plan after full accuracy analysis and review Modal status
+- Reason: Focus on latency evidence, error adjudication and deliverables while preserving the frozen study and flagging preregistration inconsistencies
+- Validation: Reviewed full accuracy analysis and committed latency configuration. Compared all six latency labels to frozen labels; identified swapped prose groups for 42/2 and mismatched lowest-ID rule. Read-only Mahika Modal check reports one deployed break-even-vllm task; actual cohort progress unverified and no Modal results on main. No inference, deployment changes or experiment edits.

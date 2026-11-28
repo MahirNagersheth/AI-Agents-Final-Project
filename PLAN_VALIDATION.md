@@ -148,3 +148,21 @@ and cells in validation/sweep-prepared-mahir.json. Authenticated SAIL model
 listing succeeded; it is not a paid inference-health or balance check. Mahika
 must load the same image, validate it and return a matching experiment ID before
 generation. No model credits or GPU deployment were used for this handoff.
+
+## November 27 post-accuracy plan update
+
+Both shards merged into all 990 expected cells; full primary analysis and the
+957-cell task-6-excluded sensitivity show no observed coordinated accuracy
+crossover. Higher-N degradation co-occurs with truncation and syntax errors;
+causality is not isolated. 132 process-error outcomes need offline adjudication.
+The plan now prioritizes this review, the separate Modal latency study, and final
+report/poster work. Frozen accuracy artifacts and hypotheses remain unchanged.
+
+A read-only Mahika Modal account check reports break-even-vllm deployed with one
+task/container; no inference was requested. No Modal result artifacts are on
+main, so cohort progress is unverified. The committed latency preregistration
+has reversed group assignments for tasks 42 and 2 and a lowest-ID rule that
+does not match its chosen tasks. The executable latency manifest agrees with
+the frozen labels, yielding three tasks in each stratum. Record a dated
+clarification and actual run identity; do not silently modify a running cohort
+or represent a post-outcome amendment as a pre-outcome selection.
