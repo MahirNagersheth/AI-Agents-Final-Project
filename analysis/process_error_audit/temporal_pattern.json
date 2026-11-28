@@ -1,0 +1,25 @@
+{
+  "count": 132,
+  "zero_based_execution_indices": [
+    225,
+    356
+  ],
+  "contiguous": true,
+  "first_cell": [
+    "BigCodeBench/193",
+    "coordinated",
+    16,
+    2
+  ],
+  "last_cell": [
+    "BigCodeBench/6",
+    "coordinated",
+    8,
+    2
+  ],
+  "last_model_completion_time_range_utc": [
+    "2026-11-27T23:40:01.179747+00:00",
+    "2026-11-28T00:09:53.261976+00:00"
+  ],
+  "note": "Times are last saved model-call completions for affected cells, not evaluator timestamps. Original Docker stderr was not retained."
+}

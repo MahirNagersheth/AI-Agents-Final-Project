@@ -223,3 +223,12 @@ not been retroactively attributed to an assistant.
 - Change: Update remaining project plan after full accuracy analysis and review Modal status
 - Reason: Focus on latency evidence, error adjudication and deliverables while preserving the frozen study and flagging preregistration inconsistencies
 - Validation: Reviewed full accuracy analysis and committed latency configuration. Compared all six latency labels to frozen labels; identified swapped prose groups for 42/2 and mismatched lowest-ID rule. Read-only Mahika Modal check reports one deployed break-even-vllm task; actual cohort progress unverified and no Modal results on main. No inference, deployment changes or experiment edits.
+
+## 2026-11-27T21:12:51-05:00 — Mahir
+
+- Entry ID: 05e6facc-2bd8-4c0d-b11e-b1f355742495
+- Assistant: Codex
+- Files: analysis/audit_process_errors.py, analysis/summarize_process_error_audit.py, analysis/process_error_audit, analysis/completed_sweep/REPORT.md, PLAN.md
+- Change: Audit all 132 process-error cells and publish separate rescored accuracy analysis
+- Reason: Distinguish evaluator infrastructure failure from model errors and correct interpretation without overwriting original experimental evidence
+- Validation: All 132 original process-error cells replayed under identical frozen image/driver/limits: 85 pass, 22 syntax errors, 25 test failures; no unresolved process errors. Original failures form contiguous Mahir execution block with sub-0.4s durations. Controlled disconnected-Docker probe confirms exit-1 misclassification; original daemon stderr unavailable. Audited baseline 50% versus original 40%; no observed coordinated crossover after paired and task-6 sensitivity recomputation. No model calls or experiment source/data edits; future evaluator fix remains pending.

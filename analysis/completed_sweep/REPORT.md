@@ -1,5 +1,11 @@
 # Full SAIL accuracy study
 
+**Audit update:** the figures below describe the immutable original scores.
+The process-error audit recovered 85 passing solutions from 132 affected cells;
+single accuracy is 50% in the audited overlay, not 40%. Use
+[the audit report](../process_error_audit/REPORT.md) and its summary.json for
+updated comparisons and disclose the rescoring. Original artifacts remain intact.
+
 No observed coordinated accuracy crossover against either baseline at any tested
 N. Single achieves 40.0%; ensemble remains 40.0% through N=8. Coordination adds
 output/input usage without an observed accuracy gain, and deteriorates sharply

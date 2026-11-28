@@ -1,0 +1,8 @@
+{
+  "scenario": "Explicit nonexistent Docker socket; no container or candidate executed",
+  "returncode": 1,
+  "timed_out": false,
+  "output_limit": false,
+  "output": "failed to connect to the docker API at unix:///private/tmp/finql-intentionally-nonexistent-docker.sock; check if the path is correct and if the daemon is running: dial unix /private/tmp/finql-intentionally-nonexistent-docker.sock: connect: no such file or directory\n",
+  "current_evaluate_classification": "process_error: rc is not 125/126/127 and no result marker exists"
+}
