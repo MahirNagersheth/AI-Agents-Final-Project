@@ -171,3 +171,8 @@ or represent a post-outcome amendment as a pre-outcome selection.
 ## Latency selection clarification — 2026-11-28
 
 The [dated clarification](configs/LATENCY_SELECTION_CLARIFICATION.md) resolves the outstanding selection-rule wording: the three-lowest-ID rule used data-file labels, not approved manifest labels. Repository checks reproduce the fixed six-task set and confirm 15/30 label disagreements. Approved labels govern stratification (decomposable 2,13,39; monolithic 0,1,42). The original preregistration, tasks, results, and experiment identities are unchanged. This documentation clarification does not eliminate the small-cohort or label-source limitations.
+
+
+## November 28 — research-depth expansion
+
+Reviewed the course assignment handouts, official final-project guidance, existing strategy implementations and recorded Phase 1 usage. The completed study supports a limited negative result but does not isolate peer communication from revision or resolve per-call budget starvation. PLAN.md now prioritizes the proposed Phase 2 controls, allocation intervention, fresh-task confirmation and separate latency extension described in research/PHASE2_PLAN.md. Grid counts and output ceilings are planning arithmetic, not measured costs or validated configurations. In particular, 24k output requires explicit context/output capability checks; the existing 8192-context Modal configuration is insufficient. No new model calls, task selection, experiment freeze or training was performed.

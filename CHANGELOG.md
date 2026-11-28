@@ -250,3 +250,12 @@ not been retroactively attributed to an assistant.
 - Change: Record dated latency cohort selection clarification and resolve report placeholder
 - Reason: Explain the original data-label selection rule while preserving preregistration and using approved labels for stratification
 - Validation: Reproduced original six-task selection from data-file labels; verified 15/30 disagreements and approved cohort strata; documentation only, no model calls or experiment changes
+
+## 2026-11-28T13:37:21-05:00 — Mahir
+
+- Entry ID: 4f9cbcb7-6d0b-43c6-9267-750bebdabf84
+- Assistant: Codex
+- Files: PLAN.md, PLAN_VALIDATION.md, research/PHASE2_PLAN.md
+- Change: Expand research plan with budget and peer-access controls, allocation intervention and held-out confirmation
+- Reason: Use remaining resources to investigate mechanisms and strengthen the workshop-level research contribution beyond the initial negative result
+- Validation: Checked original agent implementations and assignment handouts; verified official course requirements; computed 4044 planned cells and 67464000 maximum allocated output tokens; confirmed Phase 1 usage; no paid runs or frozen artifact changes

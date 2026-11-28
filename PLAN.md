@@ -1,19 +1,27 @@
 # PLAN.md — Working Plan & Division of Labor
 
-Goal: build the break-even experiment so **Mahika and Mahir can work in parallel**, merge cleanly, and spend as **few credits** as possible.
+Goal: produce a focused, reproducible research contribution explaining when multi-agent coordination helps or hurts coding, using the available compute for informative controls and confirmation.
 
-Current status (November 27): **the full 990-cell SAIL accuracy study is complete, merged and analyzed**. No observed coordinated accuracy crossover at any tested N; at N≥4 paired pointwise intervals favor the baselines. See analysis/completed_sweep/REPORT.md. The frozen study, original hypotheses and task-6 primary/sensitivity policy are unchanged. Earlier sections below retain the original development plan and historical decisions.
+## Current plan — November 28, 2026
 
-## Current remaining work — results-driven update
+**Phase 1 is complete:** 990 SAIL accuracy cells and 132 separate Modal latency cells. The process-error audit, prospective evaluator fix, report draft, and figures are available. Latency task selection has a dated clarification. Original data, hypotheses and manifests stay unchanged; use the audited scoring overlay with disclosure in deliverables.
 
-1. **Mahika: finish and archive the separate Modal latency cohort.** A read-only account check found `break-even-vllm` deployed with one task/container; that proves the endpoint is active, not that the cohort is running or complete. No Modal result files are on main yet. Share the run JSONL, manifest, exact serving/image pins, warmup evidence and deployment identity. Keep the preselected six tasks, three conditions, N=1/2/4/8/16 and two replicates (132 expected cells) unless an explicit documented amendment is necessary. Do not launch a second endpoint or duplicate her run. Shut down compute after completion.
-2. **Both: resolve the latency preregistration discrepancy before interpretation.** `configs/latency_preregistration.json` lists task 42 as decomposable and task 2 as monolithic; approved labels and `tasks/latency_cohort.json` correctly say the reverse. The written "3 lowest-ID" rule does not describe the chosen set. Numerically lowest IDs would be decomposable 2/3/4 and monolithic 0/1/6, whereas the committed cohort is 13/39/42/0/1/2. Confirm which task manifest her actual run used and record a dated clarification/deviation. If already running, preserve its original artifacts and do not silently replace tasks, rewrite preregistration history or rerun solely to match the wording. Correctly labeled, the existing six tasks still form a 3/3 split. Any amendment must disclose whether outcomes were already viewed.
-3. **Mahir: process-error audit completed; team review and prospective evaluator fix remain.** See analysis/process_error_audit/REPORT.md: all 132 cells replayed, 85 additional passes, audited single accuracy 50%, no coordinated crossover. Original artifacts are preserved. Replace original-score figures in final deliverables and disclose the correction. Before future experiments, fix Docker-unavailable detection to fail closed. Historical audit scope: The combined accuracy study contains 132 process-error rows, 12 per condition/N setting. Review saved code and failure diagnostics; re-evaluate selected saved solutions in the frozen image if needed. Distinguish generated-code errors from environment/fixture faults before attributing everything to model capability. Keep original scores; publish any corrections as separate audited results with a sensitivity analysis.
-4. **Both: analyze completed Modal data separately.** Validate coverage and identity, single warmed deployment, concurrency and eligible latency flags. Report paired task-level accuracy and wall-clock latency together, including truncation and checkpoint replay exclusions. Six tasks mean wide uncertainty; do not pool these latencies with SAIL or claim exact cross-provider weights equivalence. Report speed differences alongside accuracy rather than treating fast incorrect outputs as useful break-even.
-5. **Write now; finalize after latency and error review.** Draft Methods and full accuracy Results from the committed analysis. Include task-cluster uncertainty, task-6 sensitivity, token usage, frequent selection ties, hosted-revision uncertainty, convenience-sample limits and Mac/WSL execution differences. Frame high-N degradation as consistent with per-call budget starvation, not causal proof or a universal statement about multi-agent systems. Update report/poster figures after the remaining checks.
-6. **Optional only: a separately versioned larger-budget ablation.** This could distinguish per-call budget limits from other strategy effects. It is not required to finish and is not authorized or launched by this plan update. Define its question and budget before any extra spending.
+**Phase 2 is now the priority.** Mahir requested greater research depth using remaining credits. Follow [the expanded research protocol](research/PHASE2_PLAN.md), which supersedes earlier remaining-work lists and treats old implementation instructions below as history.
 
-Completion criteria: both cohorts archived and audited; accuracy/latency conclusions and uncertainty reported; known fixture/process-error limits disclosed; final report/poster complete; paid deployments stopped. No retrospective changes to the completed study's labels, budget, task set or success criteria.
+1. Audit saved candidates across revision stages to separate generation, truncation, and selection failures.
+2. Implement an independent self-revision control with identical stages, per-call budgets and selection, omitting peer context only.
+3. Calibrate then run the proposed 6k/12k/24k budget study at N=2/4/8; validate context feasibility before freezing.
+4. Test final-stage-weighted allocation against uniform allocation in both peer and no-peer conditions.
+5. Freeze the selected comparison and validate on 60 new tasks, with a separate proposed 18-task Modal latency cohort.
+6. Finish the required ACL report, poster, ethics, contributions, citations, and qualitative analysis alongside experiments.
+
+The proposed grid totals 4,044 cells and a maximum 67.464 million allocated output tokens before retries or extra control reruns. This is not a billing estimate. Current balances and input/runtime costs need calibration; enforce a staged spend envelope and preserve a recovery reserve. No new paid run has started from this plan update.
+
+The intended scientific contribution is stronger causal discrimination between budget pressure, revision, and peer communication—not a promise that coordination will win. Phase 2 is explicitly post-Phase-1 development; fresh confirmation data remain untouched until the method is frozen. See the protocol for owners, exact grids, analysis rules, resource gates and course deliverables.
+
+## Historical implementation plan and frozen Phase 1 decisions
+
+The following sections preserve the original development sequence, ownership and study history. Old setup/pilot statuses are not the current execution checklist. The ownership rule remains active.
 
 The whole plan rests on one idea: **agree on the interfaces (the "seams") first.** Once the function signatures and the data format are fixed, each person builds behind their own seam and the pieces snap together. Nobody waits on the other.
 
