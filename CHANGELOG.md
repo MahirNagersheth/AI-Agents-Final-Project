@@ -196,3 +196,12 @@ not been retroactively attributed to an assistant.
 - Change: Audit all uncertain calls and recover shard after connection failure and stopped Docker
 - Reason: User requested full uncertain-call accounting and resumption while preserving all checkpointed work
 - Validation: Four uncertain calls across three cells, all APIConnectionError without HTTP status; all four now done after explicit retries. Output caps sum to 2625 for uncertain originals, not verified duplicate billing. Latest launch initially failed before generation because Docker daemon was stopped; restarted Docker Desktop, verified frozen image digest and resumed. Runner active at 358/495 cells. Underlying connection cause not retained by checkpoint; no experimental code/config changes.
+
+## 2026-11-27T20:10:57-05:00 — Mahir
+
+- Entry ID: 353b6e4a-35cd-42f6-8b99-d905a843decc
+- Assistant: Codex
+- Files: results/sweep-mahir.jsonl, results/sweep-mahir.jsonl.manifest.json, results/sweep-combined.jsonl, results/sweep-combined.jsonl.manifest.json, results/sweep-combined.jsonl.merge.json, results/sweep-combined.jsonl.summary.json
+- Change: Publish completed Mahir accuracy shard and strictly merge both team shards
+- Reason: Combine the disjoint completed runs into the full frozen study for shared analysis
+- Validation: Strict merger passes all 990 expected cells with no missing, duplicate or out-of-grid cells and identical manifests/experiment IDs. Mahir 495 exported cells exactly match checkpoint. Credential scan passed on named artifacts. Full primary summary recomputed. SQLite remains local; combined export is for analysis, not resume. No model calls.

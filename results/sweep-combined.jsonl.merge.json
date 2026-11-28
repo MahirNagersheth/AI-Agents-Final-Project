@@ -1,0 +1,17 @@
+{
+  "experiment_id": "29569b23ea53a9a9e0eedd54701179b02b5af13ddfa86f940186f6d02fc97d7f",
+  "complete": true,
+  "cells": 990,
+  "expected_cells": 990,
+  "missing_cells": [],
+  "inputs": [
+    {
+      "name": "sweep-mahika.jsonl",
+      "sha256": "81c48ba7385264e7b84d92845bbc80a024d64d540b03f9a8d79c9ed917248dff"
+    },
+    {
+      "name": "sweep-mahir.jsonl",
+      "sha256": "2d8668a53757ca4d3ff8fddc16261e07fefcc7abff154e712b78ab432be5d8ec"
+    }
+  ]
+}
