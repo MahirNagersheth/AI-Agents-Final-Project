@@ -1,0 +1,184 @@
+{
+  "as_of": "2026-11-27T19:24:59.169340-05:00",
+  "experiment_id": "29569b23ea53a9a9e0eedd54701179b02b5af13ddfa86f940186f6d02fc97d7f",
+  "scope": "Mahir shard checkpoint only; Mahika live checkpoint unavailable",
+  "incidents": [
+    {
+      "call_id": "05d3f51fefb2d3350453b312a18b5a9015dc37758ea20cbad5fa70ef3e4ed72a",
+      "cell": [
+        "BigCodeBench/39",
+        "coordinated",
+        4,
+        1
+      ],
+      "failure_time_new_york": "2026-11-27T16:53:38.030058-05:00",
+      "failure": "APIConnectionError;status=None;state=pending",
+      "owner": "MAHIR",
+      "max_output_tokens": 500,
+      "request_seed": 1003,
+      "current_state": "done",
+      "dispatch_count": 2,
+      "authorized_retry_count": 1,
+      "events": [
+        {
+          "time": "2026-11-27T21:53:38.001889+00:00",
+          "kind": "dispatch",
+          "detail": "sail"
+        },
+        {
+          "time": "2026-11-27T21:53:38.030058+00:00",
+          "kind": "failed",
+          "detail": "APIConnectionError;status=None;state=pending"
+        },
+        {
+          "time": "2026-11-27T21:59:11.613628+00:00",
+          "kind": "operator_authorized_retry",
+          "detail": "Possible duplicate charge acknowledged"
+        },
+        {
+          "time": "2026-11-27T21:59:15.384636+00:00",
+          "kind": "dispatch",
+          "detail": "sail"
+        },
+        {
+          "time": "2026-11-27T21:59:21.860285+00:00",
+          "kind": "completed",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "call_id": "91a533e00c60fa1a1201fe2825e57f5bfba87f4dccd72eee08413c6b64422d41",
+      "cell": [
+        "BigCodeBench/117",
+        "coordinated",
+        2,
+        2
+      ],
+      "failure_time_new_york": "2026-11-27T18:06:08.323479-05:00",
+      "failure": "APIConnectionError;status=None;state=pending",
+      "owner": "MAHIR",
+      "max_output_tokens": 1000,
+      "request_seed": 2000,
+      "current_state": "done",
+      "dispatch_count": 2,
+      "authorized_retry_count": 1,
+      "events": [
+        {
+          "time": "2026-11-27T23:02:29.053204+00:00",
+          "kind": "dispatch",
+          "detail": "sail"
+        },
+        {
+          "time": "2026-11-27T23:06:08.323479+00:00",
+          "kind": "failed",
+          "detail": "APIConnectionError;status=None;state=pending"
+        },
+        {
+          "time": "2026-11-27T23:28:46.864436+00:00",
+          "kind": "operator_authorized_retry",
+          "detail": "Possible duplicate charge acknowledged"
+        },
+        {
+          "time": "2026-11-27T23:28:48.182067+00:00",
+          "kind": "dispatch",
+          "detail": "sail"
+        },
+        {
+          "time": "2026-11-27T23:28:52.638267+00:00",
+          "kind": "completed",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "call_id": "c9af86ed953bd46b3575a364b86cb94866ee76df41cd366dcf8ed61d490fb969",
+      "cell": [
+        "BigCodeBench/117",
+        "coordinated",
+        2,
+        2
+      ],
+      "failure_time_new_york": "2026-11-27T18:06:08.323940-05:00",
+      "failure": "APIConnectionError;status=None;state=pending",
+      "owner": "MAHIR",
+      "max_output_tokens": 1000,
+      "request_seed": 2001,
+      "current_state": "done",
+      "dispatch_count": 2,
+      "authorized_retry_count": 1,
+      "events": [
+        {
+          "time": "2026-11-27T23:02:29.058008+00:00",
+          "kind": "dispatch",
+          "detail": "sail"
+        },
+        {
+          "time": "2026-11-27T23:06:08.323940+00:00",
+          "kind": "failed",
+          "detail": "APIConnectionError;status=None;state=pending"
+        },
+        {
+          "time": "2026-11-27T23:28:46.935973+00:00",
+          "kind": "operator_authorized_retry",
+          "detail": "Possible duplicate charge acknowledged"
+        },
+        {
+          "time": "2026-11-27T23:28:48.183480+00:00",
+          "kind": "dispatch",
+          "detail": "sail"
+        },
+        {
+          "time": "2026-11-27T23:28:52.647762+00:00",
+          "kind": "completed",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "call_id": "3634e80f3a542760cefc882aeadb408ed10fa60cd3bfccf585116b297f0dfa96",
+      "cell": [
+        "BigCodeBench/6",
+        "coordinated",
+        16,
+        2
+      ],
+      "failure_time_new_york": "2026-11-27T19:12:12.402331-05:00",
+      "failure": "APIConnectionError;status=None;state=pending",
+      "owner": "MAHIR",
+      "max_output_tokens": 125,
+      "request_seed": 2106,
+      "current_state": "done",
+      "dispatch_count": 2,
+      "authorized_retry_count": 1,
+      "events": [
+        {
+          "time": "2026-11-28T00:10:10.814424+00:00",
+          "kind": "dispatch",
+          "detail": "sail"
+        },
+        {
+          "time": "2026-11-28T00:12:12.402331+00:00",
+          "kind": "failed",
+          "detail": "APIConnectionError;status=None;state=pending"
+        },
+        {
+          "time": "2026-11-28T00:22:53.489737+00:00",
+          "kind": "operator_authorized_retry",
+          "detail": "Possible duplicate charge acknowledged"
+        },
+        {
+          "time": "2026-11-28T00:24:33.574373+00:00",
+          "kind": "dispatch",
+          "detail": "sail"
+        },
+        {
+          "time": "2026-11-28T00:24:38.051593+00:00",
+          "kind": "completed",
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "note": "APIConnectionError with no HTTP status. Checkpoint does not retain the underlying network exception; cannot distinguish DNS/TLS/socket/provider disconnect or confirm original billing. Token caps bound output for each uncertain original call, not dollar charges or input usage. Successful retries do not prove originals were unbilled."
+}

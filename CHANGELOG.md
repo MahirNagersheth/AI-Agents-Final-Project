@@ -187,3 +187,12 @@ not been retroactively attributed to an assistant.
 - Change: Recover two uncertain connection failures and resume SAIL shard 1
 - Reason: User authorized explicit recovery; retain completed calls and frozen study settings rather than restart the sweep
 - Validation: Both pending calls were APIConnectionError with no HTTP status, each capped at 1000 output tokens. Explicit retries succeeded; runner active at 190/495 cells and 2077 completed MAHIR calls. Original launch receipt preserved. Possible duplicate charges remain unverified; automatic retry policy and experiment source unchanged.
+
+## 2026-11-27T19:25:07-05:00 — Mahir
+
+- Entry ID: 6d84ac5a-0552-427a-ac9c-50e4234d668c
+- Assistant: Codex
+- Files: validation/sail-uncertain-calls-mahir.json, results/sweep-mahir.jsonl.sqlite3, results/sweep-mahir.launch.json
+- Change: Audit all uncertain calls and recover shard after connection failure and stopped Docker
+- Reason: User requested full uncertain-call accounting and resumption while preserving all checkpointed work
+- Validation: Four uncertain calls across three cells, all APIConnectionError without HTTP status; all four now done after explicit retries. Output caps sum to 2625 for uncertain originals, not verified duplicate billing. Latest launch initially failed before generation because Docker daemon was stopped; restarted Docker Desktop, verified frozen image digest and resumed. Runner active at 358/495 cells. Underlying connection cause not retained by checkpoint; no experimental code/config changes.
