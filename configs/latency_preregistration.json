@@ -11,14 +11,14 @@
     "BigCodeBench/2"
   ],
   "decomposable": [
+    "BigCodeBench/2",
     "BigCodeBench/13",
-    "BigCodeBench/39",
-    "BigCodeBench/42"
+    "BigCodeBench/39"
   ],
   "monolithic": [
     "BigCodeBench/0",
     "BigCodeBench/1",
-    "BigCodeBench/2"
+    "BigCodeBench/42"
   ],
   "conditions": [
     "single",
@@ -45,5 +45,8 @@
     "context": 8192
   },
   "metric": "end-to-end wall-clock latency_s per cell; first warmup call discarded",
-  "note": "Declared before any latency results were observed."
+  "note": "Declared before any latency results were observed.",
+  "amended_utc": "2026-11-28T01:54:24.668157+00:00",
+  "label_source": "research_frozen.json decomposability (approved manifest labels)",
+  "amendment": "Original groups used bigcodebench_frozen.json labels, which disagree with approved manifest labels on 15/30 tasks. Task set UNCHANGED and committed before results; stratification uses approved labels; 6 tasks split decomposable {2,13,39}, monolithic {0,1,42}."
 }
