@@ -69,6 +69,32 @@ class AgentTests(unittest.TestCase):
 
 
 class ExecutorTests(unittest.TestCase):
+    def test_docker_disconnection_and_missing_verdict_stop_scoring(self):
+        task = replace(self.task(), trusted_fixture=False)
+        for status, output in [(1, 'failed to connect to the docker API'),
+                               (0, ''), (137, 'container terminated')]:
+            with self.subTest(status=status), \
+                 patch('eval.executor._bounded_run', return_value=(status, output, False, False)), \
+                 patch('eval.executor.subprocess.run'):
+                with self.assertRaises(EvaluationUnavailable) as caught:
+                    evaluate('def answer(): return 1', task)
+                self.assertIn('Unverified Docker evaluation', str(caught.exception))
+                self.assertIn(f'exit={status}', str(caught.exception))
+
+    def test_docker_diagnostic_is_bounded_and_valid_failures_still_score(self):
+        task = replace(self.task(), trusted_fixture=False)
+        with patch('eval.executor._bounded_run', return_value=(1, 'x'*10000, False, False)), \
+             patch('eval.executor.subprocess.run'):
+            with self.assertRaises(EvaluationUnavailable) as caught:
+                evaluate('def answer(): return 1', task)
+            self.assertLess(len(str(caught.exception)), 2200)
+        def result(command, payload, cwd, timeout):
+            marker = json.loads(payload)['marker']
+            return 0, marker + json.dumps(dict(passed=False, status='test_failure', tests_run=1, detail='')), False, False
+        with patch('eval.executor._bounded_run', side_effect=result), \
+             patch('eval.executor.subprocess.run'):
+            self.assertEqual(evaluate('def answer(): return 2', task).status, 'test_failure')
+
     def task(self,tests='assert answer()==1',kind='asserts'):
         return Task('fixture','',''+tests,'answer',test_kind=kind,trusted_fixture=True)
 

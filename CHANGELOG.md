@@ -232,3 +232,12 @@ not been retroactively attributed to an assistant.
 - Change: Audit all 132 process-error cells and publish separate rescored accuracy analysis
 - Reason: Distinguish evaluator infrastructure failure from model errors and correct interpretation without overwriting original experimental evidence
 - Validation: All 132 original process-error cells replayed under identical frozen image/driver/limits: 85 pass, 22 syntax errors, 25 test failures; no unresolved process errors. Original failures form contiguous Mahir execution block with sub-0.4s durations. Controlled disconnected-Docker probe confirms exit-1 misclassification; original daemon stderr unavailable. Audited baseline 50% versus original 40%; no observed coordinated crossover after paired and task-6 sensitivity recomputation. No model calls or experiment source/data edits; future evaluator fix remains pending.
+
+## 2026-11-28T12:44:04-05:00 — Mahir
+
+- Entry ID: 745024b5-a5a5-40cd-b181-862fdc4d1468
+- Assistant: Codex
+- Files: eval/executor.py, tests/test_pipeline.py, validation/evaluator-fail-closed.json, analysis/plot_audited_results.py, report/REPORT_DRAFT.md, report/REPORT_OUTLINE.md, report/figures
+- Change: Fail closed on unverified Docker evaluation; draft audited accuracy and Modal results with figures
+- Reason: Prevent infrastructure errors from becoming model failures and report completed experiments with explicit diagnostic rescoring and cohort limitations
+- Validation: 45 unit tests passed; real CLI nonexistent-socket regression raised EvaluationUnavailable with exit 1 and no model calls; both generated figures visually inspected; original study artifacts unchanged; report remains a draft requiring teammate and citation review

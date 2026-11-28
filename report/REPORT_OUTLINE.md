@@ -1,6 +1,6 @@
 # When does coordinated parallelism break even?
 
-Status: methods draft and results placeholders. No paid model results yet.
+Status: planning outline retained. Completed-run results and the evaluator correction are now in [REPORT_DRAFT.md](REPORT_DRAFT.md); review and final citations remain pending.
 Authors: Mahir Nagersheth and Mahika Gunjkar.
 
 ## Abstract (complete after experiments)

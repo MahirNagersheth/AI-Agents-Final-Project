@@ -1,0 +1,8 @@
+{
+  "scenario": "Nonexistent Docker socket, no container executed",
+  "outcome": "EvaluationUnavailable",
+  "exit_code_in_diagnostic": 1,
+  "model_calls": 0,
+  "tests": "45 local tests passed",
+  "scope": "Future-run fix; old study manifests/results unchanged"
+}
