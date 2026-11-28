@@ -241,3 +241,12 @@ not been retroactively attributed to an assistant.
 - Change: Fail closed on unverified Docker evaluation; draft audited accuracy and Modal results with figures
 - Reason: Prevent infrastructure errors from becoming model failures and report completed experiments with explicit diagnostic rescoring and cohort limitations
 - Validation: 45 unit tests passed; real CLI nonexistent-socket regression raised EvaluationUnavailable with exit 1 and no model calls; both generated figures visually inspected; original study artifacts unchanged; report remains a draft requiring teammate and citation review
+
+## 2026-11-28T13:27:56-05:00 — Mahir
+
+- Entry ID: 36989a5d-b348-4e6c-b696-1c47bf58a413
+- Assistant: Codex
+- Files: configs/LATENCY_SELECTION_CLARIFICATION.md, report/REPORT_DRAFT.md, PLAN_VALIDATION.md
+- Change: Record dated latency cohort selection clarification and resolve report placeholder
+- Reason: Explain the original data-label selection rule while preserving preregistration and using approved labels for stratification
+- Validation: Reproduced original six-task selection from data-file labels; verified 15/30 disagreements and approved cohort strata; documentation only, no model calls or experiment changes

@@ -30,7 +30,7 @@ We average replicates within tasks and bootstrap tasks for pointwise 95% interva
 
 Modal contributes 132 observations: six tasks, two replicates, and the same eleven settings. Timing measures solving, excluding evaluation. These rows are latency-eligible and contain no checkpoint replay timings. SAIL timings are excluded, and the providers are not pooled. The Modal deployment declares one A100-80GB, BF16, maximum concurrency four, model revision `842da3794eaa0b77d5f08bae87a17459d91ff475`, and serving identity `modal-gemma4-31b-a100-80gb-endpoint-v1`. The exact SAIL weights cannot be verified against that revision.
 
-The latency cohort contains tasks 0,1,2,13,39,42. A recorded amendment corrects the stratum grouping without changing the task set. The original selection-rule wording still needs a dated clarification explaining the actual selection; until then, cohort-selection provenance remains a limitation.
+**Latency cohort selection (clarification, 2026-11-28).** The six-task latency cohort (BigCodeBench/0, 1, 2, 13, 39, 42) was chosen by a deterministic rule — the three lowest-ID tasks in each decomposability group — applied to the labels in the data file (bigcodebench_frozen.json). That labeling was later found to disagree with the approved manifest labels (research_frozen.json) on 15 of 30 tasks. The task set is fixed and was committed before any latency results were observed (configs/latency_preregistration.json). All stratified analysis uses the approved manifest labels, under which the six tasks split 3 decomposable (2, 13, 39) and 3 monolithic (0, 1, 42). The rule as originally worded does not reproduce this exact set under the approved labels; the governing fact is the fixed, pre-committed task set, not the rule text. See the [dated clarification](../configs/LATENCY_SELECTION_CLARIFICATION.md).
 
 ## Evaluator audit and correction
 
@@ -72,7 +72,7 @@ The Modal single baseline averages 23.53 seconds and achieves 58.3% accuracy. Ea
 | 8 | 40.50 | 98.30 | 58.3% | 0.0% |
 | 16 | 71.74 | 114.40 | 58.3% | 0.0% |
 
-Coordination is slower than its matching ensemble by 45.89, 51.51, 52.06, 57.80, and 42.66 seconds. Pointwise task-bootstrap intervals for these increases are respectively [36.81,54.59], [41.57,61.35], [44.78,58.82], [48.36,65.44], and [31.58,54.44] seconds. No tested N yields a coordinated latency advantage. The small cohort and unresolved selection wording limit generalization.
+Coordination is slower than its matching ensemble by 45.89, 51.51, 52.06, 57.80, and 42.66 seconds. Pointwise task-bootstrap intervals for these increases are respectively [36.81,54.59], [41.57,61.35], [44.78,58.82], [48.36,65.44], and [31.58,54.44] seconds. No tested N yields a coordinated latency advantage. The small cohort and selection using data-file labels rather than approved labels limit generalization.
 
 ![Modal latency and companion accuracy](figures/modal_latency_accuracy.png)
 
@@ -88,4 +88,4 @@ Within those limits, the tested coordination policy provides no observed accurac
 - Correction: [audit report](../analysis/process_error_audit/REPORT.md), [replays](../analysis/process_error_audit/replays.jsonl), and [summary with original and overlay analyses](../analysis/process_error_audit/summary.json).
 - Latency: [raw results](../results/latency-modal.jsonl), [computed analysis](figures/modal_analysis.json), and [preregistration/amendment](../configs/latency_preregistration.json).
 - Rebuild figures with `python analysis/plot_audited_results.py` in an environment containing matplotlib and the project dependencies.
-- Before submission: review the scoring correction with Mahika; clarify latency selection history; complete verified related-work references, stratum presentation, and transcript case studies; adapt the draft and poster to course requirements.
+- Before submission: review the scoring correction with Mahika; complete verified related-work references, stratum presentation, and transcript case studies; adapt the draft and poster to course requirements.
