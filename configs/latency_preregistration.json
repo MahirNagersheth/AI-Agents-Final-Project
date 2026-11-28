@@ -1,0 +1,49 @@
+{
+  "created_utc": "2026-11-27T23:35:45.800866+00:00",
+  "purpose": "Latency cohort (H1), self-hosted Modal gemma-4-31B; separate from SAIL accuracy cohort",
+  "task_selection_rule": "3 lowest-ID decomposable + 3 lowest-ID monolithic from the frozen 30-task cohort",
+  "tasks": [
+    "BigCodeBench/13",
+    "BigCodeBench/39",
+    "BigCodeBench/42",
+    "BigCodeBench/0",
+    "BigCodeBench/1",
+    "BigCodeBench/2"
+  ],
+  "decomposable": [
+    "BigCodeBench/13",
+    "BigCodeBench/39",
+    "BigCodeBench/42"
+  ],
+  "monolithic": [
+    "BigCodeBench/0",
+    "BigCodeBench/1",
+    "BigCodeBench/2"
+  ],
+  "conditions": [
+    "single",
+    "ensemble",
+    "coordinated"
+  ],
+  "n_grid": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "seeds": [
+    1,
+    2
+  ],
+  "budget_tokens": 6000,
+  "serving": {
+    "model": "google/gemma-4-31B-it",
+    "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+    "gpu": "A100-80GB",
+    "max_num_seqs": 4,
+    "context": 8192
+  },
+  "metric": "end-to-end wall-clock latency_s per cell; first warmup call discarded",
+  "note": "Declared before any latency results were observed."
+}
