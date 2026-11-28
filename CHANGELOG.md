@@ -259,3 +259,12 @@ not been retroactively attributed to an assistant.
 - Change: Expand research plan with budget and peer-access controls, allocation intervention and held-out confirmation
 - Reason: Use remaining resources to investigate mechanisms and strengthen the workshop-level research contribution beyond the initial negative result
 - Validation: Checked original agent implementations and assignment handouts; verified official course requirements; computed 4044 planned cells and 67464000 maximum allocated output tokens; confirmed Phase 1 usage; no paid runs or frozen artifact changes
+
+## 2026-11-28T14:08:54-05:00 — Mahir
+
+- Entry ID: 6628597a-c69d-468f-99bd-3970b1c4076a
+- Assistant: Codex
+- Files: analysis/audit_saved_drafts.py, analysis/saved_drafts_inventory.json
+- Change: Audit available Phase 1 revision transcripts and reproduce final votes
+- Reason: Measure stage truncation and syntactic changes before sandbox scoring; identify missing shard checkpoint
+- Validation: Recovered 5625 calls and reproduced all 225 coordinated selections on Mahir shard; measured static compile transitions without model calls
