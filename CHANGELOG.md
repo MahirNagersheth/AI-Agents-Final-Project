@@ -268,3 +268,12 @@ not been retroactively attributed to an assistant.
 - Change: Audit available Phase 1 revision transcripts and reproduce final votes
 - Reason: Measure stage truncation and syntactic changes before sandbox scoring; identify missing shard checkpoint
 - Validation: Recovered 5625 calls and reproduced all 225 coordinated selections on Mahir shard; measured static compile transitions without model calls
+
+## 2026-11-28T14:19:08-05:00 — Mahir
+
+- Entry ID: 2274c22b-f3b1-49a0-8704-a8e4d0cc535a
+- Assistant: Codex
+- Files: analysis/score_saved_drafts.py
+- Change: Start resumable Docker evaluation of saved coordinated drafts on both shards and review the independent revision implementation
+- Reason: Measure functional changes and final vote losses with the frozen tests while Mahika owns calibration
+- Validation: Reproduced CLI registration and ran 45 passing tests on f71ebfd. Docker produced initial verified verdicts. Full audit in progress.
