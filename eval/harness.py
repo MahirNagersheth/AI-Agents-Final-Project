@@ -76,13 +76,13 @@ def run(tasks, conditions, n_values, seeds, *, provider=None,
         raise ValueError('Experiment dimensions must not contain duplicates')
     if any(type(seed) is not int for seed in seeds):
         raise ValueError('Seeds must be integers')
-    if any(cond not in config.PRIMARY_CONDITIONS for cond in conditions):
+    if any(cond not in config.CONDITION_CHOICES for cond in conditions):
         raise ValueError('Managed harness supports only the three primary conditions')
     if 'single' in conditions and 1 not in n_values:
         raise ValueError('Include N=1 to evaluate the single baseline')
     for cond in conditions:
         for n in n_values:
-            calls = n * (ROUNDS + 1) if cond == 'coordinated' else (1 if cond == 'single' else n)
+            calls = n * (ROUNDS + 1) if cond in ('coordinated', 'independent_revision') else (1 if cond == 'single' else n)
             allocate_budget(budget, calls)
     if provider != 'stub' and any(t.trusted_fixture for t in tasks):
         raise ValueError('Trusted fixtures cannot be used with real generation')

@@ -42,6 +42,7 @@ MODAL_TOKEN_ID = _env(MODAL_ACCOUNT, "MODAL_TOKEN_ID")
 MODAL_TOKEN_SECRET = _env(MODAL_ACCOUNT, "MODAL_TOKEN_SECRET")
 MODAL_ENDPOINT = _env(MODAL_ACCOUNT, "MODAL_ENDPOINT")
 PRIMARY_CONDITIONS = ["single", "ensemble", "coordinated"]
+CONDITION_CHOICES = PRIMARY_CONDITIONS + ["independent_revision"]
 # Selected for pilot validation; checkpoint revision/serving settings not frozen.
 PILOT_MODEL_ID = "google/gemma-4-31B-it"
 
