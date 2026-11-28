@@ -166,3 +166,8 @@ does not match its chosen tasks. The executable latency manifest agrees with
 the frozen labels, yielding three tasks in each stratum. Record a dated
 clarification and actual run identity; do not silently modify a running cohort
 or represent a post-outcome amendment as a pre-outcome selection.
+
+
+## Latency selection clarification — 2026-11-28
+
+The [dated clarification](configs/LATENCY_SELECTION_CLARIFICATION.md) resolves the outstanding selection-rule wording: the three-lowest-ID rule used data-file labels, not approved manifest labels. Repository checks reproduce the fixed six-task set and confirm 15/30 label disagreements. Approved labels govern stratification (decomposable 2,13,39; monolithic 0,1,42). The original preregistration, tasks, results, and experiment identities are unchanged. This documentation clarification does not eliminate the small-cohort or label-source limitations.

@@ -175,13 +175,25 @@ def evaluate(code, task, timeout_s=None):
     if overflow:
         return Evaluation(False, 'output_limit', elapsed)
     if not local and status in (125, 126, 127):
-        raise EvaluationUnavailable('Docker image/runtime could not execute the evaluator')
+        raise EvaluationUnavailable(
+            f'Docker image/runtime could not execute the evaluator; exit={status}; '
+            f'output_tail={output[-2000:]!r}')
     records = [line[len(marker):] for line in output.splitlines() if line.startswith(marker)]
     if status != 0 or len(records) != 1:
+        if not local:
+            # A CLI disconnect (including exit 1) is not an incorrect solution.
+            # Nor can an unstructured container crash be reliably attributed to
+            # the candidate. Stop on an unverified verdict instead of scoring it.
+            raise EvaluationUnavailable(
+                f'Unverified Docker evaluation; exit={status}; records={len(records)}; '
+                f'output_tail={output[-2000:]!r}')
         return Evaluation(False, 'process_error', elapsed)
     try:
         data = json.loads(records[0])
     except json.JSONDecodeError:
+        if not local:
+            raise EvaluationUnavailable(
+                f'Invalid Docker evaluation record; output_tail={output[-2000:]!r}') from None
         return Evaluation(False, 'invalid_result', elapsed)
     if data['status'] in ('dependency_error', 'invalid_tests'):
         raise EvaluationUnavailable('Evaluator dependency or test-definition failure: ' + data['status'])
