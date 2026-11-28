@@ -205,3 +205,12 @@ not been retroactively attributed to an assistant.
 - Change: Publish completed Mahir accuracy shard and strictly merge both team shards
 - Reason: Combine the disjoint completed runs into the full frozen study for shared analysis
 - Validation: Strict merger passes all 990 expected cells with no missing, duplicate or out-of-grid cells and identical manifests/experiment IDs. Mahir 495 exported cells exactly match checkpoint. Credential scan passed on named artifacts. Full primary summary recomputed. SQLite remains local; combined export is for analysis, not resume. No model calls.
+
+## 2026-11-27T20:14:18-05:00 — Mahir
+
+- Entry ID: d2497241-54bf-438c-b099-eeef63b679e0
+- Assistant: Codex
+- Files: analysis/analyze_completed_sweep.py, analysis/completed_sweep/REPORT.md, analysis/completed_sweep/analysis.json, analysis/completed_sweep/accuracy_tokens_truncation.png
+- Change: Analyze full SAIL accuracy study with paired uncertainty and task-6 sensitivity
+- Reason: Assess accuracy crossover, token usage and truncation on both completed shards without conflating SAIL results with controlled Modal latency
+- Validation: Verified 990-cell grid/IDs and exact reproduction of committed primary summary; 957-cell exclusion sensitivity computed. No observed coordinated accuracy crossover; pointwise task-cluster intervals and limitations documented. Figure generated and visually inspected. No model calls, no source changes to frozen experiment. Process errors noted but not adjudicated; no causal or multiplicity-adjusted claims.
