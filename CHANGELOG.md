@@ -397,3 +397,12 @@ not been retroactively attributed to an assistant.
 - Change: Calibrated manager delegation and worker helper scope, exported both program versions and call traces, and added an offline paired Docker scorer.
 - Reason: Workers initially repeated the entire task. Explicit helper ownership makes delegation inspectable and preserves both versions for independent offline selection.
 - Validation: 46 tests passed. Both complete two-task runs saved four cells and 16 calls apiece. Offline Docker reproduced all eight final verdicts across runs. Final traces linked all three worker responses into each integration; all six workers supplied helpers. Candidate snapshot checksum verified and zero overlap with the prior 30.
+
+## 2026-11-29T13:16:45-05:00 — Mahir
+
+- Entry ID: 3aeaa7fb-1a7a-4a68-bb67-33b7a430b21e
+- Assistant: Codex
+- Files: research/FRESH20_GRID.md, CHANGELOG.md
+- Change: Proposed the 40-cell fresh-task grid for sign-off, documented alternating ten-task shards, and synchronized PR 13 with the newly merged main branch.
+- Reason: Fix the primary comparison and shared configuration before inspecting fresh outcomes, and preserve independent labels until both teammates review them.
+- Validation: Verified 20 source IDs against reference and negative-control verdicts; harness expected-cell expansion yielded 40 cells, two disjoint shards of 20 cells and complete coverage. Preserved both sets of historical log entries. Calibrated agents, core, eval, providers and tasks unchanged. All 46 tests passed; no fresh generation.
