@@ -15,7 +15,7 @@ class ReviewedTests(unittest.TestCase):
         def generate(prompt, *, seed, max_tokens, **kwargs):
             prompts[seed] = prompt
             if 'Divide implementation' in prompt:
-                text = '["alpha", "beta", "gamma"]'
+                text = 'Delegation brief follows.\n\n```json\n["alpha", "beta", "gamma"]\n```'
             elif 'your assignment:' in prompt:
                 workers.wait(timeout=5)
                 text = prompt.splitlines()[-1] + ' result'
@@ -34,5 +34,6 @@ class ReviewedTests(unittest.TestCase):
                 self.assertEqual(result.code,'def answer(): return 2')
         self.assertEqual(prompts[105],prompts[201])
         for idx,assignment in enumerate(assignments):
+            self.assertIn('Do not define answer', prompts[101+idx])
             self.assertTrue(prompts[101+idx].endswith(assignment))
             self.assertIn(assignment+' result',prompts[104])

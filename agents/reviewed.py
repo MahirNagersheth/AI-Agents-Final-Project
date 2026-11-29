@@ -1,5 +1,6 @@
 """Matched reviewed programs: one author or a manager with three workers."""
 import json
+import re
 from time import perf_counter
 
 from agents.base import build_prompt, extract_code
@@ -8,7 +9,14 @@ from core import config
 from core.types import Result
 from eval.executor import evaluate
 
-PLAN = 'Return exactly three distinct nonempty assignment strings as JSON: ["first assignment", "second assignment", "third assignment"].'
+PLAN = (
+    "Write a delegation brief in plain English. Give each worker a distinct substantive "
+    "implementation responsibility. For each assignment describe its inputs, expected "
+    "output and interface to the other work. Leave implementation to the workers. "
+    "Describe one internally callable helper per worker and name its interface. "
+    "Exclude code snippets and pseudocode. You own the public entry point, wrapper, integration and review. "
+    'Return exactly three distinct nonempty assignment strings as JSON: ["first assignment", "second assignment", "third assignment"].'
+)
 STAGES = {'manager_team': [('plan', 2000), ('worker1', 3000), ('worker2', 3000),
                            ('worker3', 3000), ('integrate', 5000), ('review', 8000)],
           'strong_single': [('draft', 16000), ('review', 8000)]}
@@ -36,8 +44,10 @@ def solve(task, *, condition, n, budget_tokens, seed, provider=None, model=None)
     assignments = []
     if condition == 'manager_team':
         raw, = batch(['plan'], [task.prompt + '\nDivide implementation into three complementary contributions. ' + PLAN])
-        payload = raw.strip().removeprefix('```json').removesuffix('```').strip()
-        assignments = json.loads(payload)
+        fences = re.findall(r'^```(?:json)?[^\S\n]*\n(.*?)^```[ \t]*$', raw.strip(), re.I | re.M | re.S)
+        if len(fences) > 1:
+            raise ValueError('Manager returned multiple fenced plans')
+        assignments = json.loads(fences[0] if fences else raw.strip())
         if isinstance(assignments, list):
             assignments = [item.get('contribution') or item.get('task') if isinstance(item, dict) else item
                            for item in assignments]
@@ -45,8 +55,14 @@ def solve(task, *, condition, n, budget_tokens, seed, provider=None, model=None)
                 or not all(isinstance(a, str) and a.strip() for a in assignments)
                 or len({a.strip().casefold() for a in assignments}) != 3):
             raise ValueError('Manager returned an invalid assignment list')
+        worker_scope = (
+            f'\nThe specification above is context for a manager-led team. The manager owns '
+            f'the public function {task.entry_point}. Implement only your assigned contribution '
+            f'as an internal helper. Do not define {task.entry_point}, write a full solution, '
+            'or implement the other helpers. Return just your helper code for your assignment:\n'
+        )
         workers = batch(['worker1', 'worker2', 'worker3'],
-                        [task.prompt + '\nContribute code for your assignment:\n' + a for a in assignments])
+                        [task.prompt + worker_scope + assignment for assignment in assignments])
         board = json.dumps(list(zip(assignments, workers)), ensure_ascii=False)
         draft, = batch(['integrate'], [prompt + '\nIntegrate these assigned contributions into one complete program:\n' + board])
     else:

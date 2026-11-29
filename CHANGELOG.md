@@ -348,3 +348,12 @@ not been retroactively attributed to an assistant.
 - Change: Implement reviewed single and concurrent manager team, publish paired live calibration traces, and independently evaluate the offline selector with baselines and examples
 - Reason: Enable a matched 24k comparison and joint trace review before fresh-task generation; measure selector value against keeping the original
 - Validation: 46 tests passed, stub resume retained 24 calls across six cells, four real calibration cells verified against 16 checkpointed calls, held-out selector analysis covered all 30 tasks, and all seven repairs plus 40 sampled controls were exported.
+
+## 2026-11-29T00:06:34-05:00 — Mahir
+
+- Entry ID: 8fb0bea9-3e0c-4843-ad9a-996b1514a33c
+- Assistant: Codex
+- Files: agents/reviewed.py, tests/test_reviewed.py, scripts/score_review_versions.py, research/REVIEWED_CALIBRATION.md, results/reviewed-prose-v2.jsonl, results/reviewed-prose-v2.jsonl.manifest.json, results/reviewed-prose-traces.jsonl, results/reviewed-prose-verdicts.jsonl, results/reviewed-scoped.jsonl, results/reviewed-scoped.jsonl.manifest.json, results/reviewed-scoped-traces.jsonl, results/reviewed-scoped-verdicts.jsonl
+- Change: Calibrated manager delegation and worker helper scope, exported both program versions and call traces, and added an offline paired Docker scorer.
+- Reason: Workers initially repeated the entire task. Explicit helper ownership makes delegation inspectable and preserves both versions for independent offline selection.
+- Validation: 46 tests passed. Both complete two-task runs saved four cells and 16 calls apiece. Offline Docker reproduced all eight final verdicts across runs. Final traces linked all three worker responses into each integration; all six workers supplied helpers. Candidate snapshot checksum verified and zero overlap with the prior 30.
