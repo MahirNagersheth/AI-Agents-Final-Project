@@ -388,3 +388,12 @@ not been retroactively attributed to an assistant.
 - Change: Prepare fresh cohort for independent decomposability labeling
 - Reason: Preserve screening evidence and give both reviewers the same 20 eligible prompts before generation
 - Validation: Selected 20 eligible tasks in seeded draw order using reference and negative controls in the pinned Docker image; human labels pending
+
+## 2026-11-29T13:15:46-05:00 — Mahir
+
+- Entry ID: a6deb99e-42b3-4f8e-81b3-aad33fbabcfe
+- Assistant: Codex
+- Files: analysis/fresh20/fresh20_labels_Mahir.csv
+- Change: Prepared the local initial fresh-20 annotation sheet; SHA-256 0f3c3d3d1ac175d278f454aa894e82c0bff11759b9c3efba5c4e5dfe0bcb0116. Codex produced all labels and rationales for Mahir; his personal review is pending.
+- Reason: Use the cohort PR prompts and the project rubric to preserve an initial judgment for comparison before joint reconciliation. The other rater’s sheet, task solutions, and treatment results were not consulted.
+- Validation: 20 distinct source rows in original order, unchanged prompts, one lowercase boolean and a one-sentence reason per task. Verified exact eligible ID order against all three control reports after labeling.
