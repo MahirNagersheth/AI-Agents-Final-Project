@@ -14,7 +14,7 @@ import pandas as pd
 import numpy as np
 from collections import defaultdict
 def task_func(input_file: str) -> plt.Axes:
-```",,
+```",true,"From the same JSON records, one branch computes per-key statistics and another builds the box plot from raw values. The function returns both."
 BigCodeBench/843,"Generate a string of random sentences using a predefined word list. Each sentence is guaranteed to have one period at the end, and no period within the sentence. The generated sentences will be concatenated into a single string, with all letters in lowercase and all non-alphanumeric characters except spaces removed.
 Note that: The actual output will vary due to the randomness of sentence generation.
 The function should output with:
@@ -27,7 +27,7 @@ import re
 # Constants
 WORD_LIST = [""sample"", ""text"", ""contains"", ""several"", ""words"", ""including""]
 def task_func(n_sentences):
-```",,
+```",true,"Each sentence can be generated and cleaned separately, including its terminal period. Joining the sentences in generation order produces the requested string."
 BigCodeBench/962,"Moves files with specific extensions from a source directory to a target directory, handling naming conflicts by renaming duplicates.
 Note that: Notes: This function scans the source directory recursively to find files. Files are filtered by the extensions: "".txt"", "".docx"", "".xlsx"", "".csv"". Renaming of files due to naming conflicts follows the pattern '<original_name>-n.<extension>'.
 The function should raise the exception for: FileNotFoundError: If source_directory does not exist.
@@ -40,7 +40,7 @@ from pathlib import Path
 import glob
 import shutil
 def task_func(source_directory: str, target_directory: str):
-```",,
+```",false,"Files with the same basename compete for names in one target directory, so each move depends on which destination names are already taken."
 BigCodeBench/1058,"Generate and display a countplot of predefined shape-color pairs. This function creates a visual representation of a specified number of unique shape-color combinations, each displayed as a bar in the countplot. The shape-color pairs are selected from a predefined list.
 The function should output with:
     ax (matplotlib.axes._axes.Axes): The Axes object of the countplot, which can be used for
@@ -76,7 +76,7 @@ COLORS = [
     ""Brown"",
 ]
 def task_func(num_pairs=10):
-```",,
+```",false,The selected shape-color combinations determine the bars in a single countplot. Rendering consumes that selection directly.
 BigCodeBench/882,"Find all matches with a regex pattern in a list of strings in an SQL database. The function loads an sql database and selects all entries from the specified table. Matches are returned in a DataFrame.
 The function should raise the exception for: ValueError: If db_file does not exist.
 The function should output with:
@@ -87,7 +87,7 @@ import sqlite3
 import pandas as pd
 import os
 def task_func(db_file, table_name, column_name, pattern='\d+[xX]'):
-```",,
+```",true,"Each database entry can be searched independently with the same regex, and the matching records can be concatenated in input order into one DataFrame."
 BigCodeBench/465,"Serializes an object to a JSON string, handling complex data types through a custom JSONEncoder. This function is capable of serializing data types such as datetime, numpy.ndarray, and Decimal which are not natively supported by the default JSON serialization mechanisms. Serialize a simple dictionary. >>> task_func({'name': 'Alice', 'age': 30}) '{""name"": ""Alice"", ""age"": 30}'
 The function should raise the exception for: TypeError: If an object of an unsupported type is encountered that cannot be serialized by both the custom and default JSON encoders. This ensures that users are made aware of serialization limitations for types not explicitly handled.
 The function should output with:
@@ -99,7 +99,7 @@ from datetime import datetime
 import numpy as np
 from decimal import Decimal
 def task_func(my_obj):
-```",,
+```",true,"Datetime, ndarray, and Decimal each admit a separate conversion handler. One encoder dispatches to the appropriate handler and uses its result in the JSON document."
 BigCodeBench/65,"You are given a list of elements. Each element is a list with the same length as COLUMNS, representing one row a dataframe df to create. Draw a line chart with unique values in the COLUMNS[-1] of the pandas DataFrame ""df"", grouped by the rest of the columns. - The x-label should be set to the string obtained by joining all the column names (except the last one) by the character ""-"". - The y-label should be set to the last column name.
 The function should output with:
     tuple: A tuple containing:
@@ -111,7 +111,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 COLUMNS = ['col1', 'col2', 'col3']
 def task_func(data):
-```",,
+```",true,Each group of rows can independently yield its unique last-column values. The group results provide the labeled data for the shared chart.
 BigCodeBench/1045,"Calculate the total number of seconds elapsed from a given date until the current time, including any leap seconds that occurred in this period.
 Note that: This function uses the datetime, numpy, and dateutil.parser modules. The LEAP_SECONDS array should contain years when leap seconds were added.
 The function should output with:
@@ -151,7 +151,7 @@ LEAP_SECONDS = np.array(
     ]
 )
 def task_func(date_str):
-```",,
+```",true,"Given the same start and end instants, ordinary elapsed seconds and the leap-second correction can be calculated independently and added."
 BigCodeBench/474,"Generates a histogram and a probability density function (PDF) plot for a specified normal distribution. This function draws n_samples from a normal distribution defined by mean (mu) and standard deviation (sigma), plots a histogram of the samples, and overlays the PDF of the normal distribution. The histogram's density is normalized, and the PDF is plotted with a red line with linewidth=2.
 The function should output with:
     ax (matplotlib.axes._axes.Axes): Axes object with the histogram and PDF plotted.
@@ -162,7 +162,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import norm
 def task_func(n_samples=1000, mu=0, sigma=1, random_seed=0):
-```",,
+```",true,"The empirical histogram uses the generated samples, while the theoretical density is computed from the distribution parameters on a plotting grid. The two layers share one axis."
 BigCodeBench/628,"Create and draw a sine wave with random frequency, amplitude and phase shift. The return ax object has 'Random Sine Wave' title, 'Time' on the x axis and 'Amplitude' on the y axis.
 The function should output with:
     ax (matplotlib.axes._axes.Axes): The axis object of the generated sine wave plot.
@@ -172,7 +172,7 @@ import math
 from random import randint
 import matplotlib.pyplot as plt
 def task_func():
-```",,
+```",false,"Frequency, amplitude, and phase jointly define one waveform, and the plot consumes the resulting amplitude at each time point."
 BigCodeBench/209,"Plot a scatter graph of tuples and highlight the tuple with the maximum value at index 1.
 The function should output with:
     matplotlib.axes.Axes: The Axes object of the plot for further manipulation and testing, with the title 'Max Tuple Highlighted', x-axis labeled 'x', y-axis labeled 'y', and a legend.
@@ -182,7 +182,7 @@ import numpy as np
 from operator import itemgetter
 import matplotlib.pyplot as plt
 def task_func(data):
-```",,
+```",true,"The full point cloud and the tuple with maximum second coordinate can be derived separately from the input, then overlaid on the same axes."
 BigCodeBench/328,"Create a random sports ranking and sort it by points in descending order.
 Note that: Each team is assigned a name in the format ""Team i"" and a corresponding random number of points, where i ranges from 1 to the specified number of teams. The ranking is then sorted in descending order of points and returned as an OrderedDict.
 The function should output with:
@@ -193,7 +193,7 @@ import collections
 import random
 from queue import PriorityQueue
 def task_func(number_teams=5):
-```",,
+```",false,The ranking depends on the realized point assignments across teams. Generating scores and ordering them are successive steps in producing one ranking.
 BigCodeBench/520,"Combine a list of dictionaries with the same keys (fruit names) into a single dictionary, calculate the total turnover for each fruit, and return a bar chart's axes with colors representing different fruits. The colors are selected from: 'red', 'yellow', 'green', 'blue', 'purple'. The function ensures that sales quantity must not be negative, throwing a ValueError if encountered.
 The function should output with:
     total_sales (dict): A dictionary containing the total sales for each fruit.
@@ -203,7 +203,7 @@ You should write self-contained code starting with:
 import collections
 import matplotlib.pyplot as plt
 def task_func(data):
-```",,
+```",true,Sales for each fruit can be checked and totaled independently. The fruit totals merge into the dictionary that supplies the bar heights.
 BigCodeBench/976,"Randomly shuffle the given array's features, normalize its values, then convert to a DataFrame with shuffled feature names.
 Note that: Notes: This function normalizes data by subtracting the mean and scaling to unit variance. Feature names are of format f{n}; for example, if the records have 5 features, feature names will be [""f1"", ""f2"", ""f3"", ""f4"", ""f5""] shuffled.
 The function should raise the exception for: ValueError: If records is not 2D.
@@ -215,7 +215,7 @@ import numpy as np
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
 def task_func(records: np.ndarray, random_seed: int = 0) -> pd.DataFrame:
-```",,
+```",true,Each feature column can be standardized independently. Reassembling the normalized columns with their corresponding names under one shared permutation produces the DataFrame.
 BigCodeBench/333,"Find the k smallest numbers in a randomly generated list using heapq.
 The function should output with:
     tuple: A tuple containing two lists:
@@ -226,7 +226,7 @@ You should write self-contained code starting with:
 import heapq
 import random
 def task_func(k, list_length = 5, min_value = 0, max_value = 100):
-```",,
+```",false,"The heap selection consumes the exact list generated earlier, and the returned pair consists of that list and its derived selection."
 BigCodeBench/199,"Generate a weather report for specified cities at a given UTC datetime.
 The function should raise the exception for: ValueError: If utc_datetime is not a datetime object or if any of the other parameters are not in the expected format.
 The function should output with:
@@ -253,7 +253,7 @@ def task_func(
     },
     seed=42
 ):
-```",,
+```",true,"With the seeded weather draws assigned in city order, each city can produce its own local-time weather row. The rows combine into the report DataFrame."
 BigCodeBench/130,"Converts a hex string to bytes, salts it with a random value of specified size, and computes its SHA256 hash. The function generates a random salt of the specified size, appends it to the byte representation of the hex string, and then computes the SHA256 hash of the salted data. The salt and hash are returned as a tuple.
 The function should output with:
     tuple: A tuple containing the base64-encoded salt and the SHA256 hash.
@@ -264,7 +264,7 @@ import binascii
 import os
 import hashlib
 def task_func(hex_str, salt_size):
-```",,
+```",true,"Once one salt has been sampled, its Base64 representation and the digest of the salted input can be computed independently and returned together."
 BigCodeBench/717,"Add a specific path to sys.path and update a configuration file with this path.
 The function should output with:
     config (object): The object contains the updated configuration.
@@ -277,7 +277,7 @@ from configparser import ConfigParser
 PATH_TO_APPEND = '/path/to/whatever'
 CONFIG_FILE = '/path/to/config.ini'
 def task_func(path_to_append=PATH_TO_APPEND, config_file=CONFIG_FILE):
-```",,
+```",true,Updating the interpreter search path and updating the configuration file act on separate state using the same supplied path. Together they establish both requested effects.
 BigCodeBench/763,"Read a list of dictionaries from a JSON file, calculate the mean and median for each key, and write the results to a CSV file.
 The function should output with:
     dict: A dictionary where each key is a field from the input JSON and each value is another dictionary with the mean and median of that field.
@@ -289,7 +289,7 @@ import json
 import csv
 # Constants
 def task_func(input_file, output_file):
-```",,
+```",true,Each field can produce its own mean and median independently. Those field summaries merge into the returned dictionary and the CSV rows.
 BigCodeBench/709,"Decode a raw string from base64, decouple HTML entities, replace multiple spaces with a single space, strip leading and subsequent spaces, and wrap text to a certain line length.
 The function should output with:
     wrapped_text (str): The cleaned and formatted string.
@@ -300,4 +300,4 @@ import re
 from html import unescape
 import textwrap
 def task_func(raw_string, line_length):
-```",,
+```",false,"Each text transformation consumes the preceding output. In particular, wrapping depends on the final unescaped, whitespace-normalized text."
