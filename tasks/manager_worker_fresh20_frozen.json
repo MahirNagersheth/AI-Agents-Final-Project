@@ -1,0 +1,190 @@
+{
+  "dataset": "bigcode/bigcodebench",
+  "version": "v0.1.1",
+  "source": "https://github.com/bigcode-project/bigcodebench-annotation/releases/download/v0.1.1/BigCodeBench.jsonl.gz",
+  "data_file": "../results/datasets/manager_worker_fresh20_v011.jsonl",
+  "sha256": "c56ccb39ad0b7bce6380d1a0c439b8b03bd7e53cf045d31b149f633f0085c8f6",
+  "prompt_mode": "instruct",
+  "task_ids": [
+    "BigCodeBench/527",
+    "BigCodeBench/843",
+    "BigCodeBench/962",
+    "BigCodeBench/1058",
+    "BigCodeBench/882",
+    "BigCodeBench/465",
+    "BigCodeBench/65",
+    "BigCodeBench/1045",
+    "BigCodeBench/474",
+    "BigCodeBench/628",
+    "BigCodeBench/209",
+    "BigCodeBench/328",
+    "BigCodeBench/520",
+    "BigCodeBench/976",
+    "BigCodeBench/333",
+    "BigCodeBench/199",
+    "BigCodeBench/130",
+    "BigCodeBench/717",
+    "BigCodeBench/763",
+    "BigCodeBench/709"
+  ],
+  "decomposability": {
+    "BigCodeBench/527": {
+      "value": true,
+      "reason": "From the same JSON records, one branch computes per-key statistics and another builds the box plot from raw values. The function returns both."
+    },
+    "BigCodeBench/843": {
+      "value": true,
+      "reason": "Each sentence can be generated and cleaned separately, including its terminal period. Joining the sentences in generation order produces the requested string."
+    },
+    "BigCodeBench/962": {
+      "value": false,
+      "reason": "Files with the same basename compete for names in one target directory, so each move depends on which destination names are already taken."
+    },
+    "BigCodeBench/1058": {
+      "value": false,
+      "reason": "The selected shape-color combinations determine the bars in a single countplot. Rendering consumes that selection directly."
+    },
+    "BigCodeBench/882": {
+      "value": true,
+      "reason": "Each database entry can be searched independently with the same regex, and the matching records can be concatenated in input order into one DataFrame."
+    },
+    "BigCodeBench/465": {
+      "value": true,
+      "reason": "Datetime, ndarray, and Decimal each admit a separate conversion handler. One encoder dispatches to the appropriate handler and uses its result in the JSON document."
+    },
+    "BigCodeBench/65": {
+      "value": true,
+      "reason": "Each group of rows can independently yield its unique last-column values. The group results provide the labeled data for the shared chart."
+    },
+    "BigCodeBench/1045": {
+      "value": true,
+      "reason": "Given the same start and end instants, ordinary elapsed seconds and the leap-second correction can be calculated independently and added."
+    },
+    "BigCodeBench/474": {
+      "value": true,
+      "reason": "The empirical histogram uses the generated samples, while the theoretical density is computed from the distribution parameters on a plotting grid. The two layers share one axis."
+    },
+    "BigCodeBench/628": {
+      "value": false,
+      "reason": "Frequency, amplitude, and phase jointly define one waveform, and the plot consumes the resulting amplitude at each time point."
+    },
+    "BigCodeBench/209": {
+      "value": true,
+      "reason": "The full point cloud and the tuple with maximum second coordinate can be derived separately from the input, then overlaid on the same axes."
+    },
+    "BigCodeBench/328": {
+      "value": false,
+      "reason": "The ranking depends on the realized point assignments across teams. Generating scores and ordering them are successive steps in producing one ranking."
+    },
+    "BigCodeBench/520": {
+      "value": true,
+      "reason": "Sales for each fruit can be checked and totaled independently. The fruit totals merge into the dictionary that supplies the bar heights."
+    },
+    "BigCodeBench/976": {
+      "value": true,
+      "reason": "Each feature column can be standardized independently. Reassembling the normalized columns with their corresponding names under one shared permutation produces the DataFrame."
+    },
+    "BigCodeBench/333": {
+      "value": false,
+      "reason": "The heap selection consumes the exact list generated earlier, and the returned pair consists of that list and its derived selection."
+    },
+    "BigCodeBench/199": {
+      "value": true,
+      "reason": "With the seeded weather draws assigned in city order, each city can produce its own local-time weather row. The rows combine into the report DataFrame."
+    },
+    "BigCodeBench/130": {
+      "value": true,
+      "reason": "Given the same generated salt, Base64 encoding and hashing the salted input independently produce the two values returned together."
+    },
+    "BigCodeBench/717": {
+      "value": true,
+      "reason": "Updating the interpreter search path and updating the configuration file act on separate state using the same supplied path. Together they establish both requested effects."
+    },
+    "BigCodeBench/763": {
+      "value": true,
+      "reason": "Each field can produce its own mean and median independently. Those field summaries merge into the returned dictionary and the CSV rows."
+    },
+    "BigCodeBench/709": {
+      "value": false,
+      "reason": "Each text transformation consumes the preceding output. In particular, wrapping depends on the final unescaped, whitespace-normalized text."
+    }
+  },
+  "selection_status": "Frozen: first 20 eligible tasks in the original seeded order",
+  "selection_protocol": {
+    "seed": "cmu-11768-manager-worker-fresh20-v1",
+    "ordering": "ascending SHA256(seed|task_id)",
+    "excluded_prior_task_ids": [
+      "BigCodeBench/0",
+      "BigCodeBench/1",
+      "BigCodeBench/10",
+      "BigCodeBench/11",
+      "BigCodeBench/116",
+      "BigCodeBench/117",
+      "BigCodeBench/12",
+      "BigCodeBench/124",
+      "BigCodeBench/13",
+      "BigCodeBench/14",
+      "BigCodeBench/15",
+      "BigCodeBench/193",
+      "BigCodeBench/2",
+      "BigCodeBench/267",
+      "BigCodeBench/3",
+      "BigCodeBench/39",
+      "BigCodeBench/4",
+      "BigCodeBench/42",
+      "BigCodeBench/5",
+      "BigCodeBench/6",
+      "BigCodeBench/61",
+      "BigCodeBench/66",
+      "BigCodeBench/7",
+      "BigCodeBench/72",
+      "BigCodeBench/73",
+      "BigCodeBench/77",
+      "BigCodeBench/8",
+      "BigCodeBench/85",
+      "BigCodeBench/9",
+      "BigCodeBench/99"
+    ],
+    "eligible_count": 1110,
+    "selection_status": "candidate cohort pending reference and negative-control checks"
+  },
+  "eligibility_reports": [
+    "analysis/fresh20/manager-worker-fresh20-eligibility.json",
+    "analysis/fresh20/manager-worker-reserve-21-25-eligibility.json",
+    "analysis/fresh20/manager-worker-reserve-26-eligibility.json"
+  ],
+  "annotation_record": {
+    "method": "Separately prepared Codex-assisted initial sheets, followed by joint reconciliation.",
+    "initial_sheets": {
+      "Mahika": {
+        "commit": "04397950166f405b94c390e359998d0740fdd4a9",
+        "path": "analysis/fresh20/fresh20_labels_Mahika.csv",
+        "sha256": "7f694173bf3086385b0d330426649383a7042d866177a588c5ac12f2a15c5974"
+      },
+      "Mahir": {
+        "commit": "e58f343b545bc655f6caf09e9882fc1b40a4e6cb",
+        "path": "analysis/fresh20/fresh20_labels_Mahir.csv",
+        "sha256": "8c280c02813ec53be0d1870c1a39b8eb5def102c3c08603070ebe6a13e397f2b"
+      }
+    },
+    "table_order": [
+      "Mahika",
+      "Mahir"
+    ],
+    "initial_counts": {
+      "true_true": 13,
+      "true_false": 1,
+      "false_true": 0,
+      "false_false": 6
+    },
+    "initial_agreement": {
+      "matched": 19,
+      "total": 20,
+      "fraction": 0.95,
+      "cohens_kappa": 0.8863636363636362
+    },
+    "reconciled_tasks": [
+      "BigCodeBench/130"
+    ]
+  }
+}

@@ -397,3 +397,12 @@ not been retroactively attributed to an assistant.
 - Change: Record Mahika's initial Codex-assisted fresh-task labels
 - Reason: Preserve annotations before comparison with Mahir
 - Validation: Verified all 20 rows contain a label and reason
+
+## 2026-11-29T13:38:58-05:00 — Mahika
+
+- Entry ID: ec4fe5b3-2f91-4189-b5ca-1acbefdae1e1
+- Assistant: Codex
+- Files: tasks/manager_worker_fresh20_frozen.json
+- Change: Freeze the 20-task manager-worker cohort and reconciled labels
+- Reason: Fix task order and labels before fresh generation while preserving both initial sheets
+- Validation: Checked 20 matching IDs and prompts, planned shard order, 19/20 initial agreement, and the sole reconciled label on task 130
