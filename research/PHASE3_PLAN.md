@@ -2,6 +2,22 @@
 
 **Status, November 28.** Proposed by Mahir for team review. The team has seen Phase 1 and 2 outcomes. Freeze the protocol, prompts, code, eligible task list and analysis before generating held-out answers.
 
+## Who does what
+
+Start the first two columns in parallel. These checklists describe the work to do and the evidence each teammate hands over.
+
+| Stage | Mahir | Mahika |
+|---|---|---|
+| Prepare | Implement uniform and weighted allocation through the sweep CLI for peer and self revision. Run an offline five-arm smoke test and share the invocation, per-call caps, and a checkpoint that resumes correctly. | Build the list of 60 eligible unseen tasks, check IDs and hashes against prior cohorts, and run references and negative controls in the pinned evaluator. Share the manifest, checksum, eligibility ledger and validation report. |
+| Assess feasibility | Estimate model calls, input/output usage and runtime per arm from the earlier N=8 records. Record the spend limit for your SAIL account. | Estimate the precision of the primary paired difference at 60 tasks using plausible task-level disagreement rates informed by Phase 2. Document assumptions because weighted revision has no observed outcomes yet. Record the spend limit for your SAIL account. |
+| Audit revisions | Recover the seven repairs and the fixed samples of regressions and preserved passes. Prepare paired code diffs and test evidence. Label the cases independently. | Independently label the same cases before seeing Mahir’s labels. Compare annotations together and record disagreements and adjudication. |
+| Execute after freeze | Run **SAIL shard 1 of 2 on MAHIR**, checkpoint locally, and publish the named results and manifest. | Run **SAIL shard 0 of 2 on MAHIKA**, checkpoint locally, and publish the named results and manifest. |
+| Analyze and write | Write up the intervention and two audited examples with their tests. Cross-check the effect sizes against the archived results. | Strictly merge both shards and generate the five-arm table, paired intervals and figure. Document sampling and evaluator limitations. |
+
+**Joint handoff before the first held-out model call.** Review the rubric labels, smoke-test output and precision estimate. Agree on the minimum accuracy gain that would justify adopting weighted revision, and record it in percentage points before seeing outcomes. Commit the manifest and analysis settings, compare prepare-only IDs, and check that each shard owns 30 tasks and 450 cells under the full design. Together the shards should cover 900 unique cells with zero overlap. Both teammates review the final claim and its uncertainty for the paper and poster.
+
+**Provider assignments.** Both use SAIL for the accuracy comparison. If the intervention improves accuracy and time permits, Mahika leads one warmed Modal latency comparison on a preselected subset and Mahir checks paired timings and accuracy. Fireworks credits are available for a separately scoped model or provider replication after the primary analysis. Budget and register either extension before launching it.
+
 ## Motivation and prediction
 
 At eight agents and a 6,000-token total output ceiling, coordinated revision passed 2/30 development tasks and encountered a length stop on 29/30. At 24,000 tokens it passed 15/30 and encountered none. Across the full Phase 1 revision grid, 205/790 initially passing transitions lost correctness and 7/4,790 failing transitions repaired an answer. These results motivate a narrower test. At fixed total budget, does moving output capacity into the final stage improve selected-answer accuracy on fresh tasks? More final-stage room could prevent incomplete outputs. Shorter early drafts could also remove information needed for a successful revision.

@@ -313,3 +313,12 @@ not been retroactively attributed to an assistant.
 - Change: Plan Phase 3 allocation intervention, five-arm held-out test and qualitative revision audit
 - Reason: Test whether reallocating fixed output capacity improves revision accuracy and transfers to unseen tasks
 - Validation: Checked budget splits, per-agent totals, study cell counts and call counts; planning only
+
+## 2026-11-28T21:11:09-05:00 — Mahir
+
+- Entry ID: 0051d751-36e0-41d0-ada1-f01f4177a280
+- Assistant: Codex
+- Files: research/PHASE3_PLAN.md
+- Change: Assign Phase 3 implementation, unseen-task validation, precision checks, SAIL shards and deliverables to Mahir and Mahika
+- Reason: Let both teammates start independent work and identify exactly when the held-out run can start
+- Validation: Checked assignments against the five-arm protocol and verified 30 tasks × 3 replicates × 5 arms = 450 cells per shard.
