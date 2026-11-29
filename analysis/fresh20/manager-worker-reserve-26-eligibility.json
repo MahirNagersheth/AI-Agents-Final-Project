@@ -1,0 +1,57 @@
+{
+  "manifest_sha256": "c3743021c0e5576536a74010c2c8f12033fe03c69707f0c2890037ca6ff679a4",
+  "executor": {
+    "backend": "docker",
+    "image_id": "sha256:5960fc9a5ef03bf6aacb22a249fc53d567c523aed351d76f509980406e0b3db9"
+  },
+  "references": [
+    {
+      "task_id": "BigCodeBench/709",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 0.29361481399973854,
+        "tests_run": 5,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.2939351289969636,
+        "tests_run": 5,
+        "detail": ""
+      }
+    }
+  ],
+  "isolation_checks": {
+    "nonroot_readonly": {
+      "passed": true,
+      "status": "passed",
+      "elapsed_s": 0.29633516499598045,
+      "tests_run": 1,
+      "detail": ""
+    },
+    "network": {
+      "passed": true,
+      "status": "passed",
+      "elapsed_s": 0.2913937000121223,
+      "tests_run": 1,
+      "detail": ""
+    },
+    "environment": {
+      "passed": true,
+      "status": "passed",
+      "elapsed_s": 0.2960560229985276,
+      "tests_run": 1,
+      "detail": ""
+    }
+  },
+  "timeout": {
+    "passed": false,
+    "status": "timeout",
+    "elapsed_s": 2.0772947349905735,
+    "tests_run": 0,
+    "detail": ""
+  },
+  "passed": true
+}

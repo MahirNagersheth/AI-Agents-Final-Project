@@ -406,3 +406,39 @@ not been retroactively attributed to an assistant.
 - Change: Proposed the 40-cell fresh-task grid for sign-off, documented alternating ten-task shards, and synchronized PR 13 with the newly merged main branch.
 - Reason: Fix the primary comparison and shared configuration before inspecting fresh outcomes, and preserve independent labels until both teammates review them.
 - Validation: Verified 20 source IDs against reference and negative-control verdicts; harness expected-cell expansion yielded 40 cells, two disjoint shards of 20 cells and complete coverage. Preserved both sets of historical log entries. Calibrated agents, core, eval, providers and tasks unchanged. All 46 tests passed; no fresh generation.
+
+## 2026-11-29T12:54:56-05:00 — Mahika
+
+- Entry ID: c42d6bad-81e4-45bc-b40c-9bad1fbc594a
+- Assistant: Codex
+- Files: analysis/fresh20, tasks
+- Change: Prepare fresh cohort for independent decomposability labeling
+- Reason: Preserve screening evidence and give both reviewers the same 20 eligible prompts before generation
+- Validation: Selected 20 eligible tasks in seeded draw order using reference and negative controls in the pinned Docker image; human labels pending
+
+## 2026-11-29T13:25:54-05:00 — Mahika
+
+- Entry ID: b43ffd08-1f19-4d7a-843d-cb5e2c8079f7
+- Assistant: Codex
+- Files: analysis/fresh20/fresh20_labels_Mahika.csv
+- Change: Record Mahika's initial Codex-assisted fresh-task labels
+- Reason: Preserve annotations before comparison with Mahir
+- Validation: Verified all 20 rows contain a label and reason
+
+## 2026-11-29T13:38:58-05:00 — Mahika
+
+- Entry ID: ec4fe5b3-2f91-4189-b5ca-1acbefdae1e1
+- Assistant: Codex
+- Files: tasks/manager_worker_fresh20_frozen.json
+- Change: Freeze the 20-task manager-worker cohort and reconciled labels
+- Reason: Fix task order and labels before fresh generation while preserving both initial sheets
+- Validation: Checked 20 matching IDs and prompts, planned shard order, 19/20 initial agreement, and the sole reconciled label on task 130
+
+## 2026-11-29T13:45:54-05:00 — Mahir
+
+- Entry ID: b0e17e60-e13d-4e61-8149-9f3af7b1d85c
+- Assistant: Codex
+- Files: CHANGELOG.md, analysis/fresh20/fresh20_labels_Mahir.csv
+- Change: Integrated fresh cohort and scoped helpers, restoring the populated Mahir CSV from the commit named in the annotation record.
+- Reason: The cohort branch retained a blank Mahir template; the restored file matches the existing manifest checksum.
+- Validation: Both CSV checksums, 19/20 initial agreement, reconciled task 130, 14/6 strata, eligibility order, disjoint 10/10 task shards, 46 tests passed.
