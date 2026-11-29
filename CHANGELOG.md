@@ -295,3 +295,12 @@ not been retroactively attributed to an assistant.
 - Change: Publish Mahir’s completed Phase 2 6k shard with manifest and summary
 - Reason: Share all 240 completed shard-1 cells with Mahika and enable team analysis
 - Validation: Strict merge with Mahika shard passed for all 480 cells under the exact frozen experiment identity
+
+## 2026-11-28T20:46:59-05:00 — Mahir
+
+- Entry ID: d8af7524-ffcd-444c-9078-4fcb4eb526af
+- Assistant: Codex
+- Files: results/phase2-24k-mahir.jsonl, results/phase2-24k-mahir.jsonl.manifest.json, results/phase2-24k-mahir.jsonl.summary.json
+- Change: Publish Mahir’s completed Phase 2 24k shard with manifest and summary
+- Reason: Share shard 1 with Mahika for full cohort analysis
+- Validation: Strict merge with Mahika shard verified all 480 expected cells under the frozen experiment ID. Four uncertain SAIL calls were retried during recovery. No calls remain pending.
