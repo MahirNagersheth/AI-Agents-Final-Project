@@ -251,6 +251,14 @@ not been retroactively attributed to an assistant.
 - Reason: Explain the original data-label selection rule while preserving preregistration and using approved labels for stratification
 - Validation: Reproduced original six-task selection from data-file labels; verified 15/30 disagreements and approved cohort strata; documentation only, no model calls or experiment changes
 
+## 2026-11-28T13:29:30-05:00 — Mahir
+
+- Entry ID: 0f24eaa4-d3e8-4e61-bd43-53cd5185ba5d
+- Assistant: Codex
+- Files: configs/LATENCY_SELECTION_CLARIFICATION.md
+- Change: Correct latency clarification attribution: authored by Mahika, relayed by Mahir
+- Reason: Mahir clarified the source of the message; the previous document incorrectly credited him. Entry 36989a5d-b348-4e6c-b696-1c47bf58a413 records incorporation in Mahir session, not authorship of the clarification.
+- Validation: Checked attribution text; documentation only, no experiment or result changes
 ## 2026-11-28T13:37:21-05:00 — Mahir
 
 - Entry ID: 4f9cbcb7-6d0b-43c6-9267-750bebdabf84
