@@ -215,7 +215,7 @@ import numpy as np
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
 def task_func(records: np.ndarray, random_seed: int = 0) -> pd.DataFrame:
-```",true,"Each feature column can be standardized independently, then the resulting columns can be assembled under the same permutation as their names."
+```",true,"The feature permutation and normalized values can be computed separately, then combined by applying the same column order to the values and their names."
 BigCodeBench/333,"Find the k smallest numbers in a randomly generated list using heapq.
 The function should output with:
     tuple: A tuple containing two lists:

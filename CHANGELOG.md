@@ -397,3 +397,12 @@ not been retroactively attributed to an assistant.
 - Change: Prepared the local initial fresh-20 annotation sheet; SHA-256 0f3c3d3d1ac175d278f454aa894e82c0bff11759b9c3efba5c4e5dfe0bcb0116. Codex produced all labels and rationales for Mahir; his personal review is pending.
 - Reason: Use the cohort PR prompts and the project rubric to preserve an initial judgment for comparison before joint reconciliation. The other rater’s sheet, task solutions, and treatment results were not consulted.
 - Validation: 20 distinct source rows in original order, unchanged prompts, one lowercase boolean and a one-sentence reason per task. Verified exact eligible ID order against all three control reports after labeling.
+
+## 2026-11-29T13:18:12-05:00 — Mahir
+
+- Entry ID: dc8ef36c-c75a-4d42-932f-60852bc7a8a9
+- Assistant: Codex
+- Files: analysis/fresh20/fresh20_labels_Mahir.csv
+- Change: Codex completed the delegated rubric review of all 20 initial labels on Mahir’s behalf before comparison. All binary judgments retained; task 976 rationale now avoids assuming a normalization axis. Personal human review was not performed.
+- Reason: The prompt leaves the normalization axis open; the independent permutation and normalized data are sufficient to justify the merge. Preserve the initial sheet in local commit f52cc63 for provenance.
+- Validation: Compared all four fields across 20 rows to the initial file; the only difference was the one rationale. No teammate labels or fresh model results consulted.
