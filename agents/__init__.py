@@ -1,10 +1,11 @@
 """Condition registry. The harness looks a condition up by name here."""
-from agents import single, ensemble, coordinated, manager_worker
+from agents import single, ensemble, coordinated, manager_worker, independent_revision
 
 REGISTRY = {
     "single": single.solve,
     "ensemble": ensemble.solve,
     "coordinated": coordinated.solve,
+    "independent_revision": independent_revision.solve,
     "manager_worker": manager_worker.solve,
 }
 

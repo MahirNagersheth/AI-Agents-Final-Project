@@ -18,7 +18,7 @@ def main(mode):
     parser.add_argument('--budget', type=int, default=config.FROZEN['budget_tokens'])
     parser.add_argument('--n', type=int, nargs='+', default=[1,2,4] if mode == 'pilot' else config.FROZEN['n_values'])
     parser.add_argument('--seeds', type=int, nargs='+', default=[1,2] if mode == 'pilot' else config.FROZEN['seeds'])
-    parser.add_argument('--conditions', nargs='+', choices=config.PRIMARY_CONDITIONS, default=config.PRIMARY_CONDITIONS)
+    parser.add_argument('--conditions', nargs='+', choices=config.CONDITION_CHOICES, default=config.PRIMARY_CONDITIONS)
     parser.add_argument('--concurrency', type=int, default=config.FROZEN['max_concurrency'])
     parser.add_argument('--prepare-only', action='store_true', help='Check readiness/image and write full-study manifest without generation')
     parser.add_argument('--shard-index', type=int, default=0, help='Zero-based task shard')

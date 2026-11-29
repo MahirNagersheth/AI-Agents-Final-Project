@@ -259,3 +259,74 @@ not been retroactively attributed to an assistant.
 - Change: Correct latency clarification attribution: authored by Mahika, relayed by Mahir
 - Reason: Mahir clarified the source of the message; the previous document incorrectly credited him. Entry 36989a5d-b348-4e6c-b696-1c47bf58a413 records incorporation in Mahir session, not authorship of the clarification.
 - Validation: Checked attribution text; documentation only, no experiment or result changes
+## 2026-11-28T13:37:21-05:00 — Mahir
+
+- Entry ID: 4f9cbcb7-6d0b-43c6-9267-750bebdabf84
+- Assistant: Codex
+- Files: PLAN.md, PLAN_VALIDATION.md, research/PHASE2_PLAN.md
+- Change: Expand research plan with budget and peer-access controls, allocation intervention and held-out confirmation
+- Reason: Use remaining resources to investigate mechanisms and strengthen the workshop-level research contribution beyond the initial negative result
+- Validation: Checked original agent implementations and assignment handouts; verified official course requirements; computed 4044 planned cells and 67464000 maximum allocated output tokens; confirmed Phase 1 usage; no paid runs or frozen artifact changes
+
+## 2026-11-28T14:08:54-05:00 — Mahir
+
+- Entry ID: 6628597a-c69d-468f-99bd-3970b1c4076a
+- Assistant: Codex
+- Files: analysis/audit_saved_drafts.py, analysis/saved_drafts_inventory.json
+- Change: Audit available Phase 1 revision transcripts and reproduce final votes
+- Reason: Measure stage truncation and syntactic changes before sandbox scoring; identify missing shard checkpoint
+- Validation: Recovered 5625 calls and reproduced all 225 coordinated selections on Mahir shard; measured static compile transitions without model calls
+
+## 2026-11-28T14:19:08-05:00 — Mahir
+
+- Entry ID: 2274c22b-f3b1-49a0-8704-a8e4d0cc535a
+- Assistant: Codex
+- Files: analysis/score_saved_drafts.py
+- Change: Start resumable Docker evaluation of saved coordinated drafts on both shards and review the independent revision implementation
+- Reason: Measure functional changes and final vote losses with the frozen tests while Mahika owns calibration
+- Validation: Reproduced CLI registration and ran 45 passing tests on f71ebfd. Docker produced initial verified verdicts. Full audit in progress.
+
+## 2026-11-28T17:40:07-05:00 — Mahir
+
+- Entry ID: 336d069a-2cba-406f-93a6-290141a0f0bb
+- Assistant: Codex
+- Files: analysis/saved_drafts_inventory.json, analysis/draft_audit
+- Change: Publish completed two-shard Docker draft audit and recover Mahir Phase 2 SAIL shard after connection errors
+- Reason: Share functional revision and voting counts with Mahika and resume the frozen grids while preserving completed API calls
+- Validation: Verified 450 reproduced votes, 5580 transitions, and 5764 cached verdicts with zero timeouts. Validated SAIL route, recovered four uncertain calls, and matched both frozen IDs before resuming.
+
+## 2026-11-28T18:16:25-05:00 — Mahir
+
+- Entry ID: 71e4e145-3c45-4324-a91b-5f33a8d0ad08
+- Assistant: Codex
+- Files: results/phase2-6k-mahir.jsonl, results/phase2-6k-mahir.jsonl.manifest.json, results/phase2-6k-mahir.jsonl.summary.json
+- Change: Publish Mahir’s completed Phase 2 6k shard with manifest and summary
+- Reason: Share all 240 completed shard-1 cells with Mahika and enable team analysis
+- Validation: Strict merge with Mahika shard passed for all 480 cells under the exact frozen experiment identity
+
+## 2026-11-28T20:46:59-05:00 — Mahir
+
+- Entry ID: d8af7524-ffcd-444c-9078-4fcb4eb526af
+- Assistant: Codex
+- Files: results/phase2-24k-mahir.jsonl, results/phase2-24k-mahir.jsonl.manifest.json, results/phase2-24k-mahir.jsonl.summary.json
+- Change: Publish Mahir’s completed Phase 2 24k shard with manifest and summary
+- Reason: Share shard 1 with Mahika for full cohort analysis
+- Validation: Strict merge with Mahika shard verified all 480 expected cells under the frozen experiment ID. Four uncertain SAIL calls were retried during recovery. No calls remain pending.
+
+## 2026-11-28T20:57:34-05:00 — Mahir
+
+- Entry ID: d473bba6-9d91-47df-9147-db751d0a91ef
+- Assistant: Codex
+- Files: ANALYSIS.md, analysis/phase2, report/figures/phase2_budget.png
+- Change: Extend Mahika’s consolidated analysis with full 24k results, paired budget effects, delivery scope and a report figure
+- Reason: Reconcile completed studies against planned extensions and quantify budget recovery and peer access using both teammates’ published shards
+- Validation: Strict merges returned 480 cells per budget. Checked 30 paired tasks at every setting, regenerated statistics with the cohort bootstrap and rendered the figure.
+
+## 2026-11-28T23:38:24-05:00 — Mahir
+
+- Entry ID: c672ddef-c9fe-44c5-8f8f-056bb03dff66
+- Assistant: Codex
+- Files: results/draft-audit-cache.sqlite3, results/sweep-mahir.jsonl.sqlite3
+- Change: Share completed Phase 1 draft score cache and Mahir shard checkpoint with Mahika
+- Reason: Supply saved verdicts and candidate transcripts for selector development
+- Validation: SQLite integrity checks passed, verdict counts match published audit, shard hash matches provenance, and 5625 completed calls are present.

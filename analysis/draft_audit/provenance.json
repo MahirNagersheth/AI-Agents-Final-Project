@@ -1,0 +1,16 @@
+{
+  "evaluator_image": "sha256:5960fc9a5ef03bf6aacb22a249fc53d567c523aed351d76f509980406e0b3db9",
+  "timeout_s": 30,
+  "sha256": {
+    "sweep-combined.jsonl.manifest.json": "3342a25fdd06fdb346260c76fba452d1f9b5ceebd36323be124b2488ea78b230",
+    "sweep-mahir.jsonl": "2d8668a53757ca4d3ff8fddc16261e07fefcc7abff154e712b78ab432be5d8ec",
+    "sweep-mahir.jsonl.sqlite3": "40d6896018675b6482c3ca8b4acfd40ddf9606800eefe4d83c8181fbb33247df",
+    "sweep-mahika.jsonl": "81c48ba7385264e7b84d92845bbc80a024d64d540b03f9a8d79c9ed917248dff",
+    "sweep-mahika.jsonl.sqlite3": "bd56c4ec6e32568d50288a35f57f134158c658fb3c4e6a6dfda7b0baf76fc993"
+  },
+  "cached_verdicts_by_status": {
+    "passed": 1161,
+    "syntax_error": 3754,
+    "test_failure": 849
+  }
+}

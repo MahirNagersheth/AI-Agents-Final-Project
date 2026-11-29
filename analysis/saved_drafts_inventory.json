@@ -1,0 +1,31 @@
+{
+  "mahika": {
+    "cells": 495,
+    "linked_calls": 5625,
+    "recovered_calls": 5625,
+    "reproduced_coordinated_votes": 225,
+    "stage_0_length_stops": 990,
+    "stage_1_length_stops": 1120,
+    "stage_2_length_stops": 1127,
+    "syntax_False_to_False": 2108,
+    "syntax_False_to_True": 2,
+    "syntax_True_to_False": 139,
+    "syntax_True_to_True": 541,
+    "transitions_False_to_False": 35,
+    "transitions_unknown": 2755
+  },
+  "mahir": {
+    "cells": 495,
+    "linked_calls": 5625,
+    "recovered_calls": 5625,
+    "reproduced_coordinated_votes": 225,
+    "stage_0_length_stops": 991,
+    "stage_1_length_stops": 1095,
+    "stage_2_length_stops": 1107,
+    "syntax_False_to_False": 2083,
+    "syntax_True_to_False": 113,
+    "syntax_True_to_True": 594,
+    "transitions_False_to_False": 1,
+    "transitions_unknown": 2789
+  }
+}
