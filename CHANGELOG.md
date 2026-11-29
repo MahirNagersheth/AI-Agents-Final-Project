@@ -322,6 +322,32 @@ not been retroactively attributed to an assistant.
 - Reason: Reconcile completed studies against planned extensions and quantify budget recovery and peer access using both teammates’ published shards
 - Validation: Strict merges returned 480 cells per budget. Checked 30 paired tasks at every setting, regenerated statistics with the cohort bootstrap and rendered the figure.
 
+## 2026-11-28T23:22:46-05:00 — Mahika
+
+- Entry ID: f4d0d22a-3c1d-486d-9621-aa1c5330ca51
+- Assistant: Codex
+- Files: analysis/train_version_selector.py
+- Change: Add a task-held-out selector for consecutive coding-agent drafts
+- Reason: Measure whether draft selection preserves passing solutions after revision
+- Validation: Syntax check passed; selector ran on available checkpoints; trained 0 held-out folds
+
+## 2026-11-28T23:32:15-05:00 — Mahika
+
+- Entry ID: 78a18354-97a8-4187-bd1c-3107643afcb8
+- Assistant: Codex
+- Files: tasks/manager_worker_fresh20_candidate.json
+- Change: Select 20 fresh BigCodeBench candidates for the manager-worker comparison
+- Reason: Fix task selection before observing new model outcomes
+- Validation: Loaded 20 unique candidates with the checksum-pinned loader and verified zero overlap with prior local task IDs; sandbox eligibility checks remain pending
+
+## 2026-11-28T23:47:03-05:00 — Mahika
+
+- Entry ID: 0e64452d-30bf-4acd-a60b-608e9f3e809f
+- Assistant: Codex
+- Files: analysis/phase2/version_selector_full_audit.json
+- Change: Record full-audit draft selector results
+- Reason: Compare learned selection with keeping the earlier draft before fresh-task evaluation
+- Validation: Two runs matched: 5580 labeled transitions, 4647 unique pairs, 30 held-out folds; selector 788, keep earlier 790, take revision 592, hindsight 797
 
 ## 2026-11-28T20: Mahika
 - H2 decomposability analysis: per-group coordinated-minus-ensemble accuracy gaps with within-group bootstrap CIs, plus a bootstrap CI on the difference-of-gaps (interaction), at 6k and 24k. No new model calls. Adds scripts/analyze_h2.py.
