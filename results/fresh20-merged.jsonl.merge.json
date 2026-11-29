@@ -1,0 +1,17 @@
+{
+  "experiment_id": "a4d3916959e1e54fea1306a9808187ef2c2791d5fd6810df8eb173f5226a57e5",
+  "complete": true,
+  "cells": 40,
+  "expected_cells": 40,
+  "missing_cells": [],
+  "inputs": [
+    {
+      "name": "shard0.jsonl",
+      "sha256": "91ba999df02b58f837a8200f87ee3597ea041e69b93b0709fe7ae3b63a3571f6"
+    },
+    {
+      "name": "fresh20-shard-1.jsonl",
+      "sha256": "b91df765f61a0d5d7baa99f7685a34fcb6a2f10777275cc4afc11e16568998fa"
+    }
+  ]
+}

@@ -442,3 +442,12 @@ not been retroactively attributed to an assistant.
 - Change: Integrated fresh cohort and scoped helpers, restoring the populated Mahir CSV from the commit named in the annotation record.
 - Reason: The cohort branch retained a blank Mahir template; the restored file matches the existing manifest checksum.
 - Validation: Both CSV checksums, 19/20 initial agreement, reconciled task 130, 14/6 strata, eligibility order, disjoint 10/10 task shards, 46 tests passed.
+
+## 2026-11-29T14:33:15-05:00 — Mahir
+
+- Entry ID: 895e7184-b86c-49cf-9d8e-00fa5bcf91c3
+- Assistant: Codex
+- Files: results/fresh20-shard-1.jsonl, results/fresh20-shard-1.jsonl.manifest.json, results/fresh20-merged.jsonl, results/fresh20-merged.jsonl.merge.json, results/fresh20-merged.jsonl.manifest.json, analysis/fresh20/PAIRED_RESULTS.md
+- Change: Published shard 1, merged fresh cells, and calculated paired accuracy and token use.
+- Reason: Compare reviewed systems on identical tasks after both shards completed.
+- Validation: Verified matching manifests, 40/40 unique cells, 20 task pairs and the sole discordant task.
