@@ -1,0 +1,20 @@
+{
+    "coverage": {
+        "observed_transitions": 5580,
+        "transitions_with_both_verdicts": 5580
+    },
+    "tasks_with_labeled_pairs": 30,
+    "trained_folds": 30,
+    "counts": {
+        "unique_ordered_pairs": 4647,
+        "keep_old_passes": 790,
+        "take_new_passes": 592,
+        "either_version_passes": 797,
+        "revision_broke_solution": 205,
+        "revision_repaired_solution": 7,
+        "pairs_scored_by_trained_selector": 4647,
+        "selector_passes": 788,
+        "keep_old_on_same_scored_pairs": 790,
+        "take_new_on_same_scored_pairs": 592
+    }
+}
