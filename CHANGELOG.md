@@ -460,3 +460,12 @@ not been retroactively attributed to an assistant.
 - Change: Scored both saved versions in every fresh cell and published the paired review audit.
 - Reason: Measure repairs and regressions and supply offline verdicts for selector analysis.
 - Validation: 80 program hashes verified, 40 unique cells matched, all 40 post-review verdicts reproduced; zero binary outcome transitions. Docker only.
+
+## 2026-11-29T14:46:33-05:00 — Mahir
+
+- Entry ID: e90451d6-d2d8-4522-9393-e54ee1ded751
+- Assistant: Codex
+- Files: analysis/fresh20/task843-traces.json
+- Change: Exported task 843 call traces for Mahika’s case study.
+- Reason: Expose both generation paths without distributing the checkpoint database.
+- Validation: Verified eight call IDs, worker assignments, integration inputs, review prompts and per-stage token accounting against shard 1.
