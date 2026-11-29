@@ -451,3 +451,12 @@ not been retroactively attributed to an assistant.
 - Change: Published shard 1, merged fresh cells, and calculated paired accuracy and token use.
 - Reason: Compare reviewed systems on identical tasks after both shards completed.
 - Validation: Verified matching manifests, 40/40 unique cells, 20 task pairs and the sole discordant task.
+
+## 2026-11-29T14:37:34-05:00 — Mahir
+
+- Entry ID: 3669e6f6-eba9-4666-a1ab-47a7ce306293
+- Assistant: Codex
+- Files: results/fresh20-review-verdicts.jsonl, analysis/fresh20/PAIRED_RESULTS.md
+- Change: Scored both saved versions in every fresh cell and published the paired review audit.
+- Reason: Measure repairs and regressions and supply offline verdicts for selector analysis.
+- Validation: 80 program hashes verified, 40 unique cells matched, all 40 post-review verdicts reproduced; zero binary outcome transitions. Docker only.
