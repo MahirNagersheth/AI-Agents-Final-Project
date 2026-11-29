@@ -1,5 +1,8 @@
 # PLAN.md — Working Plan & Division of Labor
 
+**Current research direction (November 28).** Both Phase 2 budget cohorts are complete. The [Phase 3 plan](research/PHASE3_PLAN.md) specifies the allocation intervention, fresh-task confirmation and qualitative audit. Earlier planning sections below provide the Phase 1/2 history.
+
+
 Goal: produce a focused, reproducible research contribution explaining when multi-agent coordination helps or hurts coding, using the available compute for informative controls and confirmation.
 
 ## Current plan — November 28, 2026

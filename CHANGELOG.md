@@ -304,3 +304,12 @@ not been retroactively attributed to an assistant.
 - Change: Publish Mahir’s completed Phase 2 24k shard with manifest and summary
 - Reason: Share shard 1 with Mahika for full cohort analysis
 - Validation: Strict merge with Mahika shard verified all 480 expected cells under the frozen experiment ID. Four uncertain SAIL calls were retried during recovery. No calls remain pending.
+
+## 2026-11-28T21:06:11-05:00 — Mahir
+
+- Entry ID: dba4cbd7-0882-4ed0-8fa3-0ee555c0547c
+- Assistant: Codex
+- Files: research/PHASE3_PLAN.md, PLAN.md
+- Change: Plan Phase 3 allocation intervention, five-arm held-out test and qualitative revision audit
+- Reason: Test whether reallocating fixed output capacity improves revision accuracy and transfers to unseen tasks
+- Validation: Checked budget splits, per-agent totals, study cell counts and call counts; planning only
