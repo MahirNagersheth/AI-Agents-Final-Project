@@ -251,6 +251,14 @@ not been retroactively attributed to an assistant.
 - Reason: Explain the original data-label selection rule while preserving preregistration and using approved labels for stratification
 - Validation: Reproduced original six-task selection from data-file labels; verified 15/30 disagreements and approved cohort strata; documentation only, no model calls or experiment changes
 
+## 2026-11-28T13:29:30-05:00 — Mahir
+
+- Entry ID: 0f24eaa4-d3e8-4e61-bd43-53cd5185ba5d
+- Assistant: Codex
+- Files: configs/LATENCY_SELECTION_CLARIFICATION.md
+- Change: Correct latency clarification attribution: authored by Mahika, relayed by Mahir
+- Reason: Mahir clarified the source of the message; the previous document incorrectly credited him. Entry 36989a5d-b348-4e6c-b696-1c47bf58a413 records incorporation in Mahir session, not authorship of the clarification.
+- Validation: Checked attribution text; documentation only, no experiment or result changes
 ## 2026-11-28T13:37:21-05:00 — Mahir
 
 - Entry ID: 4f9cbcb7-6d0b-43c6-9267-750bebdabf84
@@ -340,3 +348,34 @@ not been retroactively attributed to an assistant.
 - Change: Record full-audit draft selector results
 - Reason: Compare learned selection with keeping the earlier draft before fresh-task evaluation
 - Validation: Two runs matched: 5580 labeled transitions, 4647 unique pairs, 30 held-out folds; selector 788, keep earlier 790, take revision 592, hindsight 797
+
+## 2026-11-28T20: Mahika
+- H2 decomposability analysis: per-group coordinated-minus-ensemble accuracy gaps with within-group bootstrap CIs, plus a bootstrap CI on the difference-of-gaps (interaction), at 6k and 24k. No new model calls. Adds scripts/analyze_h2.py.
+
+
+
+## 2026-11-28T21:49:03-05:00 — Mahika
+
+- Entry ID: e59f97cf-a524-4faf-a40c-1887fb924835
+- Assistant: Claude
+- Files: scripts/analyze_cohort.py, results/phase2-6k-combined.jsonl, results/phase2-6k-combined.summary.txt, ANALYSIS.md
+- Change: Merged the two 6k Phase 2 shards into a 30-task cohort after verifying identical manifests; added per-task bootstrap 95% CIs and paired coordinated-minus-ensemble and coordinated-minus-independent_revision accuracy deltas to analyze_cohort.py; wrote a consolidated ANALYSIS.md.
+- Reason: Needed report-grade full-cohort 6k accuracy with confidence intervals and a single findings record; the merge required manifest-identity verification to avoid combining mismatched shards.
+- Validation: Confirmed manifest field match and disjoint task coverage (overlap 0, union 30, grid identical, budget 6000/6000); syntax-checked and smoke-tested the updated analyzer. No new model calls.
+
+## 2026-11-28T21:49:25-05:00 — Mahika
+
+- Entry ID: 360fa098-38ca-40a7-ba6e-bde829670589
+- Assistant: Claude
+- Files: scripts/analyze_h2.py, results/phase2-6k-h2.txt, results/phase2-24k-h2.txt, results/phase2-24k-combined.jsonl, results/phase2-24k-combined.summary.txt
+- Change: Added H2 decomposability-interaction analysis: per-group (14 decomposable / 16 monolithic) coordinated-minus-ensemble pass gaps with within-group bootstrap CIs, plus a bootstrap CI on the difference-of-gaps, at 6k and 24k; verified and merged the 24k shards into a 30-task cohort.
+- Reason: Tests whether task decomposability modulates the coordination penalty (H2), reusing existing runs so no paid API calls.
+- Validation: Verified 24k manifest identity and disjoint coverage (overlap 0, union 30, budget 24000/24000); smoke-tested analyze_h2.py on synthetic data with a known interaction. Result is a null interaction (all CIs include zero) with the coordination penalty individually significant in both strata. No new model calls.
+## 2026-11-28T23:38:24-05:00 — Mahir
+
+- Entry ID: c672ddef-c9fe-44c5-8f8f-056bb03dff66
+- Assistant: Codex
+- Files: results/draft-audit-cache.sqlite3, results/sweep-mahir.jsonl.sqlite3
+- Change: Share completed Phase 1 draft score cache and Mahir shard checkpoint with Mahika
+- Reason: Supply saved verdicts and candidate transcripts for selector development
+- Validation: SQLite integrity checks passed, verdict counts match published audit, shard hash matches provenance, and 5625 completed calls are present.
