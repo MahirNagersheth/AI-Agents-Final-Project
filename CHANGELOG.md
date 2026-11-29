@@ -322,3 +322,20 @@ not been retroactively attributed to an assistant.
 - Change: Share completed Phase 1 draft score cache and Mahir shard checkpoint with Mahika
 - Reason: Supply saved verdicts and candidate transcripts for selector development
 - Validation: SQLite integrity checks passed, verdict counts match published audit, shard hash matches provenance, and 5625 completed calls are present.
+## 2026-11-28T23:22:46-05:00 — Mahika
+
+- Entry ID: f4d0d22a-3c1d-486d-9621-aa1c5330ca51
+- Assistant: Codex
+- Files: analysis/train_version_selector.py
+- Change: Add a task-held-out selector for consecutive coding-agent drafts
+- Reason: Measure whether draft selection preserves passing solutions after revision
+- Validation: Syntax check passed; selector ran on available checkpoints; trained 0 held-out folds
+
+## 2026-11-28T23:32:15-05:00 — Mahika
+
+- Entry ID: 78a18354-97a8-4187-bd1c-3107643afcb8
+- Assistant: Codex
+- Files: tasks/manager_worker_fresh20_candidate.json
+- Change: Select 20 fresh BigCodeBench candidates for the manager-worker comparison
+- Reason: Fix task selection before observing new model outcomes
+- Validation: Loaded 20 unique candidates with the checksum-pinned loader and verified zero overlap with prior local task IDs; sandbox eligibility checks remain pending
