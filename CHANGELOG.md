@@ -304,3 +304,12 @@ not been retroactively attributed to an assistant.
 - Change: Publish Mahir’s completed Phase 2 24k shard with manifest and summary
 - Reason: Share shard 1 with Mahika for full cohort analysis
 - Validation: Strict merge with Mahika shard verified all 480 expected cells under the frozen experiment ID. Four uncertain SAIL calls were retried during recovery. No calls remain pending.
+
+## 2026-11-28T20:57:34-05:00 — Mahir
+
+- Entry ID: d473bba6-9d91-47df-9147-db751d0a91ef
+- Assistant: Codex
+- Files: ANALYSIS.md, analysis/phase2, report/figures/phase2_budget.png
+- Change: Extend Mahika’s consolidated analysis with full 24k results, paired budget effects, delivery scope and a report figure
+- Reason: Reconcile completed studies against planned extensions and quantify budget recovery and peer access using both teammates’ published shards
+- Validation: Strict merges returned 480 cells per budget. Checked 30 paired tasks at every setting, regenerated statistics with the cohort bootstrap and rendered the figure.
