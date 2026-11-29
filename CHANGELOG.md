@@ -313,3 +313,12 @@ not been retroactively attributed to an assistant.
 - Change: Extend Mahika’s consolidated analysis with full 24k results, paired budget effects, delivery scope and a report figure
 - Reason: Reconcile completed studies against planned extensions and quantify budget recovery and peer access using both teammates’ published shards
 - Validation: Strict merges returned 480 cells per budget. Checked 30 paired tasks at every setting, regenerated statistics with the cohort bootstrap and rendered the figure.
+
+## 2026-11-28T23:38:24-05:00 — Mahir
+
+- Entry ID: c672ddef-c9fe-44c5-8f8f-056bb03dff66
+- Assistant: Codex
+- Files: results/draft-audit-cache.sqlite3, results/sweep-mahir.jsonl.sqlite3
+- Change: Share completed Phase 1 draft score cache and Mahir shard checkpoint with Mahika
+- Reason: Supply saved verdicts and candidate transcripts for selector development
+- Validation: SQLite integrity checks passed, verdict counts match published audit, shard hash matches provenance, and 5625 completed calls are present.
