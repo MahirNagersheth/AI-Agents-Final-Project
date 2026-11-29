@@ -313,3 +313,27 @@ not been retroactively attributed to an assistant.
 - Change: Extend Mahika’s consolidated analysis with full 24k results, paired budget effects, delivery scope and a report figure
 - Reason: Reconcile completed studies against planned extensions and quantify budget recovery and peer access using both teammates’ published shards
 - Validation: Strict merges returned 480 cells per budget. Checked 30 paired tasks at every setting, regenerated statistics with the cohort bootstrap and rendered the figure.
+
+
+## 2026-11-28T20: Mahika
+- H2 decomposability analysis: per-group coordinated-minus-ensemble accuracy gaps with within-group bootstrap CIs, plus a bootstrap CI on the difference-of-gaps (interaction), at 6k and 24k. No new model calls. Adds scripts/analyze_h2.py.
+
+
+
+## 2026-11-28T21:49:03-05:00 — Mahika
+
+- Entry ID: e59f97cf-a524-4faf-a40c-1887fb924835
+- Assistant: Claude
+- Files: scripts/analyze_cohort.py, results/phase2-6k-combined.jsonl, results/phase2-6k-combined.summary.txt, ANALYSIS.md
+- Change: Merged the two 6k Phase 2 shards into a 30-task cohort after verifying identical manifests; added per-task bootstrap 95% CIs and paired coordinated-minus-ensemble and coordinated-minus-independent_revision accuracy deltas to analyze_cohort.py; wrote a consolidated ANALYSIS.md.
+- Reason: Needed report-grade full-cohort 6k accuracy with confidence intervals and a single findings record; the merge required manifest-identity verification to avoid combining mismatched shards.
+- Validation: Confirmed manifest field match and disjoint task coverage (overlap 0, union 30, grid identical, budget 6000/6000); syntax-checked and smoke-tested the updated analyzer. No new model calls.
+
+## 2026-11-28T21:49:25-05:00 — Mahika
+
+- Entry ID: 360fa098-38ca-40a7-ba6e-bde829670589
+- Assistant: Claude
+- Files: scripts/analyze_h2.py, results/phase2-6k-h2.txt, results/phase2-24k-h2.txt, results/phase2-24k-combined.jsonl, results/phase2-24k-combined.summary.txt
+- Change: Added H2 decomposability-interaction analysis: per-group (14 decomposable / 16 monolithic) coordinated-minus-ensemble pass gaps with within-group bootstrap CIs, plus a bootstrap CI on the difference-of-gaps, at 6k and 24k; verified and merged the 24k shards into a 30-task cohort.
+- Reason: Tests whether task decomposability modulates the coordination penalty (H2), reusing existing runs so no paid API calls.
+- Validation: Verified 24k manifest identity and disjoint coverage (overlap 0, union 30, budget 24000/24000); smoke-tested analyze_h2.py on synthetic data with a known interaction. Result is a null interaction (all CIs include zero) with the coordination penalty individually significant in both strata. No new model calls.
