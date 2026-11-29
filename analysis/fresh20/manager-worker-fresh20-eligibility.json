@@ -1,0 +1,376 @@
+{
+  "manifest_sha256": "4d33a0b5acf7f18ffed1a0d30b6aa271a9640361317895a62a1e553ffae63021",
+  "executor": {
+    "backend": "docker",
+    "image_id": "sha256:5960fc9a5ef03bf6aacb22a249fc53d567c523aed351d76f509980406e0b3db9"
+  },
+  "references": [
+    {
+      "task_id": "BigCodeBench/527",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 2.4586223180085653,
+        "tests_run": 6,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 1.0005591759982053,
+        "tests_run": 6,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/843",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 0.29417578999709804,
+        "tests_run": 5,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.3495751510054106,
+        "tests_run": 5,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/962",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 0.39530084500438534,
+        "tests_run": 8,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.2964605410088552,
+        "tests_run": 8,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/1058",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 1.954179367996403,
+        "tests_run": 5,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.9017333079973469,
+        "tests_run": 5,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/101",
+      "reference": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 1.503368745004991,
+        "tests_run": 4,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.8505328669998562,
+        "tests_run": 4,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/882",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 0.7525258999958169,
+        "tests_run": 5,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.7011931820015889,
+        "tests_run": 5,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/807",
+      "reference": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 1.050528331004898,
+        "tests_run": 5,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.4957323870039545,
+        "tests_run": 5,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/286",
+      "reference": {
+        "passed": false,
+        "status": "infrastructure_failure",
+        "tests_run": 0,
+        "detail": "Evaluator dependency or test-definition failure: dependency_error"
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "not_run"
+      }
+    },
+    {
+      "task_id": "BigCodeBench/465",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 0.5458567190071335,
+        "tests_run": 6,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.4968344079970848,
+        "tests_run": 6,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/314",
+      "reference": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.4495632129983278,
+        "tests_run": 5,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.40088222701160703,
+        "tests_run": 5,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/65",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 1.0507314009882975,
+        "tests_run": 5,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.29462888100533746,
+        "tests_run": 5,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/1045",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 0.5456932499946561,
+        "tests_run": 5,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.5457824990007794,
+        "tests_run": 5,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/474",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 1.4522424760070862,
+        "tests_run": 12,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.7981547259987565,
+        "tests_run": 12,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/628",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 0.8526865679887123,
+        "tests_run": 5,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.294017950000125,
+        "tests_run": 5,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/209",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 0.897800250997534,
+        "tests_run": 5,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.29476192699803505,
+        "tests_run": 5,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/1005",
+      "reference": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.39701179100666195,
+        "tests_run": 5,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.294907745992532,
+        "tests_run": 5,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/328",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 0.29472031400655396,
+        "tests_run": 5,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.2936446090025129,
+        "tests_run": 5,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/520",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 0.8464560819993494,
+        "tests_run": 11,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.7959185740037356,
+        "tests_run": 11,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/976",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 1.3533727699978044,
+        "tests_run": 5,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.6472342790075345,
+        "tests_run": 5,
+        "detail": ""
+      }
+    },
+    {
+      "task_id": "BigCodeBench/333",
+      "reference": {
+        "passed": true,
+        "status": "passed",
+        "elapsed_s": 0.2938362779968884,
+        "tests_run": 5,
+        "detail": ""
+      },
+      "negative_control": {
+        "passed": false,
+        "status": "test_failure",
+        "elapsed_s": 0.3462078489974374,
+        "tests_run": 5,
+        "detail": ""
+      }
+    }
+  ],
+  "isolation_checks": {
+    "nonroot_readonly": {
+      "passed": true,
+      "status": "passed",
+      "elapsed_s": 0.2942511980072595,
+      "tests_run": 1,
+      "detail": ""
+    },
+    "network": {
+      "passed": true,
+      "status": "passed",
+      "elapsed_s": 0.29362015100196004,
+      "tests_run": 1,
+      "detail": ""
+    },
+    "environment": {
+      "passed": true,
+      "status": "passed",
+      "elapsed_s": 0.2939135180058656,
+      "tests_run": 1,
+      "detail": ""
+    }
+  },
+  "timeout": {
+    "passed": false,
+    "status": "timeout",
+    "elapsed_s": 2.080921340995701,
+    "tests_run": 0,
+    "detail": ""
+  },
+  "passed": false
+}

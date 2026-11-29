@@ -1,0 +1,51 @@
+{
+  "dataset": "bigcode/bigcodebench",
+  "version": "v0.1.1",
+  "source": "https://github.com/bigcode-project/bigcodebench-annotation/releases/download/v0.1.1/BigCodeBench.jsonl.gz",
+  "data_file": "../results/datasets/manager_worker_fresh20_v011.jsonl",
+  "sha256": "c56ccb39ad0b7bce6380d1a0c439b8b03bd7e53cf045d31b149f633f0085c8f6",
+  "prompt_mode": "instruct",
+  "task_ids": [
+    "BigCodeBench/709"
+  ],
+  "decomposability": {},
+  "selection_status": "Reserve candidate at draw position 26",
+  "selection_protocol": {
+    "seed": "cmu-11768-manager-worker-fresh20-v1",
+    "ordering": "ascending SHA256(seed|task_id)",
+    "excluded_prior_task_ids": [
+      "BigCodeBench/0",
+      "BigCodeBench/1",
+      "BigCodeBench/10",
+      "BigCodeBench/11",
+      "BigCodeBench/116",
+      "BigCodeBench/117",
+      "BigCodeBench/12",
+      "BigCodeBench/124",
+      "BigCodeBench/13",
+      "BigCodeBench/14",
+      "BigCodeBench/15",
+      "BigCodeBench/193",
+      "BigCodeBench/2",
+      "BigCodeBench/267",
+      "BigCodeBench/3",
+      "BigCodeBench/39",
+      "BigCodeBench/4",
+      "BigCodeBench/42",
+      "BigCodeBench/5",
+      "BigCodeBench/6",
+      "BigCodeBench/61",
+      "BigCodeBench/66",
+      "BigCodeBench/7",
+      "BigCodeBench/72",
+      "BigCodeBench/73",
+      "BigCodeBench/77",
+      "BigCodeBench/8",
+      "BigCodeBench/85",
+      "BigCodeBench/9",
+      "BigCodeBench/99"
+    ],
+    "eligible_count": 1110,
+    "selection_status": "candidate cohort pending reference and negative-control checks"
+  }
+}

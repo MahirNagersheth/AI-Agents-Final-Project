@@ -379,3 +379,12 @@ not been retroactively attributed to an assistant.
 - Change: Share completed Phase 1 draft score cache and Mahir shard checkpoint with Mahika
 - Reason: Supply saved verdicts and candidate transcripts for selector development
 - Validation: SQLite integrity checks passed, verdict counts match published audit, shard hash matches provenance, and 5625 completed calls are present.
+
+## 2026-11-29T12:54:56-05:00 — Mahika
+
+- Entry ID: c42d6bad-81e4-45bc-b40c-9bad1fbc594a
+- Assistant: Codex
+- Files: analysis/fresh20, tasks
+- Change: Prepare fresh cohort for independent decomposability labeling
+- Reason: Preserve screening evidence and give both reviewers the same 20 eligible prompts before generation
+- Validation: Selected 20 eligible tasks in seeded draw order using reference and negative controls in the pinned Docker image; human labels pending
