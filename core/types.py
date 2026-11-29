@@ -32,6 +32,7 @@ class Completion:
     raw: Any = None
     input_tokens: int | None = None
     finish_reason: str | None = None
+    call_id: str | None = None
 
 
 @dataclass

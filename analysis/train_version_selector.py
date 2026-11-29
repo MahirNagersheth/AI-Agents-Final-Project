@@ -150,7 +150,7 @@ def features(code):
     return np.array([parses, np.log1p(len(code)), np.log1p(len(code.splitlines()))])
 
 
-def evaluate(pairs):
+def evaluate(pairs, on_prediction=None):
     totals = Counter()
     trained_folds = 0
 
@@ -187,6 +187,8 @@ def evaluate(pairs):
             if selector is not None:
                 difference = features(new) - features(old)
                 choose_new = selector.decision_function([difference])[0] > 0
+                if on_prediction:
+                    on_prediction(held_out, old, new, old_pass, new_pass, choose_new)
                 totals["pairs_scored_by_trained_selector"] += 1
                 totals["selector_passes"] += int(new_pass if choose_new else old_pass)
                 totals["keep_old_on_same_scored_pairs"] += int(old_pass)

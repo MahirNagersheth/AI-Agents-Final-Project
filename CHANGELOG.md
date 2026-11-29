@@ -339,3 +339,12 @@ not been retroactively attributed to an assistant.
 - Change: Select 20 fresh BigCodeBench candidates for the manager-worker comparison
 - Reason: Fix task selection before observing new model outcomes
 - Validation: Loaded 20 unique candidates with the checksum-pinned loader and verified zero overlap with prior local task IDs; sandbox eligibility checks remain pending
+
+## 2026-11-28T23:51:12-05:00 — Mahir
+
+- Entry ID: 2205477e-76f4-4445-8114-9e55a7217d5f
+- Assistant: Codex
+- Files: agents/reviewed.py, agents/__init__.py, core/config.py, core/types.py, eval/harness.py, eval/shards.py, providers/checkpoints.py, providers/router.py, tests/test_reviewed.py, tasks/reviewed_calibration.json, research/REVIEWED_CALIBRATION.md, analysis/train_version_selector.py, analysis/selector_review, results/reviewed-calibration-final.jsonl, results/reviewed-calibration-final.jsonl.manifest.json, results/reviewed-calibration-traces.jsonl
+- Change: Implement reviewed single and concurrent manager team, publish paired live calibration traces, and independently evaluate the offline selector with baselines and examples
+- Reason: Enable a matched 24k comparison and joint trace review before fresh-task generation; measure selector value against keeping the original
+- Validation: 46 tests passed, stub resume retained 24 calls across six cells, four real calibration cells verified against 16 checkpointed calls, held-out selector analysis covered all 30 tasks, and all seven repairs plus 40 sampled controls were exported.

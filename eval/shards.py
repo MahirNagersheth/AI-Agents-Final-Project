@@ -3,13 +3,14 @@ import json
 import hashlib
 from pathlib import Path
 from providers.checkpoints import digest
+from core.config import FIXED_N
 from eval.metrics import load_results, validate_rows
 
 
 def expected_cells(manifest):
     grid=manifest['grid']
     return {(t['id'],c,n,s) for t in manifest['tasks'] for c in grid['conditions']
-            for n in grid['n_values'] if c != 'single' or n == 1 for s in grid['seeds']}
+            for n in grid['n_values'] if FIXED_N.get(c,n) == n for s in grid['seeds']}
 
 
 def merge_shards(paths, output, allow_partial=False):
