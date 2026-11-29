@@ -259,6 +259,7 @@ not been retroactively attributed to an assistant.
 - Change: Correct latency clarification attribution: authored by Mahika, relayed by Mahir
 - Reason: Mahir clarified the source of the message; the previous document incorrectly credited him. Entry 36989a5d-b348-4e6c-b696-1c47bf58a413 records incorporation in Mahir session, not authorship of the clarification.
 - Validation: Checked attribution text; documentation only, no experiment or result changes
+
 ## 2026-11-28T13:37:21-05:00 — Mahir
 
 - Entry ID: 4f9cbcb7-6d0b-43c6-9267-750bebdabf84
@@ -352,8 +353,6 @@ not been retroactively attributed to an assistant.
 ## 2026-11-28T20: Mahika
 - H2 decomposability analysis: per-group coordinated-minus-ensemble accuracy gaps with within-group bootstrap CIs, plus a bootstrap CI on the difference-of-gaps (interaction), at 6k and 24k. No new model calls. Adds scripts/analyze_h2.py.
 
-
-
 ## 2026-11-28T21:49:03-05:00 — Mahika
 
 - Entry ID: e59f97cf-a524-4faf-a40c-1887fb924835
@@ -371,6 +370,7 @@ not been retroactively attributed to an assistant.
 - Change: Added H2 decomposability-interaction analysis: per-group (14 decomposable / 16 monolithic) coordinated-minus-ensemble pass gaps with within-group bootstrap CIs, plus a bootstrap CI on the difference-of-gaps, at 6k and 24k; verified and merged the 24k shards into a 30-task cohort.
 - Reason: Tests whether task decomposability modulates the coordination penalty (H2), reusing existing runs so no paid API calls.
 - Validation: Verified 24k manifest identity and disjoint coverage (overlap 0, union 30, budget 24000/24000); smoke-tested analyze_h2.py on synthetic data with a known interaction. Result is a null interaction (all CIs include zero) with the coordination penalty individually significant in both strata. No new model calls.
+
 ## 2026-11-28T23:38:24-05:00 — Mahir
 
 - Entry ID: c672ddef-c9fe-44c5-8f8f-056bb03dff66
@@ -379,3 +379,66 @@ not been retroactively attributed to an assistant.
 - Change: Share completed Phase 1 draft score cache and Mahir shard checkpoint with Mahika
 - Reason: Supply saved verdicts and candidate transcripts for selector development
 - Validation: SQLite integrity checks passed, verdict counts match published audit, shard hash matches provenance, and 5625 completed calls are present.
+
+## 2026-11-28T23:51:12-05:00 — Mahir
+
+- Entry ID: 2205477e-76f4-4445-8114-9e55a7217d5f
+- Assistant: Codex
+- Files: agents/reviewed.py, agents/__init__.py, core/config.py, core/types.py, eval/harness.py, eval/shards.py, providers/checkpoints.py, providers/router.py, tests/test_reviewed.py, tasks/reviewed_calibration.json, research/REVIEWED_CALIBRATION.md, analysis/train_version_selector.py, analysis/selector_review, results/reviewed-calibration-final.jsonl, results/reviewed-calibration-final.jsonl.manifest.json, results/reviewed-calibration-traces.jsonl
+- Change: Implement reviewed single and concurrent manager team, publish paired live calibration traces, and independently evaluate the offline selector with baselines and examples
+- Reason: Enable a matched 24k comparison and joint trace review before fresh-task generation; measure selector value against keeping the original
+- Validation: 46 tests passed, stub resume retained 24 calls across six cells, four real calibration cells verified against 16 checkpointed calls, held-out selector analysis covered all 30 tasks, and all seven repairs plus 40 sampled controls were exported.
+
+## 2026-11-29T00:06:34-05:00 — Mahir
+
+- Entry ID: 8fb0bea9-3e0c-4843-ad9a-996b1514a33c
+- Assistant: Codex
+- Files: agents/reviewed.py, tests/test_reviewed.py, scripts/score_review_versions.py, research/REVIEWED_CALIBRATION.md, results/reviewed-prose-v2.jsonl, results/reviewed-prose-v2.jsonl.manifest.json, results/reviewed-prose-traces.jsonl, results/reviewed-prose-verdicts.jsonl, results/reviewed-scoped.jsonl, results/reviewed-scoped.jsonl.manifest.json, results/reviewed-scoped-traces.jsonl, results/reviewed-scoped-verdicts.jsonl
+- Change: Calibrated manager delegation and worker helper scope, exported both program versions and call traces, and added an offline paired Docker scorer.
+- Reason: Workers initially repeated the entire task. Explicit helper ownership makes delegation inspectable and preserves both versions for independent offline selection.
+- Validation: 46 tests passed. Both complete two-task runs saved four cells and 16 calls apiece. Offline Docker reproduced all eight final verdicts across runs. Final traces linked all three worker responses into each integration; all six workers supplied helpers. Candidate snapshot checksum verified and zero overlap with the prior 30.
+
+## 2026-11-29T13:16:45-05:00 — Mahir
+
+- Entry ID: 3aeaa7fb-1a7a-4a68-bb67-33b7a430b21e
+- Assistant: Codex
+- Files: research/FRESH20_GRID.md, CHANGELOG.md
+- Change: Proposed the 40-cell fresh-task grid for sign-off, documented alternating ten-task shards, and synchronized PR 13 with the newly merged main branch.
+- Reason: Fix the primary comparison and shared configuration before inspecting fresh outcomes, and preserve independent labels until both teammates review them.
+- Validation: Verified 20 source IDs against reference and negative-control verdicts; harness expected-cell expansion yielded 40 cells, two disjoint shards of 20 cells and complete coverage. Preserved both sets of historical log entries. Calibrated agents, core, eval, providers and tasks unchanged. All 46 tests passed; no fresh generation.
+
+## 2026-11-29T12:54:56-05:00 — Mahika
+
+- Entry ID: c42d6bad-81e4-45bc-b40c-9bad1fbc594a
+- Assistant: Codex
+- Files: analysis/fresh20, tasks
+- Change: Prepare fresh cohort for independent decomposability labeling
+- Reason: Preserve screening evidence and give both reviewers the same 20 eligible prompts before generation
+- Validation: Selected 20 eligible tasks in seeded draw order using reference and negative controls in the pinned Docker image; human labels pending
+
+## 2026-11-29T13:25:54-05:00 — Mahika
+
+- Entry ID: b43ffd08-1f19-4d7a-843d-cb5e2c8079f7
+- Assistant: Codex
+- Files: analysis/fresh20/fresh20_labels_Mahika.csv
+- Change: Record Mahika's initial Codex-assisted fresh-task labels
+- Reason: Preserve annotations before comparison with Mahir
+- Validation: Verified all 20 rows contain a label and reason
+
+## 2026-11-29T13:38:58-05:00 — Mahika
+
+- Entry ID: ec4fe5b3-2f91-4189-b5ca-1acbefdae1e1
+- Assistant: Codex
+- Files: tasks/manager_worker_fresh20_frozen.json
+- Change: Freeze the 20-task manager-worker cohort and reconciled labels
+- Reason: Fix task order and labels before fresh generation while preserving both initial sheets
+- Validation: Checked 20 matching IDs and prompts, planned shard order, 19/20 initial agreement, and the sole reconciled label on task 130
+
+## 2026-11-29T13:45:54-05:00 — Mahir
+
+- Entry ID: b0e17e60-e13d-4e61-8149-9f3af7b1d85c
+- Assistant: Codex
+- Files: CHANGELOG.md, analysis/fresh20/fresh20_labels_Mahir.csv
+- Change: Integrated fresh cohort and scoped helpers, restoring the populated Mahir CSV from the commit named in the annotation record.
+- Reason: The cohort branch retained a blank Mahir template; the restored file matches the existing manifest checksum.
+- Validation: Both CSV checksums, 19/20 initial agreement, reconciled task 130, 14/6 strata, eligibility order, disjoint 10/10 task shards, 46 tests passed.

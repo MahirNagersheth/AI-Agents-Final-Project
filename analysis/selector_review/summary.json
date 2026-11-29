@@ -1,0 +1,55 @@
+{
+  "tasks_with_labeled_pairs": 30,
+  "trained_folds": 30,
+  "counts": {
+    "unique_ordered_pairs": 4647,
+    "keep_old_passes": 790,
+    "take_new_passes": 592,
+    "either_version_passes": 797,
+    "revision_broke_solution": 205,
+    "revision_repaired_solution": 7,
+    "pairs_scored_by_trained_selector": 4647,
+    "selector_passes": 788,
+    "keep_old_on_same_scored_pairs": 790,
+    "take_new_on_same_scored_pairs": 592
+  },
+  "coverage": {
+    "observed_transitions": 5580,
+    "transitions_with_both_verdicts": 5580
+  },
+  "totals": {
+    "selector": 788,
+    "syntax": 779,
+    "old": 790,
+    "new": 592
+  },
+  "task_mean": {
+    "selector": 0.16164966654167312,
+    "syntax": 0.1590484850918708,
+    "old": 0.16199784237046666,
+    "new": 0.12005278466140754
+  },
+  "paired": {
+    "old": {
+      "diff": -0.0003481758287935399,
+      "lo": -0.0017964071856287455,
+      "hi": 0.0007518796992481258,
+      "n": 30,
+      "sig": false
+    },
+    "new": {
+      "diff": 0.04159688188026558,
+      "lo": 0.019165542374336163,
+      "hi": 0.06649297714250779,
+      "n": 30,
+      "sig": true
+    },
+    "syntax": {
+      "diff": 0.0026011814498023375,
+      "lo": -0.0018662711654925243,
+      "hi": 0.008481899488273834,
+      "n": 30,
+      "sig": false
+    }
+  }
+}

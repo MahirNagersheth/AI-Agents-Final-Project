@@ -1,0 +1,31 @@
+{
+  "dataset": "team-frozen-bigcodebench",
+  "version": "mahika-snapshot-32b5135",
+  "source": "Git commit 32b5135; upstream version claimed v0.1.2, not independently verified",
+  "data_file": "bigcodebench_frozen.json",
+  "sha256": "dc6bbd785cff709d31200f5c7e54bdba1ec1671e730c1e9c120870950868c1ed",
+  "prompt_mode": "instruct",
+  "task_ids": [
+    "BigCodeBench/2",
+    "BigCodeBench/39"
+  ],
+  "decomposability": {
+    "BigCodeBench/2": {
+      "value": true,
+      "reason": "Per-letter random lists and means are independent before the final ranking."
+    },
+    "BigCodeBench/39": {
+      "value": true,
+      "reason": "Row means and per-row tests form independently checkable outputs combined in the plot."
+    }
+  },
+  "selection_status": "FROZEN: 30-task primary cohort; approved draft labels retained unchanged",
+  "annotation_method": "Codex for Mahir, November 26; original pilot labels retained. Pilot aggregate outcomes already known; no new-task model outcomes reviewed. Not independent human sign-off.",
+  "freeze": {
+    "date": "2026-11-27",
+    "approval": "Mahika reported label approval; Mahir requested freezing this approved draft in the shared conversation.",
+    "draft_sha256": "a9840ef811b511b6cb6ac6a22638ac35d8c137bfba752b6991a93acf6184567b",
+    "task6_policy": "Retain published tests in primary; separate sensitivity analysis excluding BigCodeBench/6; disclose post-pilot fixture diagnosis.",
+    "outcome_disclosure": "Pilot outcomes already known; prior pilot labels retained. No new-task model outcomes used to choose labels."
+  }
+}

@@ -1,7 +1,11 @@
 """Condition registry. The harness looks a condition up by name here."""
 from agents import single, ensemble, coordinated, manager_worker, independent_revision
 
+from functools import partial
+from agents import reviewed
+
 REGISTRY = {
+    **{name: partial(reviewed.solve, condition=name) for name in reviewed.STAGES},
     "single": single.solve,
     "ensemble": ensemble.solve,
     "coordinated": coordinated.solve,

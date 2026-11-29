@@ -140,7 +140,7 @@ class Session:
             if row and row['state'] == 'done':
                 self.replayed = True
                 saved = json.loads(row['response'])
-                return Completion(**saved, raw={'checkpoint': True, 'call_id': call_id})
+                return Completion(**saved, call_id=call_id, raw={'checkpoint': True, 'call_id': call_id})
             if row and row['state'] == 'pending':
                 raise RecoveryRequired(f'Uncertain call {call_id}; inspect and explicitly authorize retry')
             db.execute('INSERT OR REPLACE INTO calls VALUES (?,?,?,?,?,?,?,?)',
@@ -170,6 +170,7 @@ class Session:
                     db.execute("UPDATE calls SET state='done', response=? WHERE id=?",
                                (json.dumps(saved), call_id))
                 self.store.event('completed', call_id, account.owner)
+                response.call_id = call_id
                 return response
             except Exception as exc:
                 quota = exhausted(exc)

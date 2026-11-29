@@ -29,6 +29,9 @@ def _stub_generate(prompt: str, *, seed: int, max_tokens: int) -> Completion:
     h = int(hashlib.sha256(f"{prompt}|{seed}".encode()).hexdigest(), 16)
     # The task loader puts a hidden "#REF:\n<code>" block in the stub prompt.
     ref = ""
+    if prompt.endswith('Return exactly three distinct nonempty assignment strings as JSON: ["first assignment", "second assignment", "third assignment"].'):
+        return Completion(text='["Implement input handling","Implement core computation","Handle output formatting"]',
+                          output_tokens=min(max_tokens, 20), latency_s=0.001)
     if "#REF:" in prompt:
         # take the LAST reference block, bounded by #ENDREF, so peer text in a
         # revision prompt does not leak into the extracted solution

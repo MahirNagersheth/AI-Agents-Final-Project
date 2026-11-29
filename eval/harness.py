@@ -78,8 +78,11 @@ def run(tasks, conditions, n_values, seeds, *, provider=None,
         raise ValueError('Seeds must be integers')
     if any(cond not in config.CONDITION_CHOICES for cond in conditions):
         raise ValueError('Managed harness supports only the three primary conditions')
-    if 'single' in conditions and 1 not in n_values:
-        raise ValueError('Include N=1 to evaluate the single baseline')
+    for cond in conditions:
+        if cond in config.FIXED_N and config.FIXED_N[cond] not in n_values:
+            raise ValueError(f'Include N={config.FIXED_N[cond]} for {cond}')
+        if cond in ('strong_single', 'manager_team') and budget != 24000:
+            raise ValueError('Reviewed conditions require budget 24000')
     for cond in conditions:
         for n in n_values:
             calls = n * (ROUNDS + 1) if cond in ('coordinated', 'independent_revision') else (1 if cond == 'single' else n)
@@ -118,7 +121,7 @@ def run(tasks, conditions, n_values, seeds, *, provider=None,
                     solve = REGISTRY[cond]
                     for seed in seeds:
                         for n in n_values:
-                            if cond == 'single' and n != 1:
+                            if config.FIXED_N.get(cond, n) != n:
                                 continue
                             with session.cell([task.id, cond, n, seed]) as cell:
                                 with store.connect() as db:
