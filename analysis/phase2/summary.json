@@ -1,0 +1,641 @@
+{
+  "6": {
+    "merge": {
+      "experiment_id": "c75175a8e59540792588a5b0b7d71c68c90e1d92631a7c110e913d7147adae2f",
+      "complete": true,
+      "cells": 480,
+      "expected_cells": 480,
+      "missing_cells": [],
+      "inputs": [
+        {
+          "name": "phase2-6k-mahir.jsonl",
+          "sha256": "79c1b4411cdcced473b9d7fb067c49b47107abfabea1a2ca47ae0c8f8a9aa8f5"
+        },
+        {
+          "name": "phase2-6k-mahika.jsonl",
+          "sha256": "d7cb77d77841cf61adcdee5fae4b4bcf971f17114997a5177bde31a53c234761"
+        }
+      ]
+    },
+    "groups": {
+      "single@1": {
+        "passed": 13,
+        "truncated": 0,
+        "output": 358.03333333333336
+      },
+      "ensemble@1": {
+        "passed": 15,
+        "truncated": 0,
+        "output": 346.8666666666667
+      },
+      "ensemble@2": {
+        "passed": 16,
+        "truncated": 0,
+        "output": 699.9333333333333
+      },
+      "ensemble@4": {
+        "passed": 15,
+        "truncated": 0,
+        "output": 1403.4
+      },
+      "ensemble@8": {
+        "passed": 15,
+        "truncated": 0,
+        "output": 2804.6
+      },
+      "ensemble@16": {
+        "passed": 11,
+        "truncated": 15,
+        "output": 4937.6
+      },
+      "coordinated@1": {
+        "passed": 15,
+        "truncated": 0,
+        "output": 1169.8666666666666
+      },
+      "coordinated@2": {
+        "passed": 14,
+        "truncated": 0,
+        "output": 2422.766666666667
+      },
+      "coordinated@4": {
+        "passed": 10,
+        "truncated": 13,
+        "output": 4574.4
+      },
+      "coordinated@8": {
+        "passed": 2,
+        "truncated": 29,
+        "output": 5859.1
+      },
+      "coordinated@16": {
+        "passed": 0,
+        "truncated": 30,
+        "output": 5992.533333333334
+      },
+      "independent_revision@1": {
+        "passed": 15,
+        "truncated": 0,
+        "output": 1171.4
+      },
+      "independent_revision@2": {
+        "passed": 13,
+        "truncated": 0,
+        "output": 2311.266666666667
+      },
+      "independent_revision@4": {
+        "passed": 10,
+        "truncated": 12,
+        "output": 4470.5
+      },
+      "independent_revision@8": {
+        "passed": 3,
+        "truncated": 28,
+        "output": 5826.533333333334
+      },
+      "independent_revision@16": {
+        "passed": 0,
+        "truncated": 30,
+        "output": 5992.033333333334
+      }
+    }
+  },
+  "24": {
+    "merge": {
+      "experiment_id": "e7cd47ce554e3ae75f501983d8f9e31408ab656d3601d222e1b84824e08e081b",
+      "complete": true,
+      "cells": 480,
+      "expected_cells": 480,
+      "missing_cells": [],
+      "inputs": [
+        {
+          "name": "phase2-24k-mahir.jsonl",
+          "sha256": "7a77f9f6fb15416b2363c6363a303a7ab6af77477acb1ab4e529091336469587"
+        },
+        {
+          "name": "phase2-24k-mahika.jsonl",
+          "sha256": "459968cb459a932f38f1c9ad310a74fef0b09c0d2960197385b533eb0138b2f2"
+        }
+      ]
+    },
+    "groups": {
+      "single@1": {
+        "passed": 14,
+        "truncated": 0,
+        "output": 348.76666666666665
+      },
+      "ensemble@1": {
+        "passed": 15,
+        "truncated": 0,
+        "output": 360.6
+      },
+      "ensemble@2": {
+        "passed": 16,
+        "truncated": 0,
+        "output": 696.6333333333333
+      },
+      "ensemble@4": {
+        "passed": 14,
+        "truncated": 0,
+        "output": 1402.3333333333333
+      },
+      "ensemble@8": {
+        "passed": 15,
+        "truncated": 0,
+        "output": 2794.0
+      },
+      "ensemble@16": {
+        "passed": 15,
+        "truncated": 0,
+        "output": 5593.366666666667
+      },
+      "coordinated@1": {
+        "passed": 13,
+        "truncated": 0,
+        "output": 1172.4333333333334
+      },
+      "coordinated@2": {
+        "passed": 15,
+        "truncated": 0,
+        "output": 2392.5666666666666
+      },
+      "coordinated@4": {
+        "passed": 14,
+        "truncated": 0,
+        "output": 4890.133333333333
+      },
+      "coordinated@8": {
+        "passed": 15,
+        "truncated": 0,
+        "output": 10019.2
+      },
+      "coordinated@16": {
+        "passed": 9,
+        "truncated": 19,
+        "output": 18934.733333333334
+      },
+      "independent_revision@1": {
+        "passed": 14,
+        "truncated": 0,
+        "output": 1190.1666666666667
+      },
+      "independent_revision@2": {
+        "passed": 16,
+        "truncated": 0,
+        "output": 2347.6666666666665
+      },
+      "independent_revision@4": {
+        "passed": 14,
+        "truncated": 0,
+        "output": 4663.666666666667
+      },
+      "independent_revision@8": {
+        "passed": 13,
+        "truncated": 0,
+        "output": 9372.533333333333
+      },
+      "independent_revision@16": {
+        "passed": 11,
+        "truncated": 13,
+        "output": 17728.833333333332
+      }
+    }
+  },
+  "paired": {
+    "6k N=1 peer minus single": {
+      "diff": 0.06666666666666667,
+      "lo": 0,
+      "hi": 0.16666666666666666,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": 0.14285714285714285,
+        "False": 0.0
+      }
+    },
+    "6k N=1 peer minus ensemble": {
+      "diff": 0,
+      "lo": -0.1,
+      "hi": 0.1,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": 0.0,
+        "False": 0.0
+      }
+    },
+    "6k N=1 peer minus independent_revision": {
+      "diff": 0,
+      "lo": -0.1,
+      "hi": 0.1,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": 0.0,
+        "False": 0.0
+      }
+    },
+    "24k N=1 peer minus single": {
+      "diff": -0.03333333333333333,
+      "lo": -0.1,
+      "hi": 0,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": -0.07142857142857142,
+        "False": 0.0
+      }
+    },
+    "24k N=1 peer minus ensemble": {
+      "diff": -0.06666666666666667,
+      "lo": -0.16666666666666666,
+      "hi": 0,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": -0.14285714285714285,
+        "False": 0.0
+      }
+    },
+    "24k N=1 peer minus independent_revision": {
+      "diff": -0.03333333333333333,
+      "lo": -0.1,
+      "hi": 0,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": -0.07142857142857142,
+        "False": 0.0
+      }
+    },
+    "coordinated N=1 24k minus 6k": {
+      "diff": -0.06666666666666667,
+      "lo": -0.16666666666666666,
+      "hi": 0,
+      "n": 30,
+      "sig": false
+    },
+    "independent_revision N=1 24k minus 6k": {
+      "diff": -0.03333333333333333,
+      "lo": -0.1,
+      "hi": 0,
+      "n": 30,
+      "sig": false
+    },
+    "ensemble N=1 24k minus 6k": {
+      "diff": 0,
+      "lo": 0,
+      "hi": 0,
+      "n": 30,
+      "sig": false
+    },
+    "6k N=2 peer minus single": {
+      "diff": 0.03333333333333333,
+      "lo": 0,
+      "hi": 0.1,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": 0.07142857142857142,
+        "False": 0.0
+      }
+    },
+    "6k N=2 peer minus ensemble": {
+      "diff": -0.06666666666666667,
+      "lo": -0.16666666666666666,
+      "hi": 0,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": -0.07142857142857142,
+        "False": -0.0625
+      }
+    },
+    "6k N=2 peer minus independent_revision": {
+      "diff": 0.03333333333333333,
+      "lo": 0,
+      "hi": 0.1,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": 0.07142857142857142,
+        "False": 0.0
+      }
+    },
+    "24k N=2 peer minus single": {
+      "diff": 0.03333333333333333,
+      "lo": -0.06666666666666667,
+      "hi": 0.16666666666666666,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": 0.07142857142857142,
+        "False": 0.0
+      }
+    },
+    "24k N=2 peer minus ensemble": {
+      "diff": -0.03333333333333333,
+      "lo": -0.13333333333333333,
+      "hi": 0.06666666666666667,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": 0.0,
+        "False": -0.0625
+      }
+    },
+    "24k N=2 peer minus independent_revision": {
+      "diff": -0.03333333333333333,
+      "lo": -0.13333333333333333,
+      "hi": 0.06666666666666667,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": -0.07142857142857142,
+        "False": 0.0
+      }
+    },
+    "coordinated N=2 24k minus 6k": {
+      "diff": 0.03333333333333333,
+      "lo": 0,
+      "hi": 0.1,
+      "n": 30,
+      "sig": false
+    },
+    "independent_revision N=2 24k minus 6k": {
+      "diff": 0.1,
+      "lo": 0,
+      "hi": 0.23333333333333334,
+      "n": 30,
+      "sig": false
+    },
+    "ensemble N=2 24k minus 6k": {
+      "diff": 0,
+      "lo": 0,
+      "hi": 0,
+      "n": 30,
+      "sig": false
+    },
+    "6k N=4 peer minus single": {
+      "diff": -0.1,
+      "lo": -0.23333333333333334,
+      "hi": 0,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": -0.14285714285714285,
+        "False": -0.0625
+      }
+    },
+    "6k N=4 peer minus ensemble": {
+      "diff": -0.16666666666666666,
+      "lo": -0.3,
+      "hi": -0.03333333333333333,
+      "n": 30,
+      "sig": true,
+      "stratum_deltas": {
+        "True": -0.2857142857142857,
+        "False": -0.0625
+      }
+    },
+    "6k N=4 peer minus independent_revision": {
+      "diff": 0,
+      "lo": 0,
+      "hi": 0,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": 0.0,
+        "False": 0.0
+      }
+    },
+    "24k N=4 peer minus single": {
+      "diff": 0,
+      "lo": -0.1,
+      "hi": 0.1,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": 0.0,
+        "False": 0.0
+      }
+    },
+    "24k N=4 peer minus ensemble": {
+      "diff": 0,
+      "lo": -0.1,
+      "hi": 0.1,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": 0.0,
+        "False": 0.0
+      }
+    },
+    "24k N=4 peer minus independent_revision": {
+      "diff": 0,
+      "lo": 0,
+      "hi": 0,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": 0.0,
+        "False": 0.0
+      }
+    },
+    "coordinated N=4 24k minus 6k": {
+      "diff": 0.13333333333333333,
+      "lo": 0.03333333333333333,
+      "hi": 0.26666666666666666,
+      "n": 30,
+      "sig": true
+    },
+    "independent_revision N=4 24k minus 6k": {
+      "diff": 0.13333333333333333,
+      "lo": 0.03333333333333333,
+      "hi": 0.26666666666666666,
+      "n": 30,
+      "sig": true
+    },
+    "ensemble N=4 24k minus 6k": {
+      "diff": -0.03333333333333333,
+      "lo": -0.1,
+      "hi": 0,
+      "n": 30,
+      "sig": false
+    },
+    "6k N=8 peer minus single": {
+      "diff": -0.36666666666666664,
+      "lo": -0.5333333333333333,
+      "hi": -0.2,
+      "n": 30,
+      "sig": true,
+      "stratum_deltas": {
+        "True": -0.35714285714285715,
+        "False": -0.375
+      }
+    },
+    "6k N=8 peer minus ensemble": {
+      "diff": -0.43333333333333335,
+      "lo": -0.6,
+      "hi": -0.26666666666666666,
+      "n": 30,
+      "sig": true,
+      "stratum_deltas": {
+        "True": -0.42857142857142855,
+        "False": -0.4375
+      }
+    },
+    "6k N=8 peer minus independent_revision": {
+      "diff": -0.03333333333333333,
+      "lo": -0.16666666666666666,
+      "hi": 0.06666666666666667,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": 0.0,
+        "False": -0.0625
+      }
+    },
+    "24k N=8 peer minus single": {
+      "diff": 0.03333333333333333,
+      "lo": 0,
+      "hi": 0.1,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": 0.07142857142857142,
+        "False": 0.0
+      }
+    },
+    "24k N=8 peer minus ensemble": {
+      "diff": 0,
+      "lo": 0,
+      "hi": 0,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": 0.0,
+        "False": 0.0
+      }
+    },
+    "24k N=8 peer minus independent_revision": {
+      "diff": 0.06666666666666667,
+      "lo": 0,
+      "hi": 0.16666666666666666,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": 0.14285714285714285,
+        "False": 0.0
+      }
+    },
+    "coordinated N=8 24k minus 6k": {
+      "diff": 0.43333333333333335,
+      "lo": 0.26666666666666666,
+      "hi": 0.6,
+      "n": 30,
+      "sig": true
+    },
+    "independent_revision N=8 24k minus 6k": {
+      "diff": 0.3333333333333333,
+      "lo": 0.16666666666666666,
+      "hi": 0.5,
+      "n": 30,
+      "sig": true
+    },
+    "ensemble N=8 24k minus 6k": {
+      "diff": 0,
+      "lo": -0.1,
+      "hi": 0.1,
+      "n": 30,
+      "sig": false
+    },
+    "6k N=16 peer minus single": {
+      "diff": -0.43333333333333335,
+      "lo": -0.6,
+      "hi": -0.26666666666666666,
+      "n": 30,
+      "sig": true,
+      "stratum_deltas": {
+        "True": -0.42857142857142855,
+        "False": -0.4375
+      }
+    },
+    "6k N=16 peer minus ensemble": {
+      "diff": -0.36666666666666664,
+      "lo": -0.5333333333333333,
+      "hi": -0.2,
+      "n": 30,
+      "sig": true,
+      "stratum_deltas": {
+        "True": -0.35714285714285715,
+        "False": -0.375
+      }
+    },
+    "6k N=16 peer minus independent_revision": {
+      "diff": 0,
+      "lo": 0,
+      "hi": 0,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": 0.0,
+        "False": 0.0
+      }
+    },
+    "24k N=16 peer minus single": {
+      "diff": -0.16666666666666666,
+      "lo": -0.3,
+      "hi": -0.03333333333333333,
+      "n": 30,
+      "sig": true,
+      "stratum_deltas": {
+        "True": -0.21428571428571427,
+        "False": -0.125
+      }
+    },
+    "24k N=16 peer minus ensemble": {
+      "diff": -0.2,
+      "lo": -0.3333333333333333,
+      "hi": -0.06666666666666667,
+      "n": 30,
+      "sig": true,
+      "stratum_deltas": {
+        "True": -0.2857142857142857,
+        "False": -0.125
+      }
+    },
+    "24k N=16 peer minus independent_revision": {
+      "diff": -0.06666666666666667,
+      "lo": -0.16666666666666666,
+      "hi": 0,
+      "n": 30,
+      "sig": false,
+      "stratum_deltas": {
+        "True": -0.07142857142857142,
+        "False": -0.0625
+      }
+    },
+    "coordinated N=16 24k minus 6k": {
+      "diff": 0.3,
+      "lo": 0.13333333333333333,
+      "hi": 0.4666666666666667,
+      "n": 30,
+      "sig": true
+    },
+    "independent_revision N=16 24k minus 6k": {
+      "diff": 0.36666666666666664,
+      "lo": 0.2,
+      "hi": 0.5333333333333333,
+      "n": 30,
+      "sig": true
+    },
+    "ensemble N=16 24k minus 6k": {
+      "diff": 0.13333333333333333,
+      "lo": 0.03333333333333333,
+      "hi": 0.26666666666666666,
+      "n": 30,
+      "sig": true
+    }
+  }
+}
