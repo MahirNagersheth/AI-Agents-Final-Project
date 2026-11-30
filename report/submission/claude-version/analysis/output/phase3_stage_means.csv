@@ -1,0 +1,9 @@
+condition,stage,output_tokens,input_tokens
+manager_team,integrate,624.4,977.7
+manager_team,plan,279.4,350.8
+manager_team,review,489.3,917.2
+manager_team,worker1,146.7,374.4
+manager_team,worker2,130.3,376.8
+manager_team,worker3,169.2,377.8
+strong_single,draft,355.4,282.8
+strong_single,review,353.8,648.2

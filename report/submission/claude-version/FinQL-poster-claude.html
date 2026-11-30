@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>When Do Coding Agents Benefit from Coordination? Poster</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&amp;display=swap">
+<style>
+@page{size:4608px 3456px;margin:0}
+html,body{margin:0;background:#ffffff}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+x-dc{display:block}
+a{color:#1d5e9e}a:hover{color:#10131a}
+h1,h2,h3{text-wrap:balance}
+.svgt{font-family:Literata,Georgia,'Times New Roman',serif;fill:#10131a;font-variant-numeric:tabular-nums}
+.t22{font-size:22px}.t24{font-size:24px}.t26{font-size:26px}.t28{font-size:28px}.t34{font-size:34px}
+.b{font-weight:600}
+.mid{text-anchor:middle}.end{text-anchor:end}
+.sec{fill:#4a525c}.wht{fill:#ffffff}
+.halo{paint-order:stroke;stroke:#ffffff;stroke-width:8px;stroke-linejoin:round}
+.grid{stroke:#e3e7eb;stroke-width:2}
+.axis{stroke:#8a929c;stroke-width:2.5}
+.l-ens{stroke:#1d5e9e;stroke-width:5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.l-peer{stroke:#c1121f;stroke-width:5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.l-self{stroke:#b8860b;stroke-width:4;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.l-single{stroke:#6b7280;stroke-width:3;stroke-dasharray:14 10;fill:none}
+.ring{stroke:#ffffff;stroke-width:3}
+.m-self{stroke:#b8860b;stroke-width:4}
+.h-ens{stroke:#1d5e9e;stroke-width:3.5}
+.h-peer{stroke:#c1121f;stroke-width:3.5}
+.h-self{stroke:#b8860b;stroke-width:3.5}
+.h-single{stroke:#6b7280;stroke-width:3}
+.lead{stroke:#4a525c;stroke-width:2}
+.thr{stroke:#4a525c;stroke-width:2.5;stroke-dasharray:8 7}
+.conn{stroke:#c9cfd6;stroke-width:6;stroke-linecap:round}
+.brk{stroke:#8a929c;stroke-width:2.5}
+.ol{fill:none;stroke:#4a525c;stroke-width:3}
+.ink-ring{fill:none;stroke:#10131a;stroke-width:3}
+</style>
+</helmet>
+<div style="width: 4608px; height: 3456px; box-sizing: border-box; padding: 110px 128px 84px; display: flex; flex-direction: column; overflow: hidden; background: #ffffff; color: #10131a; font-family: Literata, Georgia, 'Times New Roman', serif">
+
+<header style="display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 120px; align-items: end; padding-bottom: 40px; border-bottom: 6px solid #10131a">
+<div style="display: flex; flex-direction: column; gap: 22px; min-width: 0">
+<h1 style="margin: 0; font-size: 132px; line-height: 1.04; font-weight: 600; letter-spacing: -0.02em">When Do Coding Agents Benefit from Coordination?</h1>
+<p style="margin: 0; font-size: 44px; line-height: 1.25; color: #4a525c">A fixed-budget study of peer revision and manager-led delegation on BigCodeBench</p>
+<p style="margin: 12px 0 0; max-width: 3050px; font-size: 54px; line-height: 1.28; font-weight: 500; text-wrap: balance">Not reliably, in anything we tested. A fixed budget split across more agents starved each call, and the model solved most tasks every time or never, leaving coordination little to add.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; text-align: right; font-size: 34px; line-height: 1.3; padding-bottom: 6px">
+<div style="font-weight: 600">Mahir Nagersheth (mnagersh)</div>
+<div style="font-weight: 600">Mahika Gunjkar (mgunjkar)</div>
+<div style="margin-top: 10px; font-size: 30px; color: #4a525c">Carnegie Mellon University</div>
+<div style="font-size: 30px; color: #4a525c">11-768 AI Agents, Fall 2026</div>
+</div>
+</header>
+
+<main style="flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1040px 2080px 1040px; column-gap: 96px; padding-top: 56px">
+
+<section style="display: flex; flex-direction: column; gap: 40px; min-width: 0">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 54px; line-height: 1.12; font-weight: 600; letter-spacing: -0.01em">One budget, split among N agents</h2>
+<p style="margin: 0; font-size: 33px; line-height: 1.42">Each system may write at most B output tokens per task. We vary the number of agents N and ask when coordination beats a single agent, and when it beats N agents working independently.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 30px; line-height: 1.38">
+<div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 20px; align-items: start">
+<svg width="64" height="30" viewBox="0 0 64 30" aria-hidden="true" style="margin-top: 6px"><line x1="2" y1="15" x2="62" y2="15" class="l-single"></line></svg>
+<div><strong>Single agent.</strong> One attempt with the whole budget.</div>
+</div>
+<div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 20px; align-items: start">
+<svg width="64" height="30" viewBox="0 0 64 30" aria-hidden="true" style="margin-top: 6px"><line x1="2" y1="15" x2="62" y2="15" class="l-ens"></line><circle cx="32" cy="15" r="9" fill="#1d5e9e"></circle></svg>
+<div><strong>Independent ensemble.</strong> N attempts in parallel, B/N tokens each. Submits the most common program (exact text match; ties go to the first).</div>
+</div>
+<div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 20px; align-items: start">
+<svg width="64" height="30" viewBox="0 0 64 30" aria-hidden="true" style="margin-top: 6px"><line x1="2" y1="15" x2="62" y2="15" class="l-peer"></line><rect x="23.5" y="6.5" width="17" height="17" fill="#c1121f" transform="rotate(45 32 15)"></rect></svg>
+<div><strong>Peer revision.</strong> N drafts, then two rounds in which every agent reads all drafts, critiques them and rewrites its own. Same vote. 3N calls, B/3N tokens each.</div>
+</div>
+<div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 20px; align-items: start">
+<svg width="64" height="30" viewBox="0 0 64 30" aria-hidden="true" style="margin-top: 6px"><line x1="2" y1="15" x2="62" y2="15" class="l-self"></line><rect x="24" y="7" width="16" height="16" fill="#ffffff" class="m-self"></rect></svg>
+<div><strong>Self-revision (control).</strong> The same schedule, but each agent sees only its own draft.</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 600">At B&#160;=&#160;6,000 and N&#160;=&#160;8, each call gets</h3>
+<svg viewBox="0 0 1040 312" width="1040" height="312" role="img" aria-label="Drawn to scale: the ensemble gets 8 calls of 750 tokens; peer revision gets 24 calls of 250 tokens across a draft and two rounds; a revision answer has a median of 400 tokens and at most 733.">
+<text x="0" y="46" class="svgt t28 b">Ensemble</text>
+<text x="0" y="76" class="svgt t24 sec">8 calls × 750</text>
+<rect x="230" y="20" width="96" height="56" fill="#1d5e9e"></rect>
+<rect x="330" y="20" width="96" height="56" fill="#1d5e9e"></rect>
+<rect x="430" y="20" width="96" height="56" fill="#1d5e9e"></rect>
+<rect x="530" y="20" width="96" height="56" fill="#1d5e9e"></rect>
+<rect x="630" y="20" width="96" height="56" fill="#1d5e9e"></rect>
+<rect x="730" y="20" width="96" height="56" fill="#1d5e9e"></rect>
+<rect x="830" y="20" width="96" height="56" fill="#1d5e9e"></rect>
+<rect x="930" y="20" width="96" height="56" fill="#1d5e9e"></rect>
+<text x="0" y="130" class="svgt t28 b">Peer revision</text>
+<text x="0" y="160" class="svgt t24 sec">24 calls × 250</text>
+<rect x="230" y="104" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="263.3" y="104" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="296.7" y="104" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="330" y="104" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="363.3" y="104" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="396.7" y="104" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="430" y="104" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="463.3" y="104" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="230" y="146" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="263.3" y="146" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="296.7" y="146" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="330" y="146" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="363.3" y="146" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="396.7" y="146" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="430" y="146" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="463.3" y="146" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="230" y="188" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="263.3" y="188" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="296.7" y="188" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="330" y="188" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="363.3" y="188" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="396.7" y="188" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="430" y="188" width="29.3" height="34" fill="#c1121f"></rect>
+<rect x="463.3" y="188" width="29.3" height="34" fill="#c1121f"></rect>
+<text x="512" y="129" class="svgt t22 sec">draft</text>
+<text x="512" y="171" class="svgt t22 sec">round 1</text>
+<text x="512" y="213" class="svgt t22 sec">round 2</text>
+<text x="0" y="272" class="svgt t28 b">Full answer</text>
+<text x="0" y="302" class="svgt t24 sec">same scale</text>
+<rect x="230" y="248" width="97.7" height="36" class="ol"></rect>
+<rect x="230" y="248" width="53.3" height="36" fill="#4a525c"></rect>
+<text x="346" y="275" class="svgt t24">revision answer: median 400, longest 733 tokens</text>
+</svg>
+<p style="margin: 0; font-size: 27px; line-height: 1.4; color: #4a525c">Drawn to scale. The same 6,000 tokens become 8 calls that each fit a whole answer, or 24 calls that mostly cannot. At 24k the same split gives each revision call 1,000.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 600">Data and scoring</h3>
+<table style="width: 100%; border-collapse: collapse; font-size: 27px; line-height: 1.3; font-variant-numeric: tabular-nums">
+<thead>
+<tr style="border-bottom: 2px solid #10131a">
+<th style="text-align: left; padding: 6px 12px 10px 0; font-weight: 600">Phase</th>
+<th style="text-align: left; padding: 6px 12px 10px 0; font-weight: 600">What varied</th>
+<th style="text-align: right; padding: 6px 12px 10px 0; font-weight: 600">Tasks × runs</th>
+<th style="text-align: right; padding: 6px 0 10px 0; font-weight: 600">Scored</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom: 2px solid #e3e7eb">
+<td style="padding: 9px 12px 9px 0">1</td>
+<td style="padding: 9px 12px 9px 0">Accuracy at 6k, N&#160;=&#160;1 to 16</td>
+<td style="padding: 9px 12px 9px 0; text-align: right">30 × 3</td>
+<td style="padding: 9px 0; text-align: right">990</td>
+</tr>
+<tr style="border-bottom: 2px solid #e3e7eb">
+<td style="padding: 9px 12px 9px 0">1</td>
+<td style="padding: 9px 12px 9px 0">Latency on one A100, 6k</td>
+<td style="padding: 9px 12px 9px 0; text-align: right">6 × 2</td>
+<td style="padding: 9px 0; text-align: right">132</td>
+</tr>
+<tr style="border-bottom: 2px solid #e3e7eb">
+<td style="padding: 9px 12px 9px 0">2</td>
+<td style="padding: 9px 12px 9px 0">6k vs 24k, plus self-revision</td>
+<td style="padding: 9px 12px 9px 0; text-align: right">30 × 1</td>
+<td style="padding: 9px 0; text-align: right">960</td>
+</tr>
+<tr style="border-bottom: 2px solid #10131a">
+<td style="padding: 9px 12px 9px 0">3</td>
+<td style="padding: 9px 12px 9px 0">Delegation on fresh tasks, 24k</td>
+<td style="padding: 9px 12px 9px 0; text-align: right">20 × 1</td>
+<td style="padding: 9px 0; text-align: right">40</td>
+</tr>
+<tr>
+<td style="padding: 9px 12px 9px 0"></td>
+<td style="padding: 9px 12px 9px 0; font-weight: 600">Total</td>
+<td style="padding: 9px 12px 9px 0"></td>
+<td style="padding: 9px 0; text-align: right; font-weight: 600">2,122</td>
+</tr>
+</tbody>
+</table>
+<p style="margin: 0; font-size: 26px; line-height: 1.4; color: #4a525c">Gemma-4-31B-it at temperature 0.7 throughout. A run passes only if its submitted program passes every published test in a pinned, network-off Docker image; agents never see the tests. 132 runs hit by an evaluator outage were re-scored from saved programs.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 600">Coordination was also slower at every N</h3>
+<p style="margin: 0; font-size: 26px; line-height: 1.4; color: #4a525c">Six tasks × two runs on one warmed A100-80GB, four calls at a time, 6k budget.</p>
+<svg viewBox="0 0 1040 350" width="1040" height="350" role="img" aria-label="Mean solve time by group size. Ensemble 19, 20, 20, 41 and 72 seconds; peer revision 65, 71, 72, 98 and 114 seconds for N of 1, 2, 4, 8 and 16. Single agent 23.5 seconds.">
+<line x1="150" y1="34" x2="150" y2="282" class="grid"></line>
+<line x1="337.5" y1="34" x2="337.5" y2="282" class="grid"></line>
+<line x1="525" y1="34" x2="525" y2="282" class="grid"></line>
+<line x1="712.5" y1="34" x2="712.5" y2="282" class="grid"></line>
+<line x1="900" y1="34" x2="900" y2="282" class="grid"></line>
+<line x1="150" y1="282" x2="900" y2="282" class="axis"></line>
+<text x="150" y="314" class="svgt t24 mid sec">0</text>
+<text x="337.5" y="314" class="svgt t24 mid sec">30</text>
+<text x="525" y="314" class="svgt t24 mid sec">60</text>
+<text x="712.5" y="314" class="svgt t24 mid sec">90</text>
+<text x="900" y="314" class="svgt t24 mid sec">120 s</text>
+<line x1="297.1" y1="34" x2="297.1" y2="282" class="l-single"></line>
+<text x="306" y="24" class="svgt t22 sec">single agent, 23.5 s</text>
+<text x="0" y="65" class="svgt t28">N&#160;=&#160;1</text>
+<text x="0" y="115" class="svgt t28">N&#160;=&#160;2</text>
+<text x="0" y="165" class="svgt t28">N&#160;=&#160;4</text>
+<text x="0" y="215" class="svgt t28">N&#160;=&#160;8</text>
+<text x="0" y="265" class="svgt t28">N&#160;=&#160;16</text>
+<line x1="270.9" y1="56" x2="557.7" y2="56" class="conn"></line>
+<line x1="272.9" y1="106" x2="594.9" y2="106" class="conn"></line>
+<line x1="276.1" y1="156" x2="601.4" y2="156" class="conn"></line>
+<line x1="403.1" y1="206" x2="764.4" y2="206" class="conn"></line>
+<line x1="598.4" y1="256" x2="865" y2="256" class="conn"></line>
+<circle cx="270.9" cy="56" r="12" fill="#1d5e9e" class="ring"></circle>
+<circle cx="272.9" cy="106" r="12" fill="#1d5e9e" class="ring"></circle>
+<circle cx="276.1" cy="156" r="12" fill="#1d5e9e" class="ring"></circle>
+<circle cx="403.1" cy="206" r="12" fill="#1d5e9e" class="ring"></circle>
+<circle cx="598.4" cy="256" r="12" fill="#1d5e9e" class="ring"></circle>
+<rect x="546.7" y="45" width="22" height="22" fill="#c1121f" class="ring" transform="rotate(45 557.7 56)"></rect>
+<rect x="583.9" y="95" width="22" height="22" fill="#c1121f" class="ring" transform="rotate(45 594.9 106)"></rect>
+<rect x="590.4" y="145" width="22" height="22" fill="#c1121f" class="ring" transform="rotate(45 601.4 156)"></rect>
+<rect x="753.4" y="195" width="22" height="22" fill="#c1121f" class="ring" transform="rotate(45 764.4 206)"></rect>
+<rect x="854" y="245" width="22" height="22" fill="#c1121f" class="ring" transform="rotate(45 865 256)"></rect>
+<text x="1036" y="65" class="svgt t28 b end">3.4×</text>
+<text x="1036" y="115" class="svgt t28 b end">3.6×</text>
+<text x="1036" y="165" class="svgt t28 b end">3.6×</text>
+<text x="1036" y="215" class="svgt t28 b end">2.4×</text>
+<text x="1036" y="265" class="svgt t28 b end">1.6×</text>
+<text x="525" y="346" class="svgt t22 mid sec">mean seconds to solve, tests excluded; right: peer revision ÷ ensemble</text>
+</svg>
+<p style="margin: 0; font-size: 28px; line-height: 1.4">Both passed 7 of 12 runs up to N&#160;=&#160;4, where peer revision took 72&#160;s to the ensemble's 20&#160;s. At N&#160;=&#160;8 and 16, peer revision passed none.</p>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 60px; min-width: 0">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 54px; line-height: 1.12; font-weight: 600; letter-spacing: -0.01em">Peer revision never beat the independent ensemble</h2>
+<p style="margin: 0; font-size: 30px; line-height: 1.4; color: #4a525c">With four times the budget it caught up, but it never pulled ahead. Phase 2: the same 30 development tasks at two budgets, one run per setting.</p>
+<div style="display: flex; flex-wrap: wrap; column-gap: 52px; row-gap: 10px; align-items: center; font-size: 28px; margin-top: 6px">
+<span style="display: flex; align-items: center; gap: 14px"><svg width="64" height="30" viewBox="0 0 64 30" aria-hidden="true"><line x1="2" y1="15" x2="62" y2="15" class="l-ens"></line><circle cx="32" cy="15" r="9" fill="#1d5e9e"></circle></svg>Independent ensemble</span>
+<span style="display: flex; align-items: center; gap: 14px"><svg width="64" height="30" viewBox="0 0 64 30" aria-hidden="true"><line x1="2" y1="15" x2="62" y2="15" class="l-peer"></line><rect x="23.5" y="6.5" width="17" height="17" fill="#c1121f" transform="rotate(45 32 15)"></rect></svg>Peer revision</span>
+<span style="display: flex; align-items: center; gap: 14px"><svg width="64" height="30" viewBox="0 0 64 30" aria-hidden="true"><line x1="2" y1="15" x2="62" y2="15" class="l-self"></line><rect x="24" y="7" width="16" height="16" fill="#ffffff" class="m-self"></rect></svg>Self-revision (control)</span>
+<span style="display: flex; align-items: center; gap: 14px"><svg width="64" height="30" viewBox="0 0 64 30" aria-hidden="true"><line x1="2" y1="15" x2="62" y2="15" class="l-single"></line></svg>Single agent, one attempt</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 80px">
+<svg viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-label="At a 6,000-token budget, tasks passed of 30 for N of 1, 2, 4, 8 and 16. Ensemble 15, 16, 15, 15, 11. Peer revision 15, 14, 10, 2, 0. Self-revision 15, 13, 10, 3, 0. Single agent 13.">
+<text x="0" y="36" class="svgt t34 b">6,000 output tokens per task</text>
+<text x="0" y="74" class="svgt t24 sec">tasks passed, of 30</text>
+<line x1="90" y1="96" x2="960" y2="96" class="grid"></line>
+<line x1="90" y1="246" x2="960" y2="246" class="grid"></line>
+<line x1="90" y1="396" x2="960" y2="396" class="grid"></line>
+<line x1="90" y1="546" x2="960" y2="546" class="axis"></line>
+<text x="74" y="105" class="svgt t26 end sec">30</text>
+<text x="74" y="255" class="svgt t26 end sec">20</text>
+<text x="74" y="405" class="svgt t26 end sec">10</text>
+<text x="74" y="555" class="svgt t26 end sec">0</text>
+<text x="130" y="588" class="svgt t26 mid sec">1</text>
+<text x="327.5" y="588" class="svgt t26 mid sec">2</text>
+<text x="525" y="588" class="svgt t26 mid sec">4</text>
+<text x="722.5" y="588" class="svgt t26 mid sec">8</text>
+<text x="920" y="588" class="svgt t26 mid sec">16</text>
+<text x="525" y="628" class="svgt t24 mid sec">agents (N)</text>
+<line x1="90" y1="351" x2="960" y2="351" class="l-single"></line>
+<polyline points="144,321 341.5,351 539,396 736.5,501 934,546" class="l-self"></polyline>
+<polyline points="130,321 327.5,336 525,396 722.5,516 920,546" class="l-peer"></polyline>
+<polyline points="116,321 313.5,306 511,321 708.5,321 906,381" class="l-ens"></polyline>
+<rect x="134" y="311" width="20" height="20" fill="#ffffff" class="m-self"></rect>
+<rect x="331.5" y="341" width="20" height="20" fill="#ffffff" class="m-self"></rect>
+<rect x="529" y="386" width="20" height="20" fill="#ffffff" class="m-self"></rect>
+<rect x="726.5" y="491" width="20" height="20" fill="#ffffff" class="m-self"></rect>
+<rect x="924" y="536" width="20" height="20" fill="#ffffff" class="m-self"></rect>
+<rect x="119" y="310" width="22" height="22" fill="#c1121f" class="ring" transform="rotate(45 130 321)"></rect>
+<rect x="316.5" y="325" width="22" height="22" fill="#c1121f" class="ring" transform="rotate(45 327.5 336)"></rect>
+<rect x="514" y="385" width="22" height="22" fill="#c1121f" class="ring" transform="rotate(45 525 396)"></rect>
+<rect x="711.5" y="505" width="22" height="22" fill="#c1121f" class="ring" transform="rotate(45 722.5 516)"></rect>
+<rect x="909" y="535" width="22" height="22" fill="#c1121f" class="ring" transform="rotate(45 920 546)"></rect>
+<circle cx="116" cy="321" r="11" fill="#1d5e9e" class="ring"></circle>
+<circle cx="313.5" cy="306" r="11" fill="#1d5e9e" class="ring"></circle>
+<circle cx="511" cy="321" r="11" fill="#1d5e9e" class="ring"></circle>
+<circle cx="708.5" cy="321" r="11" fill="#1d5e9e" class="ring"></circle>
+<circle cx="906" cy="381" r="11" fill="#1d5e9e" class="ring"></circle>
+<text x="110" y="466" class="svgt t24 halo">N&#160;=&#160;8: 250 tokens per revision call;</text>
+<text x="110" y="496" class="svgt t24 halo">29 of 30 tasks had a call cut off</text>
+<line x1="540" y1="492" x2="698" y2="518" class="lead"></line>
+</svg>
+<svg viewBox="0 0 1000 640" width="1000" height="640" role="img" aria-label="At a 24,000-token budget, tasks passed of 30 for N of 1, 2, 4, 8 and 16. Ensemble 15, 16, 14, 15, 15. Peer revision 13, 15, 14, 15, 9. Self-revision 14, 16, 14, 13, 11. Single agent 14.">
+<text x="0" y="36" class="svgt t34 b">24,000 output tokens per task</text>
+<text x="0" y="74" class="svgt t24 sec">tasks passed, of 30</text>
+<line x1="90" y1="96" x2="960" y2="96" class="grid"></line>
+<line x1="90" y1="246" x2="960" y2="246" class="grid"></line>
+<line x1="90" y1="396" x2="960" y2="396" class="grid"></line>
+<line x1="90" y1="546" x2="960" y2="546" class="axis"></line>
+<text x="74" y="105" class="svgt t26 end sec">30</text>
+<text x="74" y="255" class="svgt t26 end sec">20</text>
+<text x="74" y="405" class="svgt t26 end sec">10</text>
+<text x="74" y="555" class="svgt t26 end sec">0</text>
+<text x="130" y="588" class="svgt t26 mid sec">1</text>
+<text x="327.5" y="588" class="svgt t26 mid sec">2</text>
+<text x="525" y="588" class="svgt t26 mid sec">4</text>
+<text x="722.5" y="588" class="svgt t26 mid sec">8</text>
+<text x="920" y="588" class="svgt t26 mid sec">16</text>
+<text x="525" y="628" class="svgt t24 mid sec">agents (N)</text>
+<line x1="90" y1="336" x2="960" y2="336" class="l-single"></line>
+<polyline points="144,336 341.5,306 539,336 736.5,351 934,381" class="l-self"></polyline>
+<polyline points="130,351 327.5,321 525,336 722.5,321 920,411" class="l-peer"></polyline>
+<polyline points="116,321 313.5,306 511,336 708.5,321 906,321" class="l-ens"></polyline>
+<rect x="134" y="326" width="20" height="20" fill="#ffffff" class="m-self"></rect>
+<rect x="331.5" y="296" width="20" height="20" fill="#ffffff" class="m-self"></rect>
+<rect x="529" y="326" width="20" height="20" fill="#ffffff" class="m-self"></rect>
+<rect x="726.5" y="341" width="20" height="20" fill="#ffffff" class="m-self"></rect>
+<rect x="924" y="371" width="20" height="20" fill="#ffffff" class="m-self"></rect>
+<rect x="119" y="340" width="22" height="22" fill="#c1121f" class="ring" transform="rotate(45 130 351)"></rect>
+<rect x="316.5" y="310" width="22" height="22" fill="#c1121f" class="ring" transform="rotate(45 327.5 321)"></rect>
+<rect x="514" y="325" width="22" height="22" fill="#c1121f" class="ring" transform="rotate(45 525 336)"></rect>
+<rect x="711.5" y="310" width="22" height="22" fill="#c1121f" class="ring" transform="rotate(45 722.5 321)"></rect>
+<rect x="909" y="400" width="22" height="22" fill="#c1121f" class="ring" transform="rotate(45 920 411)"></rect>
+<circle cx="116" cy="321" r="11" fill="#1d5e9e" class="ring"></circle>
+<circle cx="313.5" cy="306" r="11" fill="#1d5e9e" class="ring"></circle>
+<circle cx="511" cy="336" r="11" fill="#1d5e9e" class="ring"></circle>
+<circle cx="708.5" cy="321" r="11" fill="#1d5e9e" class="ring"></circle>
+<circle cx="906" cy="321" r="11" fill="#1d5e9e" class="ring"></circle>
+<text x="722.5" y="176" class="svgt t24 mid halo">N&#160;=&#160;8: both pass the same 15 tasks</text>
+<text x="722.5" y="206" class="svgt t24 mid sec halo">1,000 tokens per revision call</text>
+<line x1="722.5" y1="220" x2="722.5" y2="298" class="lead"></line>
+</svg>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 64px; padding-top: 22px; border-top: 2px solid #d5dae0; font-size: 30px; line-height: 1.4">
+<p style="margin: 0"><strong>From 2 to 15 tasks.</strong> At N&#160;=&#160;8 the larger budget lifted peer revision from 2 to 15 passes, and tasks with a call cut off fell from 29 to 0.</p>
+<p style="margin: 0"><strong>The same 15 tasks.</strong> At 24k and N&#160;=&#160;8, peer revision and the ensemble passed exactly the same tasks. At N&#160;=&#160;16 peer revision still trailed, 9 to 15.</p>
+<p style="margin: 0"><strong>Peers added nothing.</strong> Peer and self-revision stayed within two tasks of each other at every N and budget; every 95% interval includes zero.</p>
+</div>
+<p style="margin: 0; font-size: 26px; line-height: 1.4; color: #4a525c">Exact McNemar tests, Holm-adjusted across ten peer-vs-ensemble comparisons: the ensemble's lead is significant at 6k for N&#160;=&#160;8 (p&#160;=&#160;.002) and N&#160;=&#160;16 (p&#160;=&#160;.009), not at 24k, N&#160;=&#160;16 (p&#160;=&#160;.25). Phase 1's three-run sweep at 6k shows the same collapse: 5 of 90 runs passed at N&#160;=&#160;8, against 45 of 90 for the ensemble. Splitting tasks by structure (14 decomposable, 16 monolithic) changed nothing: every interaction interval includes zero.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 26px">
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 28px; border-top: 2px solid #10131a">
+<h2 style="margin: 0; font-size: 54px; line-height: 1.12; font-weight: 600; letter-spacing: -0.01em">What the saved runs show</h2>
+<p style="margin: 0; font-size: 30px; line-height: 1.4; color: #4a525c">Post hoc analyses of archived drafts, call logs and evaluator verdicts. No new model calls.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 80px; align-items: start">
+
+<div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<h3 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 600">Tokens per call, not agent count, set the score</h3>
+<p style="margin: 0; font-size: 26px; line-height: 1.38; color: #4a525c">All 32 Phase 2 settings, placed by the tokens each call was allowed. Filled: 6k budget. Hollow: 24k.</p>
+<svg viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="Tasks passed against output tokens allowed per call, log scale. Every setting with 750 or more tokens per call solved 13 to 16 tasks; every setting with 500 or fewer solved 11 or fewer. The longest complete answer was 733 tokens.">
+<text x="0" y="24" class="svgt t22 sec">tasks passed, of 30</text>
+<rect x="275.3" y="128" width="352.7" height="51" fill="#eef1f4"></rect>
+<line x1="96" y1="60" x2="628" y2="60" class="grid"></line>
+<line x1="96" y1="145" x2="628" y2="145" class="grid"></line>
+<line x1="96" y1="230" x2="628" y2="230" class="grid"></line>
+<line x1="96" y1="315" x2="628" y2="315" class="grid"></line>
+<line x1="96" y1="400" x2="628" y2="400" class="axis"></line>
+<text x="84" y="68" class="svgt t24 end sec">20</text>
+<text x="84" y="153" class="svgt t24 end sec">15</text>
+<text x="84" y="238" class="svgt t24 end sec">10</text>
+<text x="84" y="323" class="svgt t24 end sec">5</text>
+<text x="84" y="408" class="svgt t24 end sec">0</text>
+<line x1="275.3" y1="60" x2="275.3" y2="400" class="thr"></line>
+<text x="284" y="50" class="svgt t22">longest answer, 733</text>
+<text x="628" y="96" class="svgt t22 end sec">13–16 tasks</text>
+<text x="103.8" y="436" class="svgt t24 mid sec">125</text>
+<text x="171" y="436" class="svgt t24 mid sec">250</text>
+<text x="238.2" y="436" class="svgt t24 mid sec">500</text>
+<text x="305.4" y="436" class="svgt t24 mid sec">1k</text>
+<text x="372.6" y="436" class="svgt t24 mid sec">2k</text>
+<text x="439.8" y="436" class="svgt t24 mid sec">4k</text>
+<text x="507" y="436" class="svgt t24 mid sec">8k</text>
+<text x="613.5" y="436" class="svgt t24 mid sec">24k</text>
+<text x="362" y="470" class="svgt t22 mid sec">output tokens allowed per call (log scale)</text>
+<circle cx="605.5" cy="145" r="14" fill="#ffffff" class="h-ens"></circle>
+<circle cx="538.3" cy="128" r="14" fill="#ffffff" class="h-ens"></circle>
+<circle cx="471.1" cy="162" r="14" fill="#ffffff" class="h-ens"></circle>
+<circle cx="403.9" cy="145" r="14" fill="#ffffff" class="h-ens"></circle>
+<circle cx="336.7" cy="145" r="14" fill="#ffffff" class="h-ens"></circle>
+<rect x="493" y="165" width="28" height="28" fill="#ffffff" class="h-peer" transform="rotate(45 507 179)"></rect>
+<rect x="425.8" y="131" width="28" height="28" fill="#ffffff" class="h-peer" transform="rotate(45 439.8 145)"></rect>
+<rect x="358.6" y="148" width="28" height="28" fill="#ffffff" class="h-peer" transform="rotate(45 372.6 162)"></rect>
+<rect x="291.4" y="131" width="28" height="28" fill="#ffffff" class="h-peer" transform="rotate(45 305.4 145)"></rect>
+<rect x="224.2" y="233" width="28" height="28" fill="#ffffff" class="h-peer" transform="rotate(45 238.2 247)"></rect>
+<rect x="502" y="149" width="26" height="26" fill="#ffffff" class="h-self"></rect>
+<rect x="434.8" y="115" width="26" height="26" fill="#ffffff" class="h-self"></rect>
+<rect x="367.6" y="149" width="26" height="26" fill="#ffffff" class="h-self"></rect>
+<rect x="300.4" y="166" width="26" height="26" fill="#ffffff" class="h-self"></rect>
+<rect x="233.2" y="200" width="26" height="26" fill="#ffffff" class="h-self"></rect>
+<circle cx="621.5" cy="162" r="11" fill="#ffffff" class="h-single"></circle>
+<circle cx="471.1" cy="145" r="9" fill="#1d5e9e"></circle>
+<circle cx="403.9" cy="128" r="9" fill="#1d5e9e"></circle>
+<circle cx="336.7" cy="145" r="9" fill="#1d5e9e"></circle>
+<circle cx="269.5" cy="145" r="9" fill="#1d5e9e"></circle>
+<circle cx="202.3" cy="213" r="9" fill="#1d5e9e"></circle>
+<rect x="363.6" y="136" width="18" height="18" fill="#c1121f" transform="rotate(45 372.6 145)"></rect>
+<rect x="296.4" y="153" width="18" height="18" fill="#c1121f" transform="rotate(45 305.4 162)"></rect>
+<rect x="229.2" y="221" width="18" height="18" fill="#c1121f" transform="rotate(45 238.2 230)"></rect>
+<rect x="162" y="357" width="18" height="18" fill="#c1121f" transform="rotate(45 171 366)"></rect>
+<rect x="94.8" y="391" width="18" height="18" fill="#c1121f" transform="rotate(45 103.8 400)"></rect>
+<rect x="372.6" y="137" width="16" height="16" fill="#b8860b"></rect>
+<rect x="305.4" y="171" width="16" height="16" fill="#b8860b"></rect>
+<rect x="238.2" y="222" width="16" height="16" fill="#b8860b"></rect>
+<rect x="171" y="341" width="16" height="16" fill="#b8860b"></rect>
+<rect x="103.8" y="392" width="16" height="16" fill="#b8860b"></rect>
+<circle cx="487.1" cy="179" r="7" fill="#6b7280"></circle>
+</svg>
+<p style="margin: 0; font-size: 28px; line-height: 1.4">Settings that share a per-call cap, with four times the agents and budget, scored within one task of each other in all 9 pairs. No complete answer we logged exceeded 733 tokens: at 750 or more per call every setting solved 13 to 16 tasks; at 500 or fewer, none solved more than 11.</p>
+<p style="margin: 0; font-size: 26px; line-height: 1.38; color: #4a525c">Calls cut off at the cap: 99% at 125 tokens, 86% at 250, 38% at 375, 25–31% at 500, none from 750 up.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<h3 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 600">Revision broke passing drafts by running out of room</h3>
+<p style="margin: 0; font-size: 26px; line-height: 1.38; color: #4a525c">Phase 1 at 6k: what each revision round did to a draft that already passed (790 cases).</p>
+<div style="display: flex; flex-wrap: wrap; column-gap: 26px; row-gap: 8px; font-size: 24px; align-items: center">
+<span style="display: flex; align-items: center; gap: 10px"><span style="display: inline-block; width: 24px; height: 24px; border-radius: 3px; background: #c1121f"></span>cut off at the cap</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="display: inline-block; width: 24px; height: 24px; border-radius: 3px; background: #ec9aa0"></span>broken with room to finish</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="display: inline-block; width: 24px; height: 24px; border-radius: 3px; background: #d5dae0"></span>still passing</span>
+</div>
+<svg viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="Share of passing drafts broken by revision. N of 1: 4.5 percent, none cut off. N of 2: 3.3 percent, none cut off. N of 4: 13 percent, mostly cut off. N of 8: 61 percent, all cut off. N of 16: 98 percent, all cut off.">
+<text x="636" y="24" class="svgt t22 end sec">broken</text>
+<text x="0" y="62" class="svgt t28 b">N&#160;=&#160;1</text>
+<text x="0" y="88" class="svgt t22 sec">2,000 per call</text>
+<rect x="170" y="40" width="14.8" height="48" fill="#ec9aa0"></rect>
+<rect x="186.8" y="40" width="353.2" height="48" fill="#d5dae0"></rect>
+<text x="636" y="74" class="svgt t28 b end">4.5%</text>
+<text x="0" y="142" class="svgt t28 b">N&#160;=&#160;2</text>
+<text x="0" y="168" class="svgt t22 sec">1,000 per call</text>
+<rect x="170" y="120" width="10.1" height="48" fill="#ec9aa0"></rect>
+<rect x="182.1" y="120" width="357.9" height="48" fill="#d5dae0"></rect>
+<text x="636" y="154" class="svgt t28 b end">3.3%</text>
+<text x="0" y="222" class="svgt t28 b">N&#160;=&#160;4</text>
+<text x="0" y="248" class="svgt t22 sec">500 per call</text>
+<rect x="170" y="200" width="36.7" height="48" fill="#c1121f"></rect>
+<rect x="208.7" y="200" width="8.3" height="48" fill="#ec9aa0"></rect>
+<rect x="219" y="200" width="321" height="48" fill="#d5dae0"></rect>
+<text x="636" y="234" class="svgt t28 b end">13%</text>
+<text x="0" y="302" class="svgt t28 b">N&#160;=&#160;8</text>
+<text x="0" y="328" class="svgt t22 sec">250 per call</text>
+<rect x="170" y="280" width="223.6" height="48" fill="#c1121f"></rect>
+<rect x="395.6" y="280" width="144.4" height="48" fill="#d5dae0"></rect>
+<text x="636" y="314" class="svgt t28 b end">61%</text>
+<text x="0" y="382" class="svgt t28 b">N&#160;=&#160;16</text>
+<text x="0" y="408" class="svgt t22 sec">125 per call</text>
+<rect x="170" y="360" width="359.6" height="48" fill="#c1121f"></rect>
+<rect x="531.6" y="360" width="8.4" height="48" fill="#d5dae0"></rect>
+<text x="636" y="394" class="svgt t28 b end">98%</text>
+</svg>
+<p style="margin: 0; font-size: 28px; line-height: 1.4">187 of the 205 broken drafts were cut off mid-program and no longer parsed. With room to finish, revision broke 18 of 603 passing drafts (3%) and fixed only 6 of 526 complete but wrong ones (1%).</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<h3 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 600">Most tasks were solved every time or never</h3>
+<p style="margin: 0; font-size: 26px; line-height: 1.38; color: #4a525c">Phase 1: 15 independent one-shot attempts per task, same prompt, temperature 0.7.</p>
+<div style="display: flex; flex-wrap: wrap; column-gap: 26px; row-gap: 8px; font-size: 24px; align-items: center">
+<span style="display: flex; align-items: center; gap: 10px"><span style="display: inline-block; width: 24px; height: 24px; border-radius: 3px; background: #1d5e9e"></span>passed</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="display: inline-block; width: 24px; height: 24px; border-radius: 3px; background: #dfe3e8"></span>failed</span>
+<span style="color: #4a525c">each column is a task, each square one attempt</span>
+</div>
+<svg viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="Thirty tasks, fifteen attempts each. Twelve tasks passed all 15 attempts, four passed 14, 14, 12 and 9, and fourteen passed none.">
+<defs>
+<pattern id="cellPass" patternUnits="userSpaceOnUse" x="0" y="0" width="20" height="20"><rect x="0" y="0" width="16" height="16" rx="2" fill="#1d5e9e"></rect></pattern>
+<pattern id="cellFail" patternUnits="userSpaceOnUse" x="0" y="0" width="20" height="20"><rect x="0" y="0" width="16" height="16" rx="2" fill="#dfe3e8"></rect></pattern>
+</defs>
+<g transform="translate(10 14)">
+<rect x="0" y="0" width="240" height="300" fill="url(#cellPass)"></rect>
+</g>
+<g transform="translate(262 14)">
+<rect x="0" y="0" width="20" height="20" fill="url(#cellFail)"></rect>
+<rect x="0" y="20" width="20" height="280" fill="url(#cellPass)"></rect>
+<rect x="20" y="0" width="20" height="20" fill="url(#cellFail)"></rect>
+<rect x="20" y="20" width="20" height="280" fill="url(#cellPass)"></rect>
+<rect x="40" y="0" width="20" height="60" fill="url(#cellFail)"></rect>
+<rect x="40" y="60" width="20" height="240" fill="url(#cellPass)"></rect>
+<rect x="60" y="0" width="20" height="120" fill="url(#cellFail)"></rect>
+<rect x="60" y="120" width="20" height="180" fill="url(#cellPass)"></rect>
+</g>
+<g transform="translate(354 14)">
+<rect x="0" y="0" width="280" height="300" fill="url(#cellFail)"></rect>
+</g>
+<line x1="10" y1="332" x2="246" y2="332" class="brk"></line>
+<line x1="262" y1="332" x2="338" y2="332" class="brk"></line>
+<line x1="354" y1="332" x2="630" y2="332" class="brk"></line>
+<text x="128" y="366" class="svgt t24 b mid">12 always</text>
+<text x="300" y="366" class="svgt t24 b mid">4 mixed</text>
+<text x="492" y="366" class="svgt t24 b mid">14 never</text>
+</svg>
+<p style="margin: 0; font-size: 28px; line-height: 1.4">26 of 30 tasks gave the same verdict in all 15 attempts, so voting had little to choose from. A perfect pick from unlimited samples would reach 16.0 tasks, against 15.3 for one attempt; the exact-code vote simply submitted the first sample in 345 of 360 runs. On the 14 never-solved tasks, 3 of 910 programs from any system passed.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 48px; min-width: 0">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 54px; line-height: 1.12; font-weight: 600; letter-spacing: -0.01em">Delegation solved one more task, at 2.59× the output</h2>
+<p style="margin: 0; font-size: 28px; line-height: 1.4; color: #4a525c">Phase 3: 20 fresh tasks, frozen before generation; a 24,000-token cap per task; one run per system. Single: a draft (16k), then review (8k). Team: a manager plans (2k), three workers write helpers in parallel (3k each), the manager integrates (5k), then review (8k).</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 150px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">12<span style="font-size: 72px; font-weight: 500; color: #4a525c">/20</span></div>
+<div style="display: flex; align-items: center; gap: 12px; font-size: 30px"><span style="display: inline-block; width: 26px; height: 26px; border-radius: 3px; background: #1d5e9e"></span>Single agent + review</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 150px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">13<span style="font-size: 72px; font-weight: 500; color: #4a525c">/20</span></div>
+<div style="display: flex; align-items: center; gap: 12px; font-size: 30px"><span style="display: inline-block; width: 26px; height: 26px; border-radius: 3px; background: #c1121f"></span>Manager + 3 workers + review</div>
+</div>
+</div>
+<div style="display: flex; gap: 8px; margin-top: 10px" role="img" aria-label="Twenty paired tasks: 12 both passed, 1 passed only with the team, 7 both failed.">
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #3d4550"></span>
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #3d4550"></span>
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #3d4550"></span>
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #3d4550"></span>
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #3d4550"></span>
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #3d4550"></span>
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #3d4550"></span>
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #3d4550"></span>
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #3d4550"></span>
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #3d4550"></span>
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #3d4550"></span>
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #3d4550"></span>
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #c1121f"></span>
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #dfe3e8"></span>
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #dfe3e8"></span>
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #dfe3e8"></span>
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #dfe3e8"></span>
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #dfe3e8"></span>
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #dfe3e8"></span>
+<span style="width: 42px; height: 42px; border-radius: 4px; background: #dfe3e8"></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; column-gap: 30px; row-gap: 8px; font-size: 26px; align-items: center">
+<span style="display: flex; align-items: center; gap: 10px"><span style="display: inline-block; width: 24px; height: 24px; border-radius: 3px; background: #3d4550"></span>12 both passed</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="display: inline-block; width: 24px; height: 24px; border-radius: 3px; background: #c1121f"></span>1 team only (task 843)</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="display: inline-block; width: 24px; height: 24px; border-radius: 3px; background: #dfe3e8"></span>7 both failed</span>
+</div>
+<p style="margin: 0; font-size: 26px; line-height: 1.4; color: #4a525c">Paired difference +5 points; exact McNemar p&#160;=&#160;1.0. The single agent passed no task the team failed.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 600">Where the team's tokens went</h3>
+<p style="margin: 0; font-size: 26px; line-height: 1.38; color: #4a525c">Mean output tokens per task, by stage.</p>
+<div style="display: grid; grid-template-columns: 130px minmax(0, 1fr); column-gap: 16px; row-gap: 12px; align-items: center; margin-top: 6px">
+<div style="font-size: 28px; font-weight: 600">Single</div>
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="display: flex; gap: 3px; height: 62px; font-size: 23px; line-height: 62px; white-space: nowrap">
+<div style="width: 142px; flex: none; background: #1d5e9e; color: #ffffff; text-align: center; overflow: hidden">draft 355</div>
+<div style="width: 141.6px; flex: none; background: #dbe7f3; color: #10131a; text-align: center; overflow: hidden">review 354</div>
+</div>
+<div style="font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums">709</div>
+</div>
+<div></div>
+<div style="display: flex; gap: 3px; margin-top: 14px; font-size: 22px; color: #4a525c"><span style="width: 111.6px; flex: none"></span><span style="width: 184.4px; flex: none; text-align: center">3 workers, 446</span></div>
+<div style="font-size: 28px; font-weight: 600">Team</div>
+<div style="display: flex; align-items: center; gap: 14px">
+<div style="display: flex; gap: 3px; height: 62px; font-size: 23px; line-height: 62px; white-space: nowrap">
+<div style="width: 111.6px; flex: none; background: #f2c2c6; color: #10131a; text-align: center; overflow: hidden">plan 279</div>
+<div style="width: 58.8px; flex: none; background: #e9a0a6; color: #10131a; text-align: center; overflow: hidden">147</div>
+<div style="width: 52px; flex: none; background: #e9a0a6; color: #10131a; text-align: center; overflow: hidden">130</div>
+<div style="width: 67.6px; flex: none; background: #e9a0a6; color: #10131a; text-align: center; overflow: hidden">169</div>
+<div style="width: 249.6px; flex: none; background: #c1121f; color: #ffffff; text-align: center; overflow: hidden">integrate 624</div>
+<div style="width: 195.6px; flex: none; background: #f8dfe1; color: #10131a; text-align: center; overflow: hidden">review 489</div>
+</div>
+<div style="font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums">1,839</div>
+</div>
+</div>
+<p style="margin: 6px 0 0; font-size: 28px; line-height: 1.4">The integrator rewrote the full program: 624 tokens, more than the single agent's whole draft. The team also read 3.6× the input and used more tokens on all 20 tasks. Final review rewrote 22 of 40 programs and changed no verdict.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 600">The extra pass hinged on a test the prompt never stated</h3>
+<p style="margin: 0; font-size: 28px; line-height: 1.4">Task 843 asks for random sentences, cleaned and ending in a period. Its test also requires 5 to 10 words per sentence.</p>
+<svg viewBox="0 0 1040 340" width="1040" height="340" role="img" aria-label="Sentence length in words. The test accepts 5 to 10. The team program draws 1 to 6 words and drew 6 in the recorded run. The single program draws 2 to 8 words and drew 2.">
+<rect x="545" y="20" width="420" height="232" fill="#eef1f4"></rect>
+<text x="755" y="52" class="svgt t24 mid sec">test accepts 5 to 10 words</text>
+<text x="0" y="104" class="svgt t26 b">Team program</text>
+<text x="0" y="132" class="svgt t22 sec">draws 1 to 6 words</text>
+<circle cx="300" cy="110" r="13" fill="#ffffff" class="h-peer"></circle>
+<circle cx="370" cy="110" r="13" fill="#ffffff" class="h-peer"></circle>
+<circle cx="440" cy="110" r="13" fill="#ffffff" class="h-peer"></circle>
+<circle cx="510" cy="110" r="13" fill="#ffffff" class="h-peer"></circle>
+<circle cx="580" cy="110" r="14" fill="#c1121f"></circle>
+<circle cx="650" cy="110" r="14" fill="#c1121f"></circle>
+<circle cx="650" cy="110" r="24" class="ink-ring"></circle>
+<text x="650" y="166" class="svgt t22 mid">recorded: 6 words, passed</text>
+<text x="0" y="194" class="svgt t26 b">Single program</text>
+<text x="0" y="222" class="svgt t22 sec">draws 2 to 8 words</text>
+<circle cx="370" cy="200" r="13" fill="#ffffff" class="h-ens"></circle>
+<circle cx="440" cy="200" r="13" fill="#ffffff" class="h-ens"></circle>
+<circle cx="510" cy="200" r="13" fill="#ffffff" class="h-ens"></circle>
+<circle cx="580" cy="200" r="14" fill="#1d5e9e"></circle>
+<circle cx="650" cy="200" r="14" fill="#1d5e9e"></circle>
+<circle cx="720" cy="200" r="14" fill="#1d5e9e"></circle>
+<circle cx="790" cy="200" r="14" fill="#1d5e9e"></circle>
+<circle cx="370" cy="200" r="24" class="ink-ring"></circle>
+<text x="370" y="248" class="svgt t22 mid">recorded: 2 words, failed</text>
+<line x1="265" y1="270" x2="965" y2="270" class="axis"></line>
+<text x="300" y="302" class="svgt t24 mid sec">1</text>
+<text x="370" y="302" class="svgt t24 mid sec">2</text>
+<text x="440" y="302" class="svgt t24 mid sec">3</text>
+<text x="510" y="302" class="svgt t24 mid sec">4</text>
+<text x="580" y="302" class="svgt t24 mid sec">5</text>
+<text x="650" y="302" class="svgt t24 mid sec">6</text>
+<text x="720" y="302" class="svgt t24 mid sec">7</text>
+<text x="790" y="302" class="svgt t24 mid sec">8</text>
+<text x="860" y="302" class="svgt t24 mid sec">9</text>
+<text x="930" y="302" class="svgt t24 mid sec">10</text>
+<text x="615" y="334" class="svgt t22 mid sec">words in one generated sentence</text>
+</svg>
+<p style="margin: 0; font-size: 28px; line-height: 1.4">Re-running just the length check over 100 seeds, the single agent's program passes more often: 53 times against the team's 29. Without task 843, both systems pass 12 of 19.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 16px; padding-top: 28px; border-top: 2px solid #10131a">
+<h3 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 600">What we would test next</h3>
+<p style="margin: 0; font-size: 28px; line-height: 1.4"><strong>Another model, same tasks.</strong> Repeat the delegation comparison on the same 20 tasks with a second model, prompts and caps unchanged.</p>
+<p style="margin: 0; font-size: 28px; line-height: 1.4"><strong>Tasks with headroom.</strong> Test teams where one-shot pass rates sit between 0 and 1, where voting or review could change an outcome.</p>
+<p style="margin: 0; font-size: 28px; line-height: 1.4"><strong>Allocation at a fixed per-call cap.</strong> Shift tokens between drafting and revision without letting any call run short.</p>
+</div>
+</section>
+
+</main>
+
+<section style="margin: 40px -68px 0; padding: 40px 68px 44px; background: #f2f4f6; border-top: 6px solid #10131a; display: grid; grid-template-columns: minmax(0, 0.72fr) repeat(3, minmax(0, 1fr)); column-gap: 80px; align-items: start">
+<h2 style="margin: 0; font-size: 48px; line-height: 1.12; font-weight: 600; letter-spacing: -0.01em">What this means for building agent teams</h2>
+<p style="margin: 0; font-size: 31px; line-height: 1.42"><strong>Budget per call, not per team.</strong> Splitting a fixed budget across more calls silently starves each one. Report tokens per call and truncation alongside N.</p>
+<p style="margin: 0; font-size: 31px; line-height: 1.42"><strong>Measure headroom before adding agents.</strong> If a model solves each task every time or never, extra samples, votes and peer rounds have nothing to work with.</p>
+<p style="margin: 0; font-size: 31px; line-height: 1.42"><strong>Read the test behind a small win.</strong> Keep every program and fixture with its score. One unstated requirement decided our only delegation gain.</p>
+</section>
+
+<footer style="margin-top: 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 80px; font-size: 24px; line-height: 1.45; color: #4a525c">
+<p style="margin: 0">Gemma-4-31B-it at temperature 0.7 via SAIL; latency on one warmed Modal A100-80GB. BigCodeBench v0.1.1 (Zhuo et al., ICLR 2025). Evidence: 2,122 scored runs at source revision 546a937.</p>
+<p style="margin: 0">Post hoc panels re-score saved drafts and logs with the frozen evaluator; no new model calls. Limits: one model, 30 + 20 tasks, and one run per setting in Phases 2 and 3.</p>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":4608,"height":3456}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -469,3 +469,12 @@ not been retroactively attributed to an assistant.
 - Change: Revised poster headlines, chart guidance, delegation labels, outcome summary, task 843 example, and takeaway.
 - Reason: Make the observed outcomes and the role of random sentence length clear to poster readers.
 - Validation: Rendered and visually inspected the single-page poster with editable charts, dashed baselines, and the 20-task graphic.
+
+## 2026-11-30T14:13:01-05:00 — Mahir
+
+- Entry ID: 26cbcb33-9742-40cf-8a17-a12dfa04cd96
+- Assistant: Claude Code
+- Files: report/submission/claude-version
+- Change: Added a redesigned 48 x 36 in print poster (plus a 36 x 48 rotated copy), its HTML source, and a script reproducing three new post hoc analyses: per-call token caps, truncation of revised drafts, and per-task headroom.
+- Reason: Explain why coordination never beat the independent ensemble, and give Mahika and the print shop the same files; content keeps at least 0.5 in from every edge for the printer.
+- Validation: Ran analysis/poster_analyses.py on a 546a937 export: every number on the poster reproduced, including all 450 final votes. Both PDFs are one page at 48x36 / 36x48 in with Literata embedded and at least 0.62 in blank margin on every side. No model, Docker, or provider calls.
