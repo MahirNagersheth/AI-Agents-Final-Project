@@ -478,3 +478,12 @@ not been retroactively attributed to an assistant.
 - Change: Added a redesigned 48 x 36 in print poster (plus a 36 x 48 rotated copy), its HTML source, and a script reproducing three new post hoc analyses: per-call token caps, truncation of revised drafts, and per-task headroom.
 - Reason: Explain why coordination never beat the independent ensemble, and give Mahika and the print shop the same files; content keeps at least 0.5 in from every edge for the printer.
 - Validation: Ran analysis/poster_analyses.py on a 546a937 export: every number on the poster reproduced, including all 450 final votes. Both PDFs are one page at 48x36 / 36x48 in with Literata embedded and at least 0.62 in blank margin on every side. No model, Docker, or provider calls.
+
+## 2026-11-30T14:18:02-05:00 — Mahir
+
+- Entry ID: 048599ad-847b-49c9-9e9b-c01a414461e1
+- Assistant: Claude Code
+- Files: report/submission/claude-version/paper
+- Change: Added an ACL LaTeX revision of the report with a new results subsection and figure on per-call caps, truncated revisions and per-task headroom, sections matching the course list, and audit detail moved to the appendix.
+- Reason: Bring the paper in line with the poster's post hoc analyses and the required report sections for Mahika to validate before the Dec 4 deadline.
+- Validation: Figure 2 drawn from poster_analyses.py outputs and inspected; every stated number checked against that script's run on a 546a937 export. NOT compiled: no LaTeX engine was available, so the page count and rendering are unverified.

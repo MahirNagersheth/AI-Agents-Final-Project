@@ -1,0 +1,6 @@
+N,tokens_per_call,passing_before,broken,broken_cut_off,broken_with_room,broken_share
+1,2000,88,4,0,4,0.0455
+2,1000,184,6,0,6,0.0326
+4,500,287,38,30,8,0.1324
+8,250,187,114,114,0,0.6096
+16,125,44,43,43,0,0.9773
