@@ -460,3 +460,12 @@ not been retroactively attributed to an assistant.
 - Change: Revised phase labels and poster baselines, added the paired fresh-task stage and token analysis, refreshed the report and poster, and scoped a Kimi cross-model replication.
 - Reason: Address Mahika’s poster review, make the tested single-agent comparison explicit, and estimate the cost of checking whether the delegation result transfers to another model.
 - Validation: Checked both one-shot series in the editable charts, inspected rendered report and poster, verified print dimensions, both author IDs, absence of em dashes, and source archive integrity. Queried the SAIL catalog without launching inference.
+
+## 2026-11-30T01:43:17-05:00 — Mahir
+
+- Entry ID: 8090a5c5-2a30-42d8-97b2-e006881c9e65
+- Assistant: Codex
+- Files: report/submission/FinQL-poster.pdf, report/submission/FinQL-poster.pptx
+- Change: Revised poster headlines, chart guidance, delegation labels, outcome summary, task 843 example, and takeaway.
+- Reason: Make the observed outcomes and the role of random sentence length clear to poster readers.
+- Validation: Rendered and visually inspected the single-page poster with editable charts, dashed baselines, and the 20-task graphic.
