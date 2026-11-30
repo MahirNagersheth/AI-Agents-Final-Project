@@ -12,6 +12,7 @@ We compared a single Gemma-4-31B-it answer, independent samples with exact-code 
 | Phase 1 Docker replay | All 450 coordinated cells. Measures changes between draft stages and checks which candidate the vote selected. |
 | Phase 1 Modal | Six preselected tasks × 2 replicates × 11 settings = 132 timed cells. One warmed A100-80GB deployment, concurrency four. |
 | Phase 2 SAIL | Same 30 tasks × 1 replicate × 16 settings = 480 cells **per budget**, 960 total. Both budgets have complete, disjoint teammate shards. |
+| Phase 3 SAIL | 20 fresh eligible tasks × 2 reviewed systems = 40 cells at 24k. Both authors contributed 20 cells. |
 
 SAIL replicate IDs are local labels. The provider does not expose a pinned model revision. The Phase 2 observations at each budget were collected in separate runs. Only the Modal cohort supports deployment timing comparisons.
 
@@ -65,19 +66,19 @@ At 24k and N=8 both methods passed exactly the same tasks, so resampling the obs
 
 **Resource use.** At 6k and N=1, the ensemble averaged 347 output tokens per cell versus 1,170 for self-critique in the coordinated condition. At N=16 the corresponding means were 4,938 and 5,993. Revision output includes generated solution code. Peer message bytes, input usage and output usage measure different resources. Dollar costs remain unknown.
 
-**Decomposability (H2).** Approved labels divide these tasks into 14 decomposable and 16 monolithic. At 24k and N=16 the peer-minus-ensemble gap was −4/14 on decomposable tasks and −2/16 on monolithic tasks. At N=8 it was zero in both groups. These descriptive contrasts do not establish a stratum-dependent crossover. Testing explicit division of labor would require agents assigned distinct subtasks.
+**Decomposability (H2).** Approved labels divide these tasks into 14 decomposable and 16 monolithic. At 24k and N=16 the peer-minus-ensemble gap was −4/14 on decomposable tasks and −2/16 on monolithic tasks. At N=8 it was zero in both groups. These descriptive contrasts do not establish a stratum-dependent crossover. Phase 3 then tested explicit division of labor on 20 fresh tasks.
+
+## Phase 3: Explicit delegation on fresh tasks
+
+The executed Phase 3 comparison assigned a manager three workers with separate implementation tasks, then compared it with one coding agent. Both systems received a final review step and the same 24k output cap. Mahika and Mahir each ran 10 of the 20 eligible tasks under both conditions. The team passed 13/20 and the single agent passed 12/20. Both passed 12 tasks, both failed seven, and the only discordant task was 843. Its published sentence-length check depends on a random draw and a word-count requirement absent from the prompt. The paired difference was +5 percentage points (exact McNemar p = 1.0). [Frozen grid](research/FRESH20_GRID.md) · [Merged results and case traces](https://github.com/MahirNagersheth/AI-Agents-Final-Project/tree/546a937/analysis/fresh20)
+
+The team used more input and output on every task. It averaged 2.59 times the single agent's output and used a median of 1,081 extra output tokens per task. Across both systems, the final review consumed 16,861 of 50,969 output tokens (33.1%). It edited 22 of 40 programs, with zero changes to the published-test verdict. An earlier Phase 3 proposal considered a 60-task weighted-allocation study. The final frozen study answers the explicit-delegation question on 20 tasks.
 
 ## Scope and delivery
 
-The completed contribution is a fixed-budget baseline comparison, a matched peer-access control, a two-budget sensitivity study, a functional draft audit and a deployment-specific timing measurement. The selected tasks, one model, hosted revision uncertainty, single Phase 2 replicate and repeated use of the development cohort limit generalization. The 12k intermediate grid, final-stage-weighted allocation, fresh-task confirmation and expanded Modal cohort in the Phase 2 plan remain proposals. The current evidence can support a submission even if those extensions do not finish. [Research plan](research/PHASE2_PLAN.md)
+Phase 1 established accuracy and deployment-specific latency baselines (990 accuracy and 132 timing cells). Phase 2 tested budget and peer access (480 cells at each of two budgets). Phase 3 tested fresh-task delegation (40 cells). Together these studies comprise 2,122 scoring cells. Both teammates contributed 995 accuracy cells apiece, and Mahika ran the 132-cell timing cohort. Pilot, calibration, and Docker replays have separate diagnostic roles.
 
-| Deliverable | What is ready | What remains |
-|---|---|---|
-| Research report | Audited scores, paired effects, budget comparison, draft transitions and Modal timing | Integrate this analysis into the ACL LaTeX paper. Complete verified related work, concrete examples, ethics, limitations and both authors’ contributions. Compile and review the 6–9-page main text and submit the PDF. |
-| Poster and presentation | Budget comparison figure, accuracy and latency figures, revision counts | Assemble and print the poster for the assigned Dec 1 or 3 session. Both teammates should be able to explain the controls, correction and uncertainty. |
-| Reproducibility | Four Phase 2 shards and manifests, frozen task labels, both audit reports and analysis code | Check staff access through a credential-free submission copy and verify final report numbers against the archived results. |
-
-The course report is due Dec 4 at 11:59 PM. [Course guidance](https://www.cmu-agents.com/#/project)
+The [report, print poster, and editable sources](report/submission/) cover all three phases. The source archive includes the underlying outcome tables and token accounting. A [proposed second-model replication](research/KIMI_REPLICATION.md) addresses transfer to Kimi; it is outside these reported Gemma results.
 
 ## Reproduce
 

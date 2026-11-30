@@ -451,3 +451,12 @@ not been retroactively attributed to an assistant.
 - Change: Published the final research report and print poster with their editable sources.
 - Reason: Give both authors a versioned copy of the verified deliverables.
 - Validation: All four staged deliverables are byte-identical to the reviewed local copies.
+
+## 2026-11-30T01:28:05-05:00 — Mahir
+
+- Entry ID: 99e2166d-69da-4e5b-bca5-ae49a66d372a
+- Assistant: Codex
+- Files: ANALYSIS.md, research/KIMI_REPLICATION.md, report/submission
+- Change: Revised phase labels and poster baselines, added the paired fresh-task stage and token analysis, refreshed the report and poster, and scoped a Kimi cross-model replication.
+- Reason: Address Mahika’s poster review, make the tested single-agent comparison explicit, and estimate the cost of checking whether the delegation result transfers to another model.
+- Validation: Checked both one-shot series in the editable charts, inspected rendered report and poster, verified print dimensions, both author IDs, absence of em dashes, and source archive integrity. Queried the SAIL catalog without launching inference.
