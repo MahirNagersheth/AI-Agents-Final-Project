@@ -442,3 +442,12 @@ not been retroactively attributed to an assistant.
 - Change: Integrated fresh cohort and scoped helpers, restoring the populated Mahir CSV from the commit named in the annotation record.
 - Reason: The cohort branch retained a blank Mahir template; the restored file matches the existing manifest checksum.
 - Validation: Both CSV checksums, 19/20 initial agreement, reconciled task 130, 14/6 strata, eligibility order, disjoint 10/10 task shards, 46 tests passed.
+
+## 2026-11-30T01:07:10-05:00 — Mahir
+
+- Entry ID: 1c8498f9-b2b2-4f0d-b650-8548355e91c4
+- Assistant: Codex
+- Files: report/submission/FinQL-report.pdf, report/submission/FinQL-report-source.zip, report/submission/FinQL-poster.pdf, report/submission/FinQL-poster.pptx
+- Change: Published the final research report and print poster with their editable sources.
+- Reason: Give both authors a versioned copy of the verified deliverables.
+- Validation: All four staged deliverables are byte-identical to the reviewed local copies.
