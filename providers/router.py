@@ -71,7 +71,17 @@ def _openai_generate(prompt, *, base_url, api_key, model, max_tokens, seed, tool
     text = resp.choices[0].message.content or ""
     if resp.usage is None or resp.usage.completion_tokens is None:
         raise ValueError("Provider omitted actual token usage")
-    return Completion(text=text, output_tokens=resp.usage.completion_tokens,
+    usage = resp.usage
+    metadata = {
+        "response_model": getattr(resp, "model", None),
+        "service_tier": getattr(resp, "service_tier", None),
+        "usage": usage.model_dump(exclude_none=True)
+                 if hasattr(usage, "model_dump")
+                 else {"completion_tokens": usage.completion_tokens,
+                       "prompt_tokens": usage.prompt_tokens},
+    }
+    return Completion(text=text, provider_metadata=metadata,
+                      output_tokens=usage.completion_tokens,
                       latency_s=latency, raw=resp, input_tokens=resp.usage.prompt_tokens,
                       finish_reason=resp.choices[0].finish_reason)
 

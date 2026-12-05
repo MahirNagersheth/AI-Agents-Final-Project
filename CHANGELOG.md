@@ -469,3 +469,12 @@ not been retroactively attributed to an assistant.
 - Change: Revised poster headlines, chart guidance, delegation labels, outcome summary, task 843 example, and takeaway.
 - Reason: Make the observed outcomes and the role of random sentence length clear to poster readers.
 - Validation: Rendered and visually inspected the single-page poster with editable charts, dashed baselines, and the 20-task graphic.
+
+## 2026-12-05T12:50:34-05:00 — Mahika
+
+- Entry ID: 3b0a5f2c-2453-4591-b0c1-fb2579f880ae
+- Assistant: Codex
+- Files: core/types.py, providers/router.py, providers/checkpoints.py, tests/test_checkpoints.py
+- Change: Preserve provider usage details for Kimi calibration
+- Reason: Audit returned model, service tier, and reasoning-token breakdown on checkpoint replay
+- Validation: SAIL routing and checkpoint tests passed without provider calls
