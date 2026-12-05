@@ -59,6 +59,8 @@ def _openai_generate(prompt, *, base_url, api_key, model, max_tokens, seed, tool
                   max_tokens=max_tokens, temperature=config.FROZEN["temperature"])
     # Some providers (SAIL) reject the `seed` parameter. Send it only when given;
     # callers pass seed=None for providers that do not support it.
+    if model == "moonshotai/Kimi-K3.1-Pro" and "reasoning_effort" in config.FROZEN:
+        kwargs["reasoning_effort"] = config.FROZEN["reasoning_effort"]
     if seed is not None:
         kwargs["seed"] = seed
     if tools:

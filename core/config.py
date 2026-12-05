@@ -64,3 +64,11 @@ FROZEN = {
     "output_usd_per_million": None,
     "exec_timeout_s": 30,
 }
+
+# Opt in for the prospective Kimi calibration; the manifest records the mode.
+if os.environ.get("KIMI_REASONING_EFFORT"):
+    if FROZEN["model_id"] != "moonshotai/Kimi-K3.1-Pro":
+        raise ValueError("KIMI_REASONING_EFFORT requires the Kimi pilot model")
+    if os.environ["KIMI_REASONING_EFFORT"] != "low":
+        raise ValueError("Only low effort has been probed for this calibration")
+    FROZEN["reasoning_effort"] = "low"

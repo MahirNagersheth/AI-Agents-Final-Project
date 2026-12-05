@@ -478,3 +478,12 @@ not been retroactively attributed to an assistant.
 - Change: Preserve provider usage details for Kimi calibration
 - Reason: Audit returned model, service tier, and reasoning-token breakdown on checkpoint replay
 - Validation: SAIL routing and checkpoint tests passed without provider calls
+
+## 2026-12-05T13:49:24-05:00 — Mahika
+
+- Entry ID: b20b6c52-cf99-4f15-b6b8-c1a5ac23b5c1
+- Assistant: Codex
+- Files: core/config.py, providers/router.py
+- Change: Add explicit low reasoning effort for Kimi calibration
+- Reason: Default planning exhausted the 2000-token cap; the low-effort Task 2 probe returned three assignments
+- Validation: Routing and checkpoint tests passed; offline request check verified low effort and unchanged stage cap
