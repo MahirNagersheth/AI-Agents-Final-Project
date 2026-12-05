@@ -487,3 +487,12 @@ not been retroactively attributed to an assistant.
 - Change: Added an ACL LaTeX revision of the report with a new results subsection and figure on per-call caps, truncated revisions and per-task headroom, sections matching the course list, and audit detail moved to the appendix.
 - Reason: Bring the paper in line with the poster's post hoc analyses and the required report sections for Mahika to validate before the Dec 4 deadline.
 - Validation: Figure 2 drawn from poster_analyses.py outputs and inspected; every stated number checked against that script's run on a 546a937 export. NOT compiled: no LaTeX engine was available, so the page count and rendering are unverified.
+
+## 2026-12-05T16:25:45-05:00 — Mahika
+
+- Entry ID: a75c8aad-fd0d-44d4-bd55-281e52c57ccb
+- Assistant: Codex
+- Files: report/submission/gemma-kimi-version
+- Change: Add ACL report with Kimi delegation replication
+- Reason: Share the updated report and editable source for joint review
+- Validation: Compiled PDF; required sections fit within nine pages; checked Kimi table against the three replicate summaries
