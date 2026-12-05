@@ -487,3 +487,12 @@ not been retroactively attributed to an assistant.
 - Change: Add explicit low reasoning effort for Kimi calibration
 - Reason: Default planning exhausted the 2000-token cap; the low-effort Task 2 probe returned three assignments
 - Validation: Routing and checkpoint tests passed; offline request check verified low effort and unchanged stage cap
+
+## 2026-12-05T16:18:35-05:00 — Mahika
+
+- Entry ID: 8115f877-1996-49a4-9fcd-79ae43e43c81
+- Assistant: Codex
+- Files: analysis/kimi/fresh20-replicates.md
+- Change: Record the three-replicate Kimi delegation comparison
+- Reason: Preserve the task-paired accuracy and token results for the final report
+- Validation: Verified 120 unique cells on 20 tasks; paired task bootstrap used 10000 resamples
