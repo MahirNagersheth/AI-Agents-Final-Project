@@ -585,3 +585,12 @@ not been retroactively attributed to an assistant.
 - Change: Merged mahir/report-wording-fixes and kimi-pilot-accounting into gemma-kimi-report (kept both changelog histories), set per-author email addresses, reduced three figure widths so the main text fits in nine pages after the wording additions, and rebuilt the PDF.
 - Reason: Combine the wording/tone fixes and Kimi data on the submission branch and keep the main text within the nine-page limit before the Dec 7 deadline.
 - Validation: Rebuilt with TeX Live: 0 undefined references/citations, no overfull boxes, figures legible; Contributions (last main-text section) ends on page 9 with references on page 10. No new model calls.
+
+## 2026-12-07T16:18:57-05:00 — Mahika
+
+- Entry ID: c8355c1e-e295-41bc-9234-10583cd23542
+- Assistant: Claude
+- Files: report/submission/gemma-kimi-version/Team33_AI_Agents_Project_Report.pdf, report/submission/gemma-kimi-version/README.md
+- Change: Renamed the final report PDF to Team33_AI_Agents_Project_Report.pdf and updated the README reference.
+- Reason: Match the team's submission naming for the Canvas upload and repository.
+- Validation: git mv preserves the file; README reference updated; no content change. No model calls.

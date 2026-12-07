@@ -1,6 +1,6 @@
 # Gemma and Kimi report for review
 
-The compiled report is Coding-Agents-Gemma-Kimi.pdf. The editable ACL paper, bibliography and figures are under paper/. Build from that directory with latexmk -pdf main.tex.
+The compiled report is Team33_AI_Agents_Project_Report.pdf. The editable ACL paper, bibliography and figures are under paper/. Build from that directory with latexmk -pdf main.tex.
 
 ## Review against the experiment records
 
