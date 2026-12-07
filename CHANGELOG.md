@@ -469,3 +469,48 @@ not been retroactively attributed to an assistant.
 - Change: Revised poster headlines, chart guidance, delegation labels, outcome summary, task 843 example, and takeaway.
 - Reason: Make the observed outcomes and the role of random sentence length clear to poster readers.
 - Validation: Rendered and visually inspected the single-page poster with editable charts, dashed baselines, and the 20-task graphic.
+
+## 2026-12-05T12:50:34-05:00 — Mahika
+
+- Entry ID: 3b0a5f2c-2453-4591-b0c1-fb2579f880ae
+- Assistant: Codex
+- Files: core/types.py, providers/router.py, providers/checkpoints.py, tests/test_checkpoints.py
+- Change: Preserve provider usage details for Kimi calibration
+- Reason: Audit returned model, service tier, and reasoning-token breakdown on checkpoint replay
+- Validation: SAIL routing and checkpoint tests passed without provider calls
+
+## 2026-12-05T13:49:24-05:00 — Mahika
+
+- Entry ID: b20b6c52-cf99-4f15-b6b8-c1a5ac23b5c1
+- Assistant: Codex
+- Files: core/config.py, providers/router.py
+- Change: Add explicit low reasoning effort for Kimi calibration
+- Reason: Default planning exhausted the 2000-token cap; the low-effort Task 2 probe returned three assignments
+- Validation: Routing and checkpoint tests passed; offline request check verified low effort and unchanged stage cap
+
+## 2026-12-05T16:18:35-05:00 — Mahika
+
+- Entry ID: 8115f877-1996-49a4-9fcd-79ae43e43c81
+- Assistant: Codex
+- Files: analysis/kimi/fresh20-replicates.md
+- Change: Record the three-replicate Kimi delegation comparison
+- Reason: Preserve the task-paired accuracy and token results for the final report
+- Validation: Verified 120 unique cells on 20 tasks; paired task bootstrap used 10000 resamples
+
+## 2026-12-06T18:53:03-05:00 — Mahika
+
+- Entry ID: ba9b892a-338f-4ed0-8def-39570fd593d8
+- Assistant: Codex
+- Files: results/kimi-mahika-low-fresh20.jsonl.sqlite3, results/kimi-mahika-low-fresh20-reps-2-3.jsonl.sqlite3
+- Change: Publish Kimi fresh20 call-level SQLite checkpoints
+- Reason: Let Mahir inspect prompts, worker replies, and provider token accounting across all three replicates
+- Validation: SQLite integrity passed for both databases; verified 160 and 320 referenced calls have saved responses
+
+## 2026-12-06T19:01:41-05:00 — Mahika
+
+- Entry ID: 724a6b5f-20fe-44b8-889d-fbc6e46f16bc
+- Assistant: Claude
+- Files: results/kimi-mahika-low-fresh20.jsonl.sqlite3, results/kimi-mahika-low-fresh20-reps-2-3.jsonl.sqlite3
+- Change: Published the two Kimi fresh-20 call checkpoints (replicate 1: 160 calls; replicates 2-3: 320 calls) as standalone SQLite databases on mahika/kimi-pilot-accounting.
+- Reason: Mahir needs the call traces alongside the summary JSONL for review and reproducibility.
+- Validation: PRAGMA integrity_check=ok on both (read-only); every (experiment_id, call_id) referenced in the JSONL matched a state='done' row with non-null response (160/160 and 320/320, zero missing); no active non-empty -wal. No new model calls.

@@ -33,6 +33,7 @@ class Completion:
     input_tokens: int | None = None
     finish_reason: str | None = None
     call_id: str | None = None
+    provider_metadata: dict = field(default_factory=dict)
 
 
 @dataclass
