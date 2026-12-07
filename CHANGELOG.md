@@ -496,3 +496,21 @@ not been retroactively attributed to an assistant.
 - Change: Record the three-replicate Kimi delegation comparison
 - Reason: Preserve the task-paired accuracy and token results for the final report
 - Validation: Verified 120 unique cells on 20 tasks; paired task bootstrap used 10000 resamples
+
+## 2026-12-06T18:53:03-05:00 — Mahika
+
+- Entry ID: ba9b892a-338f-4ed0-8def-39570fd593d8
+- Assistant: Codex
+- Files: results/kimi-mahika-low-fresh20.jsonl.sqlite3, results/kimi-mahika-low-fresh20-reps-2-3.jsonl.sqlite3
+- Change: Publish Kimi fresh20 call-level SQLite checkpoints
+- Reason: Let Mahir inspect prompts, worker replies, and provider token accounting across all three replicates
+- Validation: SQLite integrity passed for both databases; verified 160 and 320 referenced calls have saved responses
+
+## 2026-12-06T19:01:41-05:00 — Mahika
+
+- Entry ID: 724a6b5f-20fe-44b8-889d-fbc6e46f16bc
+- Assistant: Claude
+- Files: results/kimi-mahika-low-fresh20.jsonl.sqlite3, results/kimi-mahika-low-fresh20-reps-2-3.jsonl.sqlite3
+- Change: Published the two Kimi fresh-20 call checkpoints (replicate 1: 160 calls; replicates 2-3: 320 calls) as standalone SQLite databases on mahika/kimi-pilot-accounting.
+- Reason: Mahir needs the call traces alongside the summary JSONL for review and reproducibility.
+- Validation: PRAGMA integrity_check=ok on both (read-only); every (experiment_id, call_id) referenced in the JSONL matched a state='done' row with non-null response (160/160 and 320/320, zero missing); no active non-empty -wal. No new model calls.
