@@ -67,6 +67,22 @@ class CheckpointTests(unittest.TestCase):
         self.assertEqual(calls[-1], 'MAHIKA')
         self.assertNotIn('sensitive provider text', self.path.read_bytes().decode(errors='ignore'))
 
+    def test_usage_breakdown_survives_replay_without_double_counting(self):
+        metadata = {"response_model": "pilot-model", "service_tier": None,
+                    "usage": {"completion_tokens": 9,
+                              "completion_tokens_details": {"reasoning_tokens": 4}}}
+        send = unittest.mock.Mock(return_value=Completion(
+            "ok", 9, 0.1, input_tokens=2, provider_metadata=metadata))
+        session = self.session(send)
+        with session.cell(["pilot"]):
+            session.generate(**request())
+        resumed = self.session(send)
+        with resumed.cell(["pilot"]):
+            replay = resumed.generate(**request())
+            self.assertEqual(replay.provider_metadata, metadata)
+            self.assertEqual(replay.output_tokens, 9)
+        send.assert_called_once()
+
     def test_unknown_outcome_blocks_until_explicit_retry(self):
         session = self.session(lambda *a, **kw: (_ for _ in ()).throw(TimeoutError()))
         with session.cell(['task']):

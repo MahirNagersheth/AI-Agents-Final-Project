@@ -59,6 +59,8 @@ def _openai_generate(prompt, *, base_url, api_key, model, max_tokens, seed, tool
                   max_tokens=max_tokens, temperature=config.FROZEN["temperature"])
     # Some providers (SAIL) reject the `seed` parameter. Send it only when given;
     # callers pass seed=None for providers that do not support it.
+    if model == "moonshotai/Kimi-K3.1-Pro" and "reasoning_effort" in config.FROZEN:
+        kwargs["reasoning_effort"] = config.FROZEN["reasoning_effort"]
     if seed is not None:
         kwargs["seed"] = seed
     if tools:
@@ -71,7 +73,17 @@ def _openai_generate(prompt, *, base_url, api_key, model, max_tokens, seed, tool
     text = resp.choices[0].message.content or ""
     if resp.usage is None or resp.usage.completion_tokens is None:
         raise ValueError("Provider omitted actual token usage")
-    return Completion(text=text, output_tokens=resp.usage.completion_tokens,
+    usage = resp.usage
+    metadata = {
+        "response_model": getattr(resp, "model", None),
+        "service_tier": getattr(resp, "service_tier", None),
+        "usage": usage.model_dump(exclude_none=True)
+                 if hasattr(usage, "model_dump")
+                 else {"completion_tokens": usage.completion_tokens,
+                       "prompt_tokens": usage.prompt_tokens},
+    }
+    return Completion(text=text, provider_metadata=metadata,
+                      output_tokens=usage.completion_tokens,
                       latency_s=latency, raw=resp, input_tokens=resp.usage.prompt_tokens,
                       finish_reason=resp.choices[0].finish_reason)
 
