@@ -576,3 +576,12 @@ not been retroactively attributed to an assistant.
 - Change: Published the two Kimi fresh-20 call checkpoints (replicate 1: 160 calls; replicates 2-3: 320 calls) as standalone SQLite databases on mahika/kimi-pilot-accounting.
 - Reason: Mahir needs the call traces alongside the summary JSONL for review and reproducibility.
 - Validation: PRAGMA integrity_check=ok on both (read-only); every (experiment_id, call_id) referenced in the JSONL matched a state='done' row with non-null response (160/160 and 320/320, zero missing); no active non-empty -wal. No new model calls.
+
+## 2026-12-07T11:11:11-05:00 — Mahika
+
+- Entry ID: 3920f8d5-46c9-47e4-9f7d-6ca010121d3a
+- Assistant: Claude
+- Files: report/submission/gemma-kimi-version/paper/main.tex, report/submission/gemma-kimi-version/Coding-Agents-Gemma-Kimi.pdf
+- Change: Merged mahir/report-wording-fixes and kimi-pilot-accounting into gemma-kimi-report (kept both changelog histories), set per-author email addresses, reduced three figure widths so the main text fits in nine pages after the wording additions, and rebuilt the PDF.
+- Reason: Combine the wording/tone fixes and Kimi data on the submission branch and keep the main text within the nine-page limit before the Dec 7 deadline.
+- Validation: Rebuilt with TeX Live: 0 undefined references/citations, no overfull boxes, figures legible; Contributions (last main-text section) ends on page 9 with references on page 10. No new model calls.

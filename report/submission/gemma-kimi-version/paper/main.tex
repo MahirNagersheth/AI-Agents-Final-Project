@@ -12,7 +12,7 @@
 \title{When Do Coding Agents Benefit from Coordination?}
 \author{\textbf{Mahir Nagersheth} \qquad \textbf{Mahika Gunjkar}\\
 Carnegie Mellon University\\
-\texttt{\{mnagersh,mgunjkar\}@andrew.cmu.edu}}
+\texttt{mnagersh@andrew.cmu.edu} \qquad \texttt{mgunjkar@andrew.cmu.edu}}
 
 \begin{document}
 \maketitle
@@ -123,7 +123,7 @@ Raising the ceiling from 6k to 24k changed peer revision most at large $N$ (Figu
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.92\textwidth]{figures/budget.pdf}
+\includegraphics[width=.74\textwidth]{figures/budget.pdf}
 \caption{Pass counts on the same 30 tasks at two total output ceilings, one run per setting. Dashed lines: one-shot single agent (13/30 at 6k, 14/30 at 24k). Lines connect separately generated settings.}
 \label{fig:budget}
 \end{figure*}
@@ -149,7 +149,7 @@ Figure~\ref{fig:mech} summarizes the three post hoc analyses.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/mechanisms.pdf}
+\includegraphics[width=.80\textwidth]{figures/mechanisms.pdf}
 \caption{Post hoc analyses of the archived runs. (a) Each Phase~2 setting placed by its per-call output cap; filled markers 6k, hollow 24k; shaded band 13--16 tasks. (b) Outcomes of the 790 Phase~1 revisions that started from a passing draft, by group size and per-call cap. (c) Passes in 15 independent one-shot attempts for each development task.}
 \label{fig:mech}
 \end{figure*}
@@ -191,7 +191,7 @@ Choose either passing version (oracle) & 797\\\bottomrule
 The learned selector recovered 196 passing selections relative to always accepting the revision. Keeping the older draft recovered 198. Averaging the pass-rate difference within each held-out task gives $+4.16$ points for the selector relative to accepting every revision (95\% interval $[+1.92,+6.65]$), and $-0.035$ points relative to keeping the original ($[-0.180,+0.075]$). Only seven pairs offered a passing revision when the older draft failed. The simplest fallback, keeping the original, therefore already captures 790 of the 797 attainable passes (Table~\ref{tab:selector}).
 
 \begin{figure*}[t]
-\centering\includegraphics[width=.80\textwidth]{figures/fresh_cost.pdf}
+\centering\includegraphics[width=.56\textwidth]{figures/fresh_cost.pdf}
 \caption{Actual output for the two reviewed Gemma systems on each fresh task. A vertical line links the two runs on the same prompt. The team generated more tokens on every task, including the seven neither system solved. Both received a 24,000-token ceiling.}\label{fig:freshcost}
 \end{figure*}
 
