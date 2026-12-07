@@ -523,3 +523,12 @@ not been retroactively attributed to an assistant.
 - Change: Tone pass on the Gemma-Kimi report: lead with what each experiment showed and what the paper contributes (intro findings and contributions, abstract ending, results, discussion, conclusion), and phrase limitations as scope. No claim strengthened beyond the data; Limitations section retained.
 - Reason: Present the work by what it established rather than by what did not help, before the Dec 7 submission.
 - Validation: Each replacement matched exactly once; reworded claims re-checked against Tables 2-6 and the selector summary (Table 5 counts are on the 4,647 unique pairs). PDF NOT rebuilt (no LaTeX available), so page count and the committed PDF are not yet updated. No model calls.
+
+## 2026-12-06T20:26:22-05:00 — Mahir
+
+- Entry ID: 883afcf4-5f7c-4363-92af-0ca16e2537fb
+- Assistant: Claude Code
+- Files: .env, .env.example
+- Change: Stopped tracking .env and replaced the four credential values in .env.example with blank placeholders (variable names and public base URLs kept). .env stays in .gitignore.
+- Reason: Provider keys were committed to the repository; they must not remain in the tracked tree before course staff get access. Keys still need rotating because earlier commits keep the old values.
+- Validation: No key-shaped strings remain in .env.example; .env removed from the index only. Keys NOT rotated by this change and history NOT rewritten.
