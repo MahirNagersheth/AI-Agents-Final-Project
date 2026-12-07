@@ -514,3 +514,12 @@ not been retroactively attributed to an assistant.
 - Change: Wording and logic pass on the Gemma-Kimi report: fixed contradictory or overstated sentences (never-solved tasks vs 3,906 Phase 1 drafts; concurrency-four timing; conclusion hedging and peer-revision-only latency claim; team not manager at 2.6x; calibration vs development tasks); stated H1/H2 plainly; added an intro findings paragraph; merged the duplicate selection paragraphs in Related work and moved the cohort sentence to Data; defined SAIL and the ensemble once; named Kimi runs consistently; made the credentials sentence accurate; added the repository URL to Reproducibility.
 - Reason: Make every claim match the results it rests on and read as a research paper before the Dec 7 submission.
 - Validation: Each replacement matched exactly once; every \ref has a matching \label. Arithmetic in the text re-checked against tables. PDF NOT rebuilt (no LaTeX on this machine), so page count and the committed PDF are not yet updated. No model calls.
+
+## 2026-12-06T20:26:09-05:00 — Mahir
+
+- Entry ID: 8267dfca-af08-4ce9-9286-b4cd7abfebec
+- Assistant: Claude Code
+- Files: report/submission/gemma-kimi-version/paper/main.tex
+- Change: Tone pass on the Gemma-Kimi report: lead with what each experiment showed and what the paper contributes (intro findings and contributions, abstract ending, results, discussion, conclusion), and phrase limitations as scope. No claim strengthened beyond the data; Limitations section retained.
+- Reason: Present the work by what it established rather than by what did not help, before the Dec 7 submission.
+- Validation: Each replacement matched exactly once; reworded claims re-checked against Tables 2-6 and the selector summary (Table 5 counts are on the 4,647 unique pairs). PDF NOT rebuilt (no LaTeX available), so page count and the committed PDF are not yet updated. No model calls.
