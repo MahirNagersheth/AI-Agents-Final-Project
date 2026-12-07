@@ -496,3 +496,12 @@ not been retroactively attributed to an assistant.
 - Change: Add ACL report with Kimi delegation replication
 - Reason: Share the updated report and editable source for joint review
 - Validation: Compiled PDF; required sections fit within nine pages; checked Kimi table against the three replicate summaries
+
+## 2026-12-06T19:59:00-05:00 — Mahika
+
+- Entry ID: 1175673a-7dc5-4a63-9c81-dec7e078f672
+- Assistant: Claude
+- Files: report/submission/gemma-kimi-version/paper/main.tex, report/submission/gemma-kimi-version/Coding-Agents-Gemma-Kimi.pdf
+- Change: Applied Mahir's Dec 6 report feedback in report/submission/gemma-kimi-version: cited Gemma (546a937) and Kimi (c07d6bf; results-only ee4497e) evidence separately in Reproducibility; named Gemma in the Fig. 3 caption, Section 5.5 opening and the task-843 conclusion; stated Kimi model and temperature 0.7 in Section 4.1; documented the Phase 3 bootstrap draw count in Section 4.4; added the per-call-cap recommendation to the abstract and a Kimi-pilot plus within-model output-ratio paragraph to the Discussion; added babel english and rebuilt to fix midword hyphenation. Replaced the compiled PDF.
+- Reason: Address reviewer feedback and fix PDF typography before the Dec 7 submission.
+- Validation: Rebuilt with TeX Live: 0 undefined references/citations, no overfull boxes >5pt, correct English hyphenation, main text within 9 pages, references on page 9. Phase 3 interval [0,+15] reproduced from the paired outcomes at 10,000 draws. No new model calls.
