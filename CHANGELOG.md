@@ -505,3 +505,12 @@ not been retroactively attributed to an assistant.
 - Change: Applied Mahir's Dec 6 report feedback in report/submission/gemma-kimi-version: cited Gemma (546a937) and Kimi (c07d6bf; results-only ee4497e) evidence separately in Reproducibility; named Gemma in the Fig. 3 caption, Section 5.5 opening and the task-843 conclusion; stated Kimi model and temperature 0.7 in Section 4.1; documented the Phase 3 bootstrap draw count in Section 4.4; added the per-call-cap recommendation to the abstract and a Kimi-pilot plus within-model output-ratio paragraph to the Discussion; added babel english and rebuilt to fix midword hyphenation. Replaced the compiled PDF.
 - Reason: Address reviewer feedback and fix PDF typography before the Dec 7 submission.
 - Validation: Rebuilt with TeX Live: 0 undefined references/citations, no overfull boxes >5pt, correct English hyphenation, main text within 9 pages, references on page 9. Phase 3 interval [0,+15] reproduced from the paired outcomes at 10,000 draws. No new model calls.
+
+## 2026-12-06T20:12:31-05:00 — Mahir
+
+- Entry ID: 6b9be300-ccab-41b9-addf-bd4f66db5b5e
+- Assistant: Claude Code
+- Files: report/submission/gemma-kimi-version/paper/main.tex
+- Change: Wording and logic pass on the Gemma-Kimi report: fixed contradictory or overstated sentences (never-solved tasks vs 3,906 Phase 1 drafts; concurrency-four timing; conclusion hedging and peer-revision-only latency claim; team not manager at 2.6x; calibration vs development tasks); stated H1/H2 plainly; added an intro findings paragraph; merged the duplicate selection paragraphs in Related work and moved the cohort sentence to Data; defined SAIL and the ensemble once; named Kimi runs consistently; made the credentials sentence accurate; added the repository URL to Reproducibility.
+- Reason: Make every claim match the results it rests on and read as a research paper before the Dec 7 submission.
+- Validation: Each replacement matched exactly once; every \ref has a matching \label. Arithmetic in the text re-checked against tables. PDF NOT rebuilt (no LaTeX on this machine), so page count and the committed PDF are not yet updated. No model calls.
