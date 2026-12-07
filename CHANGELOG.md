@@ -487,3 +487,110 @@ not been retroactively attributed to an assistant.
 - Change: Added an ACL LaTeX revision of the report with a new results subsection and figure on per-call caps, truncated revisions and per-task headroom, sections matching the course list, and audit detail moved to the appendix.
 - Reason: Bring the paper in line with the poster's post hoc analyses and the required report sections for Mahika to validate before the Dec 4 deadline.
 - Validation: Figure 2 drawn from poster_analyses.py outputs and inspected; every stated number checked against that script's run on a 546a937 export. NOT compiled: no LaTeX engine was available, so the page count and rendering are unverified.
+
+## 2026-12-05T16:25:45-05:00 — Mahika
+
+- Entry ID: a75c8aad-fd0d-44d4-bd55-281e52c57ccb
+- Assistant: Codex
+- Files: report/submission/gemma-kimi-version
+- Change: Add ACL report with Kimi delegation replication
+- Reason: Share the updated report and editable source for joint review
+- Validation: Compiled PDF; required sections fit within nine pages; checked Kimi table against the three replicate summaries
+
+## 2026-12-06T19:59:00-05:00 — Mahika
+
+- Entry ID: 1175673a-7dc5-4a63-9c81-dec7e078f672
+- Assistant: Claude
+- Files: report/submission/gemma-kimi-version/paper/main.tex, report/submission/gemma-kimi-version/Coding-Agents-Gemma-Kimi.pdf
+- Change: Applied Mahir's Dec 6 report feedback in report/submission/gemma-kimi-version: cited Gemma (546a937) and Kimi (c07d6bf; results-only ee4497e) evidence separately in Reproducibility; named Gemma in the Fig. 3 caption, Section 5.5 opening and the task-843 conclusion; stated Kimi model and temperature 0.7 in Section 4.1; documented the Phase 3 bootstrap draw count in Section 4.4; added the per-call-cap recommendation to the abstract and a Kimi-pilot plus within-model output-ratio paragraph to the Discussion; added babel english and rebuilt to fix midword hyphenation. Replaced the compiled PDF.
+- Reason: Address reviewer feedback and fix PDF typography before the Dec 7 submission.
+- Validation: Rebuilt with TeX Live: 0 undefined references/citations, no overfull boxes >5pt, correct English hyphenation, main text within 9 pages, references on page 9. Phase 3 interval [0,+15] reproduced from the paired outcomes at 10,000 draws. No new model calls.
+
+## 2026-12-06T20:12:31-05:00 — Mahir
+
+- Entry ID: 6b9be300-ccab-41b9-addf-bd4f66db5b5e
+- Assistant: Claude Code
+- Files: report/submission/gemma-kimi-version/paper/main.tex
+- Change: Wording and logic pass on the Gemma-Kimi report: fixed contradictory or overstated sentences (never-solved tasks vs 3,906 Phase 1 drafts; concurrency-four timing; conclusion hedging and peer-revision-only latency claim; team not manager at 2.6x; calibration vs development tasks); stated H1/H2 plainly; added an intro findings paragraph; merged the duplicate selection paragraphs in Related work and moved the cohort sentence to Data; defined SAIL and the ensemble once; named Kimi runs consistently; made the credentials sentence accurate; added the repository URL to Reproducibility.
+- Reason: Make every claim match the results it rests on and read as a research paper before the Dec 7 submission.
+- Validation: Each replacement matched exactly once; every \ref has a matching \label. Arithmetic in the text re-checked against tables. PDF NOT rebuilt (no LaTeX on this machine), so page count and the committed PDF are not yet updated. No model calls.
+
+## 2026-12-06T20:26:09-05:00 — Mahir
+
+- Entry ID: 8267dfca-af08-4ce9-9286-b4cd7abfebec
+- Assistant: Claude Code
+- Files: report/submission/gemma-kimi-version/paper/main.tex
+- Change: Tone pass on the Gemma-Kimi report: lead with what each experiment showed and what the paper contributes (intro findings and contributions, abstract ending, results, discussion, conclusion), and phrase limitations as scope. No claim strengthened beyond the data; Limitations section retained.
+- Reason: Present the work by what it established rather than by what did not help, before the Dec 7 submission.
+- Validation: Each replacement matched exactly once; reworded claims re-checked against Tables 2-6 and the selector summary (Table 5 counts are on the 4,647 unique pairs). PDF NOT rebuilt (no LaTeX available), so page count and the committed PDF are not yet updated. No model calls.
+
+## 2026-12-06T20:26:22-05:00 — Mahir
+
+- Entry ID: 883afcf4-5f7c-4363-92af-0ca16e2537fb
+- Assistant: Claude Code
+- Files: .env, .env.example
+- Change: Stopped tracking .env and replaced the four credential values in .env.example with blank placeholders (variable names and public base URLs kept). .env stays in .gitignore.
+- Reason: Provider keys were committed to the repository; they must not remain in the tracked tree before course staff get access. Keys still need rotating because earlier commits keep the old values.
+- Validation: No key-shaped strings remain in .env.example; .env removed from the index only. Keys NOT rotated by this change and history NOT rewritten.
+## 2026-12-05T12:50:34-05:00 — Mahika
+
+- Entry ID: 3b0a5f2c-2453-4591-b0c1-fb2579f880ae
+- Assistant: Codex
+- Files: core/types.py, providers/router.py, providers/checkpoints.py, tests/test_checkpoints.py
+- Change: Preserve provider usage details for Kimi calibration
+- Reason: Audit returned model, service tier, and reasoning-token breakdown on checkpoint replay
+- Validation: SAIL routing and checkpoint tests passed without provider calls
+
+## 2026-12-05T13:49:24-05:00 — Mahika
+
+- Entry ID: b20b6c52-cf99-4f15-b6b8-c1a5ac23b5c1
+- Assistant: Codex
+- Files: core/config.py, providers/router.py
+- Change: Add explicit low reasoning effort for Kimi calibration
+- Reason: Default planning exhausted the 2000-token cap; the low-effort Task 2 probe returned three assignments
+- Validation: Routing and checkpoint tests passed; offline request check verified low effort and unchanged stage cap
+
+## 2026-12-05T16:18:35-05:00 — Mahika
+
+- Entry ID: 8115f877-1996-49a4-9fcd-79ae43e43c81
+- Assistant: Codex
+- Files: analysis/kimi/fresh20-replicates.md
+- Change: Record the three-replicate Kimi delegation comparison
+- Reason: Preserve the task-paired accuracy and token results for the final report
+- Validation: Verified 120 unique cells on 20 tasks; paired task bootstrap used 10000 resamples
+
+## 2026-12-06T18:53:03-05:00 — Mahika
+
+- Entry ID: ba9b892a-338f-4ed0-8def-39570fd593d8
+- Assistant: Codex
+- Files: results/kimi-mahika-low-fresh20.jsonl.sqlite3, results/kimi-mahika-low-fresh20-reps-2-3.jsonl.sqlite3
+- Change: Publish Kimi fresh20 call-level SQLite checkpoints
+- Reason: Let Mahir inspect prompts, worker replies, and provider token accounting across all three replicates
+- Validation: SQLite integrity passed for both databases; verified 160 and 320 referenced calls have saved responses
+
+## 2026-12-06T19:01:41-05:00 — Mahika
+
+- Entry ID: 724a6b5f-20fe-44b8-889d-fbc6e46f16bc
+- Assistant: Claude
+- Files: results/kimi-mahika-low-fresh20.jsonl.sqlite3, results/kimi-mahika-low-fresh20-reps-2-3.jsonl.sqlite3
+- Change: Published the two Kimi fresh-20 call checkpoints (replicate 1: 160 calls; replicates 2-3: 320 calls) as standalone SQLite databases on mahika/kimi-pilot-accounting.
+- Reason: Mahir needs the call traces alongside the summary JSONL for review and reproducibility.
+- Validation: PRAGMA integrity_check=ok on both (read-only); every (experiment_id, call_id) referenced in the JSONL matched a state='done' row with non-null response (160/160 and 320/320, zero missing); no active non-empty -wal. No new model calls.
+
+## 2026-12-07T11:11:11-05:00 — Mahika
+
+- Entry ID: 3920f8d5-46c9-47e4-9f7d-6ca010121d3a
+- Assistant: Claude
+- Files: report/submission/gemma-kimi-version/paper/main.tex, report/submission/gemma-kimi-version/Coding-Agents-Gemma-Kimi.pdf
+- Change: Merged mahir/report-wording-fixes and kimi-pilot-accounting into gemma-kimi-report (kept both changelog histories), set per-author email addresses, reduced three figure widths so the main text fits in nine pages after the wording additions, and rebuilt the PDF.
+- Reason: Combine the wording/tone fixes and Kimi data on the submission branch and keep the main text within the nine-page limit before the Dec 7 deadline.
+- Validation: Rebuilt with TeX Live: 0 undefined references/citations, no overfull boxes, figures legible; Contributions (last main-text section) ends on page 9 with references on page 10. No new model calls.
+
+## 2026-12-07T16:18:57-05:00 — Mahika
+
+- Entry ID: c8355c1e-e295-41bc-9234-10583cd23542
+- Assistant: Claude
+- Files: report/submission/gemma-kimi-version/Team33_AI_Agents_Project_Report.pdf, report/submission/gemma-kimi-version/README.md
+- Change: Renamed the final report PDF to Team33_AI_Agents_Project_Report.pdf and updated the README reference.
+- Reason: Match the team's submission naming for the Canvas upload and repository.
+- Validation: git mv preserves the file; README reference updated; no content change. No model calls.
