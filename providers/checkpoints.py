@@ -165,7 +165,9 @@ class Session:
                                (account.owner, account.deployment, call_id))
                 response = self.send(account, **request)
                 saved = {'text': response.text, 'output_tokens': response.output_tokens,
-                         'latency_s': response.latency_s, 'input_tokens': response.input_tokens, 'finish_reason': response.finish_reason}
+                         'latency_s': response.latency_s, 'input_tokens': response.input_tokens,
+                         'finish_reason': response.finish_reason,
+                         'provider_metadata': response.provider_metadata}
                 with self.store.connect() as db:
                     db.execute("UPDATE calls SET state='done', response=? WHERE id=?",
                                (json.dumps(saved), call_id))

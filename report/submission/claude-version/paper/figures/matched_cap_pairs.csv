@@ -1,0 +1,10 @@
+policy,tokens_per_call,n_at_6k,n_at_24k,passed_6k,passed_24k,only_6k,only_24k,exact_p,mean_output_tokens_6k,mean_output_tokens_24k
+coordinated,500,4,16,10,9,1,0,1.0,4574,18935
+coordinated,1000,2,8,14,15,0,1,1.0,2423,10019
+coordinated,2000,1,4,15,14,1,0,1.0,1170,4890
+independent_revision,500,4,16,10,11,0,1,1.0,4470,17729
+independent_revision,1000,2,8,13,13,1,1,1.0,2311,9373
+independent_revision,2000,1,4,15,14,1,0,1.0,1171,4664
+ensemble,1500,4,16,15,15,0,0,1.0,1403,5593
+ensemble,3000,2,8,16,15,1,0,1.0,700,2794
+ensemble,6000,1,4,15,14,1,0,1.0,347,1402

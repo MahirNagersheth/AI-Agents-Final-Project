@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\renewcommand{\ttdefault}{cmtt}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage[T1]{fontenc}
+\title{When Do Coding Agents Benefit from Coordination?\\Per-Call Budgets, Fixed Ceilings, and Delegation on BigCodeBench}
+\author{Mahir Nagersheth (mnagersh) \qquad Mahika Gunjkar (mgunjkar)\\Carnegie Mellon University\\11-768 AI Agents}
+\begin{document}
+\maketitle
+\begin{abstract}
+Coding agents can spend a shared token budget on independent solutions, peer feedback, or delegated implementation. We compare these uses of generation on BigCodeBench with Gemma-4-31B-it under a fixed total output ceiling. On 30 development tasks, peer revision never outperformed an independent-sampling ensemble with exact-code voting: at eight agents it passed 2 tasks at a 6,000-token ceiling and 15 at 24,000, the same 15 the ensemble passed. Post hoc analyses of the saved runs explain this pattern. Accuracy tracked the output tokens available to each call rather than the number of agents or the total budget; settings sharing a per-call cap scored within one task of each other across a fourfold change in both. Of 205 passing drafts that revision broke, 187 were cut off at the cap. And the model's outcomes were nearly fixed per task: in 15 independent attempts, 26 of 30 tasks passed always or never, so a perfect selector could add less than one task. Coordination was also slower, by 1.6--3.6$\times$. On 20 fresh tasks, a manager with three workers passed 13 and a reviewed single agent 12, using 2.59 times the output tokens; the one difference rested on a test requirement absent from the prompt.
+\end{abstract}
+
+\section{Introduction}
+A team of coding agents has several ways to spend its next thousand tokens. Each agent could continue its own solution, read another agent's draft and revise, or implement one helper that a manager will integrate. These choices change the information available to the next generation and how much code that generation can finish. Growing the team while fixing total output can make a policy look worse simply by shortening each call; giving every agent a full budget can make it look better by buying more generation.
+
+We study this trade-off on tasks with executable tests. Our hypotheses were that coordination could break even first in elapsed time and later in accuracy (H1), and that tasks divisible into independent subtasks would move that crossover (H2). We compare the selected program's pass rate against a single agent and a same-size independent ensemble at each group size, and compare mean solve time on a dedicated deployment.
+
+Phase~1 establishes accuracy and latency baselines for whole-program peer revision. Phase~2 varies the total ceiling and adds a self-revision control that withholds peer drafts. Phase~3 tests a different organization on fresh tasks: a manager assigns distinct helpers to three workers and integrates them. We then analyze the archived drafts, call logs and verdicts to ask why coordination failed to help.
+
+Our findings are: (1) no tested setting showed peer revision outperforming the ensemble, and peers added nothing detectable over self-revision; (2) the per-call output cap, not group size, explains the large-$N$ collapse, through truncated calls; (3) this model's outcomes were nearly deterministic per task, leaving little room for sampling, voting, or review to help; (4) delegation's single extra pass on fresh tasks depended on one implicit test requirement. Together they suggest measuring per-call budgets and per-task headroom before scaling agent teams.
+
+\section{Related work}
+Multiagent debate improved mathematical and strategic reasoning by letting model instances critique one another \citep{du2024}. The value of a round depends on what else the compute could buy: \citet{wang2024} find that budget-aware comparisons often favor simpler baselines, while \citet{wunderlich2026} report reasoning settings in which debate and mixture-of-agents improve compute efficiency. These results motivate comparisons that expose task, model, selection rule, and resource constraint.
+
+Coding changes the selection problem. Two correct functions may differ in identifiers and control flow, while two identical strings can share an error. We compare exact-code voting with policies that produce one integrated program, scored by published tests. BigCodeBench \citep{zhuo2025} supplies natural-language tasks requiring Python functions and library use with executable evaluation, which also lets us score intermediate drafts after generation. Our evidence concerns selected subsets of that benchmark and one model.
+
+\section{Data}
+\paragraph{Development cohort.} We froze 30 BigCodeBench v0.1.1 tasks. A task is structurally decomposable under our rubric when independent subproblems have useful partial outputs and an explicit merge; the approved labels give 14 decomposable and 16 monolithic tasks. Five earlier pilot tasks (70 observations) supported feasibility and model choice and are excluded from all estimates. The cohort is a convenience sample with recurring data-processing and plotting patterns.
+
+\paragraph{Fresh cohort.} For Phase~3 we screened BigCodeBench candidates in a seeded order excluding the development tasks, keeping those whose reference programs passed and negative controls failed in our environment, until 20 qualified (26 screened). We froze them before generation. Two separately prepared, Codex-assisted label sheets agreed on 19/20 decomposability labels ($\kappa=0.886$); the one disagreement (task 130) was reconciled before generation, giving 14 decomposable and 6 monolithic tasks.
+
+\paragraph{Scoring.} The generator sees the task specification and function signature and never the tests. We execute the extracted program in a pinned AMD64 Docker image with a read-only root filesystem, no network, resource limits, and a 30-second timeout. A run passes only if the submitted program passes every published test; there is no partial credit. Table~\ref{tab:studies} lists the 2,122 scored runs.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Phase and study & Tasks & Reps. & Runs\\\midrule
+1. Accuracy, 6k & 30 & 3 & 990\\
+1. Modal timing, 6k & 6 & 2 & 132\\
+2. Budget/control, 6k & 30 & 1 & 480\\
+2. Budget/control, 24k & 30 & 1 & 480\\
+3. Delegation, 24k & 20 & 1 & 40\\\bottomrule
+\end{tabular}
+\caption{Scored runs by phase. Each author contributed 995 accuracy runs; Mahika ran all 132 timing runs. Phase~3 tasks are disjoint from the development tasks.}
+\label{tab:studies}
+\end{table}
+
+\section{Method}
+\subsection{Model and serving}
+For accuracy, SAIL served \texttt{google/gemma-4-31B-it} at temperature 0.7. The provider exposed no verifiable revision and rejected a seed argument, so replicate identifiers distinguish archived runs but do not fix the random stream. Teammates split grids by task across accounts under one manifest binding prompts, tests, source, model, evaluator image and grid. Timing used a separate warmed Modal deployment of the same model on one A100-80GB GPU with concurrency capped at four.
+
+\subsection{Policies and allocation}
+For total output ceiling $B$ and group size $N$, the \textbf{single} policy generates one program. The \textbf{ensemble} generates $N$ independent programs with about $B/N$ tokens each and submits the most frequent normalized code string, breaking ties by earliest candidate. In \textbf{peer revision}, $N$ agents draft, then in two synchronized rounds each reads its own and all other drafts, critiques them, and returns a complete program; the same vote selects. Each of the $3N$ calls gets about $B/(3N)$ tokens: at $B=6{,}000$ and $N=8$, ensemble calls get 750 and revision calls 250. The \textbf{self-revision} control keeps the schedule, allocation and vote but shows each agent only its own draft. In Phase~3, a \textbf{reviewed single} agent drafts (16k cap) and reviews (8k); a \textbf{manager team} plans (2k), assigns three workers distinct helpers (3k each, in parallel), integrates (5k) and reviews (8k). We record realized input and output usage separately from the ceiling.
+
+\subsection{Comparisons and post hoc analyses}
+We pair outcomes by task, average replicates within task, and resample tasks (2,000 bootstrap draws in Phase~1, 10,000 in Phase~2) for pointwise 95\% intervals. As a post hoc sensitivity we apply two-sided exact McNemar tests to the ten Phase~2 peer--ensemble contrasts with Holm adjustment.
+
+After the runs, we analyzed the archives without new model calls. (i) We place every Phase~2 setting by its per-call cap and compare settings that share a cap across budgets. (ii) We recover all 8,370 coordinated drafts from the Phase~1 checkpoints, score each against the frozen tests (cached Docker verdicts), and classify each revision by whether the revising call stopped at its cap. (iii) Because coordinated first drafts use the same prompt and temperature as single attempts, untruncated first drafts at $N\le2$ together with the single and $N{=}1$ ensemble runs give 15 independent one-shot attempts per task, from which we estimate per-task pass rates and unbiased oracle pass@$k$. Hidden tests are used only in these offline analyses, never by an agent or a selection rule.
+
+\section{Results}
+\subsection{Phase 1: accuracy and latency baselines}
+On the audited three-replicate 6k sweep (Appendix~\ref{sec:integrity}), the single agent passed 50.0\%. Peer revision fell behind the ensemble as $N$ grew (Table~\ref{tab:p1}): at $N=4$ the paired gap was $-15.6$ points (95\% interval $-28.9$ to $-4.4$), at $N=8$ peer revision passed 5 of 90 runs against 45, and at $N=16$ none.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Agents & 1 & 2 & 4 & 8 & 16\\\midrule
+Ensemble & 48.9 & 50.0 & 50.0 & 50.0 & 37.8\\
+Peer revision & 46.7 & 48.9 & 34.4 & 5.6 & 0.0\\\midrule
+Ens.\ time (s) & 19.3 & 19.7 & 20.2 & 40.5 & 71.7\\
+Peer time (s) & 65.2 & 71.2 & 72.2 & 98.3 & 114.4\\\bottomrule
+\end{tabular}
+\caption{Phase~1 at 6k. Top: audited pass rates (\%), 30 tasks $\times$ 3 replicates; single 45/90. Bottom: mean solve time on the warmed Modal cohort (6 tasks $\times$ 2); single 23.5\,s. Both policies passed 7/12 timed runs at $N\le4$; at $N\ge8$ peer revision passed none.}
+\label{tab:p1}
+\end{table}
+
+For H1, peer revision was slower at every group size, by 1.59--3.62$\times$. At $N=4$ both passed 7 of 12 timed runs while revision took 52.1 seconds longer (paired interval 44.8--58.8). With concurrency four, all ensemble candidates start together, whereas each revision stage waits for the previous one. We observed no latency crossover.
+
+\subsection{Phase 2: budget pressure and peer access}
+Raising the ceiling from 6k to 24k changed peer revision most at large $N$ (Figure~\ref{fig:budget}). At $N=8$ it rose from 2 to 15 passes ($+43.3$ points, $[+26.7,+60.0]$) as tasks with a truncated call fell from 29/30 to 0/30; the ensemble also passed 15, and the two passed exactly the same tasks. At $N=16$ peer revision rose from 0 to 9 but still trailed the ensemble's 15. Holm-adjusted exact tests confirm the ensemble's lead at 6k for $N=8$ ($p=.002$) and $N=16$ ($p=.009$); at 24k and $N=16$ the six discordant tasks all favored the ensemble (raw $p=.031$, adjusted $.25$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.92\textwidth]{figures/budget.pdf}
+\caption{Pass counts on the same 30 tasks at two total output ceilings, one run per setting. Dashed lines: one-shot single agent (13/30 at 6k, 14/30 at 24k). Lines connect separately generated settings.}
+\label{fig:budget}
+\end{figure*}
+
+Peer access added nothing detectable. Peer-minus-self differences stayed within two tasks at every $N$ and budget ($-3.3$ to $+3.3$ points at 6k, $-6.7$ to $+6.7$ at 24k), and every interval included zero; the intervals still leave room for practically meaningful differences. For H2, every decomposable-minus-monolithic interaction interval included zero; at 24k and $N=16$ it was $-16$ points $[-44,+12]$. Whole-program revision gives every agent the same assignment, so this design offers limited leverage on division of labor, which Phase~3 targets.
+
+\subsection{What the saved runs explain}
+Figure~\ref{fig:mech} summarizes the three post hoc analyses.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/mechanisms.pdf}
+\caption{Post hoc analyses of the archived runs. (a) Each Phase~2 setting placed by its per-call output cap; filled markers 6k, hollow 24k; shaded band 13--16 tasks. (b) Outcomes of the 790 Phase~1 revisions that started from a passing draft, by group size and per-call cap. (c) Passes in 15 independent one-shot attempts for each development task.}
+\label{fig:mech}
+\end{figure*}
+
+\paragraph{Tokens per call set the score.} The two budget panels align once each setting is placed by the tokens its calls were allowed (Figure~\ref{fig:mech}a). Nine pairs of settings share a cap across budgets while differing fourfold in both agents and total budget (e.g., peer revision at 6k with $N=4$ and at 24k with $N=16$ both allow 500 tokens per call). Their pass counts differ by at most one task, and only 9 of 270 paired task outcomes disagree. Every one of the 23 settings with at least 750 tokens per call passed 13--16 tasks; every one of the 9 settings with 500 or fewer passed 11 or fewer. The share of calls stopped at the cap was 99\% at 125 tokens, 85--87\% at 250, 38\% at 375, 25--31\% at 500, and zero from 750 up. With room to spare, one-shot programs had a median of 320 output tokens and revision answers, which restate the full program after critique, a median of 400; the longest complete answer among 4,291 untruncated Phase~1 calls was 733 tokens. Group size therefore mattered only through the per-call cap, and the matched 24k settings used about four times the realized output for the same result.
+
+\paragraph{Revision broke drafts by running out of room.} Across 5,580 agent-stage transitions in Phase~1, revision turned 205 of 790 passing drafts into failures and 7 of 4,790 failing drafts into passes. Of the 205 broken drafts, 187 came from revision calls that stopped at the cap and no longer parsed (Figure~\ref{fig:mech}b). When the revising call had room to finish, revision broke 18 of 603 passing drafts (3\%) and repaired 6 of 526 complete but failing drafts (1\%); at $N\le2$ it broke 10 and repaired none. Only 2 of 450 final votes missed an available passing candidate, so the losses occurred before selection.
+
+\paragraph{Most tasks were solved always or never.} In 15 independent one-shot attempts, 12 tasks passed every time, 14 never passed, and 4 were mixed (14, 14, 12 and 9 of 15; Figure~\ref{fig:mech}c). The mean one-shot pass rate was 50.9\%, matching the Phase~1 single agent. The unbiased oracle estimate rises only from 15.3 tasks at $k=1$ to 16.0 at $k\ge4$: even a perfect test-based selector over unlimited samples would gain less than one task. Exact-code voting did not approach this anyway; the vote tied and submitted the first candidate in 345 of 360 multi-sample Phase~1 cells (113/120 and 115/120 in Phase~2). On the 14 never-solved tasks, 3 of 910 submitted programs passed across every policy, budget and group size (all from revision policies with room to finish), and none of 3,906 coordinated drafts passed. The mixed tasks include two whose verdicts hinge on implementation details the tests check (task 116 mocks a positional call; task 2 checks every input letter), echoing Phase~3's task 843.
+
+\subsection{Phase 3: explicit delegation on fresh tasks}
+We calibrated the manager team on two previously studied tasks until workers returned scoped helpers rather than whole programs, then froze the protocol (Appendix~\ref{sec:artifact}). On the 20 fresh tasks, the team passed 13 and the reviewed single agent 12: 12 passed under both, 7 under neither, one only under the team, none only under the single agent. The paired effect was $+5$ points (bootstrap $[0,+15]$, exact McNemar $p=1.0$); we infer no reliable advantage. By stratum, the team and single passed 8/14 and 7/14 decomposable tasks and 5/6 monolithic tasks each.
+
+The team averaged 1,839 output and 3,375 input tokens per task, against 709 and 931 (ratios 2.59 and 3.63), and used more of both on all 20 tasks. Per task, the single agent drafted 355 tokens and reviewed 354; the team planned 279, its workers wrote 446, integration wrote 624 and review 489. Integration alone exceeded the single agent's whole draft, so delegation added work without removing the need to write the full program. Review edited 22 of 40 programs and changed no verdict, consistent with the Phase~1 finding that revision with room rarely flips outcomes.
+
+The only discordant task, 843, asks for random cleaned sentences ending in a period. Its test also requires 5--10 words per sentence, which the prompt never states. The team's helper draws 1--6 words and the single agent's program 2--8; in the recorded run the team drew six and passed, the single agent two and failed. Re-running only the length check for seeds 0--99 on the two saved programs, the single program passed 53 times and the team's 29. Without task 843, both systems pass 12 of 19. The sole observed win is hard to attribute to delegation.
+
+\section{Discussion}
+The large-$N$ collapse and the fresh comparison expose different bottlenecks, but a common theme. Under a fixed total ceiling, adding agents divides the same tokens into more calls. Whole-program revision restates the full program in every call, so once the per-call cap falls below what a complete answer needs (here, roughly 750 tokens), most calls are cut off and passing drafts are destroyed. Comparisons of multi-agent policies at fixed total budget therefore partly measure per-call starvation unless per-call caps and truncation are reported.
+
+Removing that pressure did not reveal a benefit, because this model on these tasks left little to gain. When outcomes are nearly deterministic per task, independent samples are near-copies of one verdict, voting has nothing to choose between, and revision must convert failing code into passing code, which it did 7 times in 4,790 tries. The 26-of-30 always-or-never pattern is a property of this model and cohort; a weaker model, harder tasks, or higher temperature could create the mixed tasks where sampling, selection, and review have room to help. Estimating per-task pass rates is cheap and tells a team in advance whether that room exists.
+
+Explicit delegation changed the organization but not the outcome distribution: the manager still had to write the full program, at roughly 2.6 times the output, and its only gain came from an implicit test requirement and a favorable random draw. Small paired differences on executable benchmarks should be read together with the fixtures that decide them.
+
+\section{Conclusion and future work}
+Under a shared output ceiling, peer revision on BigCodeBench never outperformed independent sampling with exact-code voting, and peer access added nothing detectable over self-revision. Its large-$N$ collapse is explained by per-call truncation, and its failure to surpass the ensemble at a larger budget by nearly deterministic per-task outcomes. Coordination also increased solve time, and delegation's single extra pass on fresh tasks rested on one implicit test requirement. We recommend reporting tokens per call, truncation, realized usage, and per-task headroom whenever agent teams are compared.
+
+Three follow-ups would sharpen these conclusions: repeating the 20-task delegation comparison with a second model while holding tasks, prompts, caps and evaluator fixed; running teams on tasks whose one-shot pass rates lie strictly between 0 and 1; and moving tokens between drafting and revision at a fixed per-call cap to isolate stage allocation. An earlier plan for a 60-task weighted-allocation study was replaced by the executed delegation study and remains future work.
+
+\section*{Limitations}
+We evaluated one model, a finite group-size grid, and two selected cohorts of Python tasks. Requiring reference programs to run in one pinned image excludes some dependencies, and training exposure to the public benchmark is unknown. Phase~2 and Phase~3 have one generation per setting, so their task-level agreement says little about new generations. The analyses in the subsection on saved runs are post hoc and descriptive: they reuse the development cohort, transitions share tasks and agents, and the per-task pass rates rest on 15 samples per task. Decomposability labels involve judgment and give small strata. We did not measure the fresh team's latency, and provider-side sampling could not be seeded.
+
+\section*{Ethical considerations}
+We used public benchmark prompts and executed model-generated programs in isolated containers without network access. No task involved personal data or users. Keeping the evaluator separate from generation limits exposure to hidden tests, although passing tests is an incomplete criterion for software safety. Running many long prompts consumes compute; we report realized input and output tokens rather than unverified monetary or environmental estimates. Credentials are unnecessary for the offline analyses and are excluded from distributed artifacts.
+
+\section*{Contributions}
+Mahir Nagersheth worked on coordinated generation, checkpointing and replay, the evaluation-error audit, and the scoped manager and reviewed-single implementations. Mahika Gunjkar worked on benchmark loading and evaluation, independent self-revision, the paired and stratum analyses, the Modal latency runs, and the draft selector. Both authors coordinated task selection and reconciliation and ran disjoint accuracy shards. Codex assisted with coding, annotations, analysis checks, and manuscript preparation. Claude Code assisted with the post hoc analyses of the saved runs, Figure~\ref{fig:mech}, and this revision of the manuscript.
+
+\bibliography{references}
+
+\appendix
+\section{Evaluation integrity}
+\label{sec:integrity}
+An interruption during the three-replicate development sweep recorded 132 consecutive Docker process errors as failed solutions without verified verdicts. Replaying the saved submissions with the same image, tests, isolation and timeout gave 85 passes, 22 syntax errors and 25 test failures, moving the single baseline from 40\% to 50\%. We overlay these replay verdicts for all Phase~1 accuracy results; the other 858 rows keep their original verdicts, and later sweeps stop on any unverified process outcome. Task 6's filesystem mocks disagreed with real-file checks; omitting it leaves 957 Phase~1 runs, raises the single rate to 51.7\%, and leaves the absence of a crossover unchanged.
+
+The six latency tasks were chosen as three low-ID tasks per group from labels in the data snapshot, which later disagreed with the approved labels on 15/30 tasks. The IDs were committed before any timing outcome, so we kept them and use approved labels for analysis (tasks 2, 13, 39 decomposable; 0, 1, 42 monolithic).
+
+\section{Draft selector}
+To ask whether cheap properties of a draft could pick between consecutive versions, we deduplicated 4,647 old--new program pairs and trained a leave-one-task-out logistic regression on differences in parse success, log length and log line count. It chose a passing version in 788 pairs, against 592 for always accepting revisions, 790 for always keeping the original, and 797 for an oracle (difference from keeping originals $-0.035$ points, $[-0.180,+0.075]$). In light of the truncation analysis, most of what this selector learned is to reject cut-off revisions.
+
+\section{Evidence and reproduction}
+\label{sec:artifact}
+Results revision \texttt{546a937} holds all exports. Phase~1: the 990-run export (experiment \texttt{29569b23}) with the replay overlay, both SQLite call checkpoints, and the cached draft verdicts. Phase~2: experiments \texttt{c75175a8} (6k) and \texttt{e7cd47ce} (24k), four shard exports. Latency: the archived Modal run with its six-ID preregistration. Phase~3: experiment \texttt{a4d39169}, task-manifest prefix \texttt{582c7457}, 40 merged runs and paired review verdicts; Mahika's shard checkpoint is at \texttt{b88e04e}. The script \texttt{analysis/poster\_analyses.py} beside this paper reproduces every number in the saved-runs analyses and Phase~3 token breakdown from that revision, without model, Docker or provider calls; \texttt{figures/draw\_mechanisms.py} redraws Figure~\ref{fig:mech} from its output. For the exact tests, count tasks solved by only one policy in each Phase~2 setting, double the smaller binomial tail under $p=1/2$ (capped at one), and apply Holm's step-down method to the ten $p$-values.
+
+\end{document}
